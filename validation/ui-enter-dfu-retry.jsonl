@@ -1,0 +1,12 @@
+{"event": "command", "command": "DFU", "result": {"ok": true, "written": 5}}
+{"event": "command", "command": "DFU", "result": {"ok": true, "written": 5}}
+{"event": "serial", "monotonic": 784157.624391937, "text": "FPV ERROR unknown command"}
+{"event": "serial", "monotonic": 784157.624454733, "text": "FPV mhz=5885 norm=2 hlock=0 vlock=0 scan=0 test=0 hot=1 sync=0 lines=117474 lcd=225 duty_permille=766 lost=9328008 dt_us=2000361 hz10=0 lps=0 copy_us=327617 wait_us=1140064 dsp_us=507711 disc_us=234566 sync_us=266803 slice_us=0 image_us=3500 render_us=0 spi_bytes=0 relocks=0 tx_drop=0 internal=29299 psram=8160180", "status": {"mhz": 5885, "norm": 2, "hlock": 0, "vlock": 0, "scan": 0, "test": 0, "hot": 1, "sync": 0, "lines": 117474, "lcd": 225, "duty_permille": 766, "lost": 9328008, "dt_us": 2000361, "hz10": 0, "lps": 0, "copy_us": 327617, "wait_us": 1140064, "dsp_us": 507711, "disc_us": 234566, "sync_us": 266803, "slice_us": 0, "image_us": 3500, "render_us": 0, "spi_bytes": 0, "relocks": 0, "tx_drop": 0, "internal": 29299, "psram": 8160180}}
+{"event": "serial", "monotonic": 784157.624573918, "text": "SD mounted=1 ready=1 mode=0 queued=0 busy=0 saved=0 drop=0 skipped=0 errors=0 err=0 highwater=0 io_max_us=0 last_us=0 bytes=0 free_kb=57708 verified=0 crc=00000000 file=-"}
+{"event": "serial", "monotonic": 784157.624602232, "text": "FPV entering ROM downloader"}
+{"event": "serial", "monotonic": 784157.624623603, "text": "ESP-ROM:esp32c5-eco3-20250704"}
+{"event": "serial", "monotonic": 784157.624643565, "text": "Build:Jul  4 2025"}
+{"event": "serial", "monotonic": 784157.62466138, "text": "rst:0xc (SW_CPU),boot:0x2f (DOWNLOAD(UART0/USB))"}
+{"event": "serial", "monotonic": 784157.624678899, "text": "Core0 Saved PC:0x408008da"}
+{"event": "serial", "monotonic": 784157.624697213, "text": "waiting for download"}
+{"event": "capture_finished", "seconds": 2.0}

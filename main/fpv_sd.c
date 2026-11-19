@@ -34,7 +34,7 @@ static char *header;
 static portMUX_TYPE lock=portMUX_INITIALIZER_UNLOCKED;
 static struct {
     bool mounted,usable,busy,verify_pending,verified;
-    unsigned mode,pending,outstanding,saved,dropped,skipped,errors,highwater;
+    unsigned mode,pending,outstanding,saved,dropped,skipped,errors,highwater,seconds;
     unsigned max_io_us,last_us,last_header,last_size;
     int error;
     uint32_t crc;
@@ -57,6 +57,7 @@ static void fail(int error) {
     state.errors++;state.error=error?error:EIO;state.mode=0;state.pending=0;
     portEXIT_CRITICAL(&lock);
     fpv_lcd_refresh(15);
+    fpv_lcd_notice("SD WRITE ERROR");
 }
 static bool write_chunks(int fd,const void *data,size_t bytes) {
     const uint8_t *p=data;
@@ -110,7 +111,9 @@ static bool save_image(fpv_snapshot_t *image) {
     state.saved++;state.bytes+=h+bytes;state.free_bytes=remaining;
     state.crc=crc;state.last_header=h;state.last_size=h+bytes;state.verified=false;
     memcpy(state.last,path,sizeof(path));
+    unsigned saved=state.saved;
     portEXIT_CRITICAL(&lock);
+    char notice[27];snprintf(notice,sizeof(notice),"SAVED %u",saved);fpv_lcd_notice(notice);
     return true;
 }
 static bool verify_last(void) {
@@ -166,6 +169,7 @@ static void release_buffers(void) {
 }
 void fpv_sd_init(SemaphoreHandle_t shared_spi) {
     bus=shared_spi;
+    state.seconds=10;
     sdmmc_host_t host=SDSPI_HOST_DEFAULT();host.slot=SPI2_HOST;host.max_freq_khz=10000;
     sdspi_device_config_t device=SDSPI_DEVICE_CONFIG_DEFAULT();
     device.host_id=SPI2_HOST;device.gpio_cs=9;
@@ -211,6 +215,12 @@ void fpv_sd_init(SemaphoreHandle_t shared_spi) {
     state.usable=true;state.error=0;
 }
 int fpv_sd_mode(void) {portENTER_CRITICAL(&lock);unsigned mode=state.mode;portEXIT_CRITICAL(&lock);return mode;}
+void fpv_sd_ui(fpv_sd_ui_t *out) {
+    portENTER_CRITICAL(&lock);
+    *out=(fpv_sd_ui_t){.ready=state.usable,.mode=state.mode,.seconds=state.seconds,
+        .saved=state.saved,.dropped=state.dropped,.outstanding=state.outstanding,.error=state.error};
+    portEXIT_CRITICAL(&lock);
+}
 bool fpv_sd_idle(void) {
     portENTER_CRITICAL(&lock);
     bool idle=!state.mode&&!state.pending&&!state.outstanding&&!state.busy&&!state.verify_pending;
@@ -218,23 +228,26 @@ bool fpv_sd_idle(void) {
 }
 void fpv_sd_service(void) {
     if(!state.usable)return;
-    static unsigned previous_mode;
-    int64_t now=esp_timer_get_time();unsigned mode;
+    static unsigned previous_mode,previous_seconds;
+    int64_t now=esp_timer_get_time();unsigned mode,seconds;
     portENTER_CRITICAL(&lock);
-    mode=state.mode;
-    if(mode!=previous_mode) {next_at=now;previous_mode=mode;}
-    bool due=(mode&&now>=next_at)||state.pending;
+    mode=state.mode;seconds=state.seconds;
+    if(mode!=previous_mode||seconds!=previous_seconds) {next_at=now;previous_mode=mode;previous_seconds=seconds;}
+    bool manual=state.pending!=0;
+    bool periodic=mode&&now>=next_at;
+    bool due=periodic||manual;
     if(due&&state.pending)state.pending--;
     portEXIT_CRITICAL(&lock);
     if(!due)return;
-    int64_t interval=mode==2?500000:10000000;
+    int64_t interval=mode==2?500000:(int64_t)seconds*1000000;
     // Keep a periodic deadline rather than rounding each due time to the
     // current LCD frame (which can halve the requested recording rate).
-    if(next_at<now-interval)next_at=now;
-    next_at+=interval;
+    if(periodic) {if(next_at<now-interval)next_at=now;next_at+=interval;}
     unsigned index;
     if(xQueueReceive(available,&index,0)!=pdTRUE) {
-        portENTER_CRITICAL(&lock);state.dropped++;portEXIT_CRITICAL(&lock);return;
+        portENTER_CRITICAL(&lock);state.dropped++;portEXIT_CRITICAL(&lock);
+        if(manual)fpv_lcd_notice("SD QUEUE FULL");
+        return;
     }
     portENTER_CRITICAL(&lock);state.outstanding++;
     if(state.outstanding>state.highwater)state.highwater=state.outstanding;
@@ -243,16 +256,20 @@ void fpv_sd_service(void) {
     else {
         portENTER_CRITICAL(&lock);state.outstanding--;state.skipped++;portEXIT_CRITICAL(&lock);
         xQueueSend(available,&index,0);
+        if(manual)fpv_lcd_notice("NO VIDEO TO SAVE");
     }
 }
 bool fpv_sd_command(const char *line,char *reply,size_t size) {
     if(!strcmp(line,"SDSTATUS")) {
         portENTER_CRITICAL(&lock);typeof(state) s=state;portEXIT_CRITICAL(&lock);
-        snprintf(reply,size,"SD mounted=%u ready=%u mode=%u queued=%u busy=%u saved=%u drop=%u skipped=%u errors=%u err=%d highwater=%u io_max_us=%u last_us=%u bytes=%" PRIu64 " free_kb=%" PRIu64 " verified=%u crc=%08" PRIx32 " file=%s\n",
-            s.mounted,s.usable,s.mode,s.outstanding,s.busy,s.saved,s.dropped,s.skipped,s.errors,s.error,s.highwater,s.max_io_us,s.last_us,s.bytes,s.free_bytes/1024,s.verified,s.crc,s.last[0]?s.last:"-");
+        snprintf(reply,size,"SD mounted=%u ready=%u mode=%u every_s=%u queued=%u busy=%u saved=%u drop=%u skipped=%u errors=%u err=%d highwater=%u io_max_us=%u last_us=%u bytes=%" PRIu64 " free_kb=%" PRIu64 " verified=%u crc=%08" PRIx32 " file=%s\n",
+            s.mounted,s.usable,s.mode,s.seconds,s.outstanding,s.busy,s.saved,s.dropped,s.skipped,s.errors,s.error,s.highwater,s.max_io_us,s.last_us,s.bytes,s.free_bytes/1024,s.verified,s.crc,s.last[0]?s.last:"-");
         return true;
     }
-    bool stop=!strcmp(line,"REC OFF"),live=!strcmp(line,"REC LIVE"),log=!strcmp(line,"REC LOG"),snap=!strcmp(line,"SNAP"),verify=!strcmp(line,"SDVERIFY");
+    unsigned seconds=0;char extra;
+    bool every=!strncmp(line,"REC EVERY ",10)&&sscanf(line,"REC EVERY %u %c",&seconds,&extra)==1&&seconds>=10&&seconds<=3600;
+    if(!strncmp(line,"REC EVERY",9)&&!every) {snprintf(reply,size,"SD ERROR interval must be 10..3600 seconds\n");return true;}
+    bool stop=!strcmp(line,"REC OFF"),live=!strcmp(line,"REC LIVE")||every,log=!strcmp(line,"REC LOG"),snap=!strcmp(line,"SNAP"),verify=!strcmp(line,"SDVERIFY");
     if(!stop&&!live&&!log&&!snap&&!verify)return false;
     if(stop) {
         portENTER_CRITICAL(&lock);state.mode=0;state.pending=0;portEXIT_CRITICAL(&lock);
@@ -265,7 +282,7 @@ bool fpv_sd_command(const char *line,char *reply,size_t size) {
     if(usable) {
         if(verify&&idle&&has_last)state.verify_pending=true;
         else if(snap&&state.pending<SLOTS)state.pending++;
-        else if(live||log)state.mode=log?2:1;
+        else if(live||log) {state.mode=log?2:1;if(every)state.seconds=seconds;}
     }
     portEXIT_CRITICAL(&lock);
     if(!usable)snprintf(reply,size,"SD ERROR unavailable; SDSTATUS for details\n");

@@ -18,6 +18,8 @@ bool fpv_lcd_snapshot(fpv_snapshot_t *image);
 esp_err_t fpv_lcd_init(void);
 void fpv_lcd_lines(const uint8_t *records, unsigned count, unsigned width);
 void fpv_lcd_status(unsigned mhz, unsigned norm, bool hlock, bool vlock, bool scanning);
+void fpv_lcd_signal(int db10,unsigned gain);
+void fpv_lcd_notice(const char *text);
 void fpv_lcd_clear(void);
 void fpv_lcd_test(bool enabled);
 uint32_t fpv_lcd_frames(void);

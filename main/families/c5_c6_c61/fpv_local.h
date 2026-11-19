@@ -6,6 +6,8 @@
  */
 #include "fpv_lcd.h"
 #include "fpv_sd.h"
+#include "fpv_controls.h"
+#include "fpv_level.h"
 #include "esp_system.h"
 #include "soc/lp_aon_reg.h"
 #include "fpv_channels.h"
@@ -70,7 +72,7 @@ static void fpv_run(void) {
     if(!capture||!table||!out||!bins||!runs) {reply("FPV ERROR decoder allocation\n");free(capture);free(table);free(out);free(bins);free(runs);return;}
     memcpy(table,vf_atan_tab,4096);
     fpv_tune(fpv_custom?fpv_carrier:fpv_channels[fpv_channel].mhz);
-    fpv_message("FPV prototype 0.4 SD candidate commands: STATUS SDSTATUS SNAP REC LIVE|LOG|OFF SDVERIFY FREQ MHz SCAN NEXT PREV NORM 0|1|2 GAIN n HOT 0|1 LCDHZ 1..20 TEST ON|OFF CONSOLE DFU\n");
+    fpv_message("FPV prototype 0.5 controls/RF commands: STATUS SDSTATUS SNAP REC LIVE|LOG|OFF REC EVERY 10..3600 SDVERIFY FREQ MHz SCAN NEXT PREV NORM 0|1|2 GAIN n HOT 0|1 LCDHZ 1..20 TEST ON|OFF CONSOLE DFU\n");
     bool quit=false;
     int64_t status_at=0;
     while(!quit) {
@@ -78,7 +80,8 @@ static void fpv_run(void) {
         vf_init(&video);video.tab=table;video.bins=bins;video.runs=runs;video.maxruns=384;
         cont_t engine;
         cont_start(&engine,2,capture,words);
-        int64_t started=esp_timer_get_time(), ui_at=0, yield_at=0;
+        int64_t started=esp_timer_get_time(),ui_at=0,yield_at=0,level_at=0;
+        uint32_t filtered_power=0;bool have_level=false;int rf_db10=-990;
         bool retune=false,report=false,dfu=false;
         uint64_t dsp_us=0,image_us=0,previous_lost=0,previous_dsp=0,previous_image=0;
         uint64_t previous_copy=0,previous_wait=0,previous_render=0,previous_bytes=0;
@@ -97,16 +100,30 @@ static void fpv_run(void) {
             dsp_us+=dsp_end-dsp_start;image_us+=esp_timer_get_time()-dsp_end;
             fpv_tx_pump();
             int64_t now=esp_timer_get_time();
+            if(now-level_at>=250000) {
+                uint32_t power=fpv_iq_ac_power(capture,words);
+                filtered_power=have_level?(filtered_power*3+power)/4:power;have_level=true;
+                rf_db10=filtered_power?(dm_db100(filtered_power)-dm_db100(524288))/10:-990;
+                if(rf_db10< -990)rf_db10=-990;
+                if(rf_db10>0)rf_db10=0;
+                fpv_lcd_signal(rf_db10,fpv_gain);level_at=now;
+            }
             if(now-ui_at>50000) {fpv_lcd_status(fpv_carrier,video.std,video.locked,video.vlocked,fpv_scan);ui_at=now;}
             // LCD runs at priority 2 and blocks on DMA; it no longer needs us
             // to sleep after every few capture blocks. Let idle run occasionally.
             if(now-yield_at>250000) {vTaskDelay(1);yield_at=now;}
             char line[128];unsigned value;char extra;
             int button=fpv_lcd_button();
-            if(button==-1||button==1) {
-                fpv_scan=false;fpv_step(button);
+            if(button==FPV_KEY_PREV||button==FPV_KEY_NEXT) {
+                fpv_scan=false;fpv_step(button==FPV_KEY_PREV?-1:1);
                 retune=true;
-            } else if(button==2) {fpv_scan=!fpv_scan;if(fpv_scan)fpv_custom=false;retune=true;}
+            } else if(button==FPV_KEY_SCAN) {fpv_scan=!fpv_scan;if(fpv_scan)fpv_custom=false;retune=true;}
+            else if(button==FPV_KEY_SNAP||button==FPV_KEY_AUTO) {
+                const char *command=button==FPV_KEY_SNAP?"SNAP":fpv_sd_mode()?"REC OFF":"REC LIVE";
+                char msg[448];fpv_sd_command(command,msg,sizeof(msg));fpv_message(msg);
+                if(!strncmp(msg,"SD ERROR",8))fpv_lcd_notice("SD UNAVAILABLE");
+                else fpv_lcd_notice(button==FPV_KEY_SNAP?"SNAP REQUESTED":fpv_sd_mode()?"AUTO RECORD ON":"AUTO RECORD OFF");
+            }
             if(burst_serial_poll_run_line(line,sizeof(line))) {
                 if(!line[0])continue; // Accept the bench portal's CRLF termination.
                 char sd_reply[448];
@@ -144,9 +161,9 @@ static void fpv_run(void) {
                 uint32_t lcd_frames=fpv_lcd_frames(),lcd_lines=fpv_lcd_line_count();
                 uint32_t elapsed=(uint32_t)(now-previous_stats);
                 char msg[640];
-                snprintf(msg,sizeof(msg),"FPV mhz=%u norm=%u hlock=%d vlock=%d scan=%d test=%d hot=%u sync=%" PRIu32 " lines=%" PRIu32 " lcd=%" PRIu32 " duty_permille=%u lost=%" PRIu64 " dt_us=%" PRIu32 " hz10=%u lps=%u copy_us=%u wait_us=%u dsp_us=%u disc_us=%u sync_us=%u slice_us=%u image_us=%u render_us=%u spi_bytes=%u relocks=%" PRIu32 " tx_drop=%u internal=%u psram=%u\n",
+                snprintf(msg,sizeof(msg),"FPV mhz=%u norm=%u hlock=%d vlock=%d scan=%d test=%d hot=%u rf_db10=%d gain=%u sync=%" PRIu32 " lines=%" PRIu32 " lcd=%" PRIu32 " duty_permille=%u lost=%" PRIu64 " dt_us=%" PRIu32 " hz10=%u lps=%u copy_us=%u wait_us=%u dsp_us=%u disc_us=%u sync_us=%u slice_us=%u image_us=%u render_us=%u spi_bytes=%u relocks=%" PRIu32 " tx_drop=%u internal=%u psram=%u\n",
                     fpv_carrier,video.std,video.locked,video.vlocked,fpv_scan,fpv_pattern,
-                    fpv_hot,video.l_sync-previous_sync,lcd_lines,lcd_frames,
+                    fpv_hot,rf_db10,fpv_gain,video.l_sync-previous_sync,lcd_lines,lcd_frames,
                     total?(unsigned)((uint64_t)blocks*words*1000/total):0,lost,elapsed,
                     elapsed?(unsigned)((uint64_t)(lcd_frames-previous_frames)*10000000/elapsed):0,
                     elapsed?(unsigned)((uint64_t)(lcd_lines-previous_lines)*1000000/elapsed):0,

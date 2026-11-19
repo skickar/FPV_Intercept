@@ -3,7 +3,9 @@
 Standalone grayscale analog FPV receiver for **Waveshare ESP32-C5-LCD-2.73-EN**.
 This is a prototype derived from ESPsoup, not an official upstream release.
 
-Current development build **0.4.0-dev** adds optional SD PGM snapshots, with
+Current development build **0.5.0-dev** adds button snapshot/auto controls, a
+configurable interval and an RF baseband level display. See
+[CONTROLS-0.5.md](CONTROLS-0.5.md). Version 0.4 introduced optional SD PGM snapshots, with
 existing files preserved and recording **off by default**. A real NTSC camera
 image was saved and read back with its CRC verified. `SNAP` saves one image;
 `REC LIVE` targets one every 10 seconds, and `REC LOG` targets two per second
@@ -81,7 +83,11 @@ files created exclusively. Recording stays off until requested; UART0 is disable
 
 ## Controls
 
-Left button: previous table entry. Right: next entry. BOOT: toggle scanning.
+Tap LEFT/RIGHT: previous/next channel. Tap BOOT: save one snapshot. Hold BOOT
+for about 1.3 seconds: toggle periodic snapshots. Hold LEFT for about 1.3 seconds:
+toggle scanning. Long presses never also trigger the short action. Recording
+starts off at boot; the periodic interval defaults to 10 seconds. Button presses
+are debounced; simultaneous-button chords are ignored.
 
 USB serial commands, newline terminated:
 
@@ -98,6 +104,7 @@ USB serial commands, newline terminated:
 | `TEST ON` / `TEST OFF` | Clearly labelled synthetic grayscale bars / received picture |
 | `SNAP` | Request one SD image from valid video or the labelled test pattern |
 | `REC LIVE` / `REC LOG` | Start sparse / dedicated snapshot recording |
+| `REC EVERY 30` | Start periodic snapshots every 30 seconds; accepts 10–3600 seconds |
 | `REC OFF` | Stop new recording and drain queued images; restore 15 Hz preview |
 | `SDSTATUS` | Recorder state, counts, errors, I/O timings, free space and last file |
 | `SDVERIFY` | Read back and CRC-check the last completed snapshot while recording is idle |
@@ -115,10 +122,13 @@ reporting interval (`dt_us`); counters remain intact across status reports.
 `tx_drop` counts messages dropped because the bounded USB queue was full.
 Phase timings are wall-time measurements that can include preemption; do not
 sum them as independent CPU utilization.
-The candidate adds `hot`, `disc_us`, `sync_us` and `slice_us`. The three DSP
+The decoder profiling fields are `hot`, `disc_us`, `sync_us` and `slice_us`. The three DSP
 phase timings subdivide decoder work, including preemption; `hot` is the path
 selected at report time. Discard an interval spanning a HOT transition when
 comparing paths. The new status fields do not represent extra processing stages.
+`rf_db10` is a smoothed, DC-rejected baseband level in tenths of dBFS, with
+manual `gain` reported alongside it. It includes noise/interference and is not
+calibrated antenna RSSI in dBm. RF text redraws at most once per second.
 Without a recent valid line the display says NO VIDEO LOCK, hiding stale imagery.
 
 ## Build

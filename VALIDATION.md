@@ -1,6 +1,7 @@
 # Prototype validation — 19 November 2026
 
-**Current development candidate: 0.4.0-dev.** See [SD-VALIDATION.md](SD-VALIDATION.md)
+**Current development candidate: 0.5.0-dev.** See [CONTROLS-0.5.md](CONTROLS-0.5.md)
+for button/interval and RF display checks. The 0.4 logging evidence follows. See [SD-VALIDATION.md](SD-VALIDATION.md)
 for card writes/read-back, synthetic mode timings and the short live snapshot.
 The earlier decoder comparison is retained below. See [CAPTURE-0.3.md](CAPTURE-0.3.md)
 for build, microbenchmarks and a short live A/B comparison. Version 0.2 is the

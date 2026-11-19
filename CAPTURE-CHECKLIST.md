@@ -39,3 +39,15 @@ explicitly requested, bounded video bursts.
 SD recording is implemented in 0.4.0-dev and remains off by default. Synthetic
 mode tests and one real snapshot passed; see SD-VALIDATION.md. A matched live
 comparison across all modes and visual quality regression tests remain pending.
+
+
+## Standalone controls and level display (0.5)
+
+- [x] BOOT short snapshot / long periodic-record toggle without a short action on long release.
+- [x] LEFT/RIGHT channel steps and LEFT hold scan toggle, debounce and chord suppression.
+- [x] Configurable sparse interval (10–3600 s); invalid values preserve the current setting.
+- [x] Manual snapshots preserve the next periodic deadline; no-video opportunities skip empty writes.
+- [x] Relative RF baseband dBFS with gain shown, DC rejection and bounded update/redraw rates.
+- [x] Host gesture/power reference tests, cross-build/SRAM guards and on-board periodic recording/read-back.
+- [x] User button feedback check and cached command-history correlation.
+- [ ] Calibrated antenna strength/RSSI or SNR measurement; current meter is uncalibrated baseband power.

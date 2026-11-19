@@ -1,0 +1,8 @@
+PASS discriminator reference, RAM/control and dispatch
+PASS PGM header bounds, metadata and PAL/NTSC dimensions
+PASS key gestures, debounce, hold/release, chords, wrap and IQ variance reference
+...
+----------------------------------------------------------------------
+Ran 3 tests in 24.543s
+
+OK

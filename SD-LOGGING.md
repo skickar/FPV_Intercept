@@ -1,4 +1,4 @@
-# SD snapshot logging — prototype 0.4.0-dev
+# SD snapshot logging — prototype 0.5.0-dev
 
 This implements a first recorder on the Waveshare board's shared SPI bus.
 It writes viewable grayscale PGM images rather than compressed video.
@@ -14,7 +14,8 @@ the card or power down while writes are outstanding.
 |---|---|
 | `SDSTATUS` | Mount/readiness, mode, outstanding images, busy, saves/drops, errors, I/O timings, free space, last file and CRC |
 | `SNAP` | Request one image when valid video or the explicitly enabled synthetic pattern is available |
-| `REC LIVE` | Save approximately one snapshot every 10 seconds; target 15 Hz preview |
+| `REC LIVE` | Save at the configured sparse interval (10 seconds by default); target 15 Hz preview |
+| `REC EVERY 30` | Set a 30-second interval and start sparse recording; range 10–3600 seconds |
 | `REC LOG` | Target 2 snapshots/s and 5 Hz preview; achieved rate depends on card/display work |
 | `REC OFF` | Stop new requests, drain queued images, restore 15 Hz preview |
 | `SDVERIFY` | With recording stopped and the queue empty, read back the last completed image and verify its pixel CRC/size |
@@ -28,6 +29,19 @@ If no image is available, the opportunity is `skipped`, not a saved empty file.
 Full queues increment `drop`; capture never waits for a recording buffer.
 The UI says RECORDING while automatic recording is enabled; test data is
 explicitly labelled TEST RECORDING.
+
+## Buttons and screen
+
+Tap BOOT to request one snapshot. Hold BOOT for about 1.3 seconds to toggle
+periodic snapshots using the configured sparse interval. Tap LEFT/RIGHT to
+change channels; hold LEFT to toggle scanning. The short action occurs on
+release and is suppressed after a long action. Chords are ignored.
+
+The footer shows the auto interval/save count, saving state and temporary
+success/no-video/error feedback. Save counts are per boot, while filenames
+continue after existing recordings. `REC EVERY N` settings last for the
+current boot; no recording or interval setting is persisted to flash. Power-up
+starts with recording off and a 10-second interval.
 
 ## Files and interpretation
 

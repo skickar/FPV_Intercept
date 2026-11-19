@@ -12,4 +12,7 @@ cc -O2 -fsanitize=address,undefined -Imain \
 cc -Wall -Wextra -Werror -fsanitize=address,undefined -Imain \
   tests/prototype/pgm.c -o "$task_tmp/pgm"
 "$task_tmp/pgm"
+cc -Wall -Wextra -Werror -fsanitize=address,undefined -Imain \
+  tests/prototype/controls_level.c -lm -o "$task_tmp/controls_level"
+"$task_tmp/controls_level"
 python3 -m unittest discover -s tests -p test_espsoup_c5.py

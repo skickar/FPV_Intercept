@@ -9,6 +9,7 @@
 #include <stdbool.h>
 #include "fpv_pixels.h"
 #include "fpv_sd.h"
+#include "fpv_controls.h"
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
 #include "driver/spi_master.h"
@@ -36,6 +37,10 @@ static bool horizontal, vertical, scan, test_pattern;
 static int64_t last_line;
 static uint32_t frames, line_count;
 static uint8_t gray_lut[256];
+static int signal_db10;
+static unsigned signal_gain;
+static int64_t signal_at,notice_until;
+static char notice[27];
 
 static bool IRAM_ATTR color_done(esp_lcd_panel_io_handle_t io, esp_lcd_panel_io_event_data_t *ev, void *arg) {
     (void)io; (void)ev; (void)arg;
@@ -117,6 +122,7 @@ static bool letter_pixel(const char *text,int x,int y,int x0,int y0) {
     unsigned pos=x/12;
     if (pos>=strlen(text) || (x%12)>=10) return false;
     char c=text[pos]; int idx=c>='0'&&c<='9'?c-'0':c>='A'&&c<='Z'?c-'A'+10:-1;
+    if(c=='-')return y/2==3;
     return idx>=0 && ((font[idx][(x%12)/2]>>(y/2))&1);
 }
 /* The panel retains the write cursor across data-only SPI chunks. Set a
@@ -130,13 +136,13 @@ static void rectangle(int y, int height) {
 static void completed(void) {
     if(!xSemaphoreTake(done,pdMS_TO_TICKS(1000)))abort();
 }
-static void draw_text_area(int y0, const char *text, bool green) {
-    rectangle(y0,40);
-    for(int y=y0;y<y0+40;y+=STRIPE_ROWS) {
+static void draw_text_area(int y0,int height,const char *text,bool green) {
+    rectangle(y0,height);
+    for(int y=y0;y<y0+height;y+=STRIPE_ROWS) {
         uint8_t *pixels=stripe[0];
         for(int yy=0;yy<STRIPE_ROWS;yy++)for(int x=0;x<320;x++) {
             unsigned o=(yy*320+x)*3;
-            bool ink=letter_pixel(text,x,y+yy,10,y0+(y0?16:12));
+            bool ink=letter_pixel(text,x,y+yy,10,y0+(height-14)/2);
             pixels[o]=ink?(green?80:240):4;
             pixels[o+1]=ink?(green?220:180):8;
             pixels[o+2]=ink?80:12;
@@ -149,23 +155,45 @@ static void draw_text_area(int y0, const char *text, bool green) {
 static void display_task(void *arg) {
     (void)arg;
     uint8_t row[FPV_WIDTH];
-    char previous_top[28]="", previous_bottom[28]="";
+    char previous_top[28]="",previous_rf[28]="",previous_bottom[28]="",previous_sd[28]="";
+    char rf[28]="RF WAITING";
+    int64_t meter_at=0;
     bool previous_live=false, previous_pattern=false, initialized=false;
     for (;;) {
         int64_t frame_start=esp_timer_get_time();
-        unsigned mhz,norm,hz; bool hl,vl,sc,tp; int64_t last;
+        unsigned mhz,norm,hz,gain;bool hl,vl,sc,tp;int64_t last,level_at,until;
+        int db10;char hint[27];
         portENTER_CRITICAL(&guard);
         mhz=frequency; norm=standard; hl=horizontal; vl=vertical; sc=scan;
         tp=test_pattern; last=last_line; hz=refresh_hz;
+        db10=signal_db10;gain=signal_gain;level_at=signal_at;
+        until=notice_until;memcpy(hint,notice,sizeof(hint));
         portEXIT_CRITICAL(&guard);
         bool live=hl&&vl&&frame_start-last<500000;
-        char top[28], bottom[28];
+        char top[28],bottom[28],sd_line[28];
         snprintf(top,sizeof(top),"FPV %u MHZ",mhz);
-        int recording=fpv_sd_mode();
+        fpv_sd_ui_t sd;fpv_sd_ui(&sd);int recording=sd.mode;
+        if(!level_at||frame_start-level_at>=1500000)snprintf(rf,sizeof(rf),"RF WAITING");
+        else if(frame_start-meter_at>=1000000||!meter_at||strcmp(top,previous_top)) {
+            int db=db10/10;
+            if(db< -99)db=-99;
+            if(db>0)db=0;
+            snprintf(rf,sizeof(rf),"RF %d DBFS G%u",db,gain%1000);
+            meter_at=frame_start;
+        }
+        if(frame_start<until)snprintf(sd_line,sizeof(sd_line),"%s",hint);
+        else if(!sd.ready||sd.error)snprintf(sd_line,sizeof(sd_line),"SD UNAVAILABLE");
+        else if(sd.outstanding)snprintf(sd_line,sizeof(sd_line),"SAVING %u QUEUED",sd.outstanding);
+        else if(recording==1)snprintf(sd_line,sizeof(sd_line),"AUTO %uS SAVED %u",sd.seconds%10000,sd.saved%10000000);
+        else if(recording==2)snprintf(sd_line,sizeof(sd_line),"LOG 2FPS SAVED %u",sd.saved%10000000);
+        else snprintf(sd_line,sizeof(sd_line),"BOOT SAVE HOLD AUTO");
         snprintf(bottom,sizeof(bottom),"%s",tp?(recording?"TEST RECORDING":"TEST PATTERN"):sc?"SCANNING":live?(recording?(norm==2?"NTSC RECORDING":"PAL RECORDING"):(norm==2?"NTSC LIVE":"PAL LIVE")):"NO VIDEO LOCK");
         xSemaphoreTake(spi_gate,portMAX_DELAY);
-        if(strcmp(top,previous_top)) {draw_text_area(0,top,true);strcpy(previous_top,top);}
-        if(strcmp(bottom,previous_bottom)) {draw_text_area(280,bottom,live);strcpy(previous_bottom,bottom);}
+        if(!initialized) {draw_text_area(0,40,"",false);draw_text_area(280,40,"",false);}
+        if(strcmp(top,previous_top)) {draw_text_area(4,16,top,true);strcpy(previous_top,top);}
+        if(strcmp(rf,previous_rf)) {draw_text_area(22,16,rf,true);strcpy(previous_rf,rf);}
+        if(strcmp(bottom,previous_bottom)) {draw_text_area(282,16,bottom,live);strcpy(previous_bottom,bottom);}
+        if(strcmp(sd_line,previous_sd)) {draw_text_area(302,16,sd_line,sd.ready&&!sd.error);strcpy(previous_sd,sd_line);}
         if(live||tp||!initialized||previous_live!=live||previous_pattern!=tp) {
             rectangle(40,240);
             unsigned queued=0, chunks=0;
@@ -243,6 +271,7 @@ void fpv_lcd_status(unsigned mhz,unsigned norm,bool hl,bool vl,bool scanning) {
     portENTER_CRITICAL(&guard);frequency=mhz;standard=norm;horizontal=hl;vertical=vl;scan=scanning;portEXIT_CRITICAL(&guard);
 }
 void fpv_lcd_clear(void) {
+    portENTER_CRITICAL(&guard);signal_at=0;portEXIT_CRITICAL(&guard);
     // Clear a row at a time; never hold an interrupt mask over the whole PSRAM frame.
     for(unsigned r=0;r<FPV_ROWS;r++) {portENTER_CRITICAL(&guard);memset(gray+r*FPV_WIDTH,64,FPV_WIDTH);row_ms[r]=0;row_flags[r]=0;portEXIT_CRITICAL(&guard);}
 }
@@ -250,11 +279,15 @@ void fpv_lcd_test(bool enabled) {portENTER_CRITICAL(&guard);test_pattern=enabled
 uint32_t fpv_lcd_frames(void) {portENTER_CRITICAL(&guard);uint32_t v=frames;portEXIT_CRITICAL(&guard);return v;}
 uint32_t fpv_lcd_line_count(void) {portENTER_CRITICAL(&guard);uint32_t v=line_count;portEXIT_CRITICAL(&guard);return v;}
 int fpv_lcd_button(void) {
-    static unsigned previous=7;static int64_t changed;
+    static fpv_keys_t keys=FPV_KEYS_INITIALIZER;
     unsigned bits=gpio_get_level(2)|(gpio_get_level(3)<<1)|(gpio_get_level(28)<<2);
-    int result=0;int64_t now=esp_timer_get_time();
-    if(bits!=previous && now-changed>150000) {unsigned down=previous&~bits;previous=bits;changed=now;result=down&1?-1:down&2?1:down&4?2:0;}
-    return result;
+    return fpv_keys_poll(&keys,bits,(uint32_t)(esp_timer_get_time()/1000));
+}
+void fpv_lcd_signal(int db10,unsigned gain) {
+    portENTER_CRITICAL(&guard);signal_db10=db10;signal_gain=gain;signal_at=esp_timer_get_time();portEXIT_CRITICAL(&guard);
+}
+void fpv_lcd_notice(const char *text) {
+    portENTER_CRITICAL(&guard);snprintf(notice,sizeof(notice),"%.26s",text);notice_until=esp_timer_get_time()+3000000;portEXIT_CRITICAL(&guard);
 }
 
 void fpv_lcd_refresh(unsigned hz) {portENTER_CRITICAL(&guard);refresh_hz=hz;portEXIT_CRITICAL(&guard);}

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-set(PROJECT_VER "0.4.0-dev")
+set(PROJECT_VER "0.5.0-dev")
 
 # S2 uses the ROM USB-OTG CDC driver; keep its pinned compatibility fix
 # scoped to this target so other chips retain their SDK components.

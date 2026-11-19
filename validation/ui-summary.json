@@ -1,0 +1,19 @@
+{
+  "frequency_mhz": 5880,
+  "gain": 50,
+  "rf_db10_before_video": -524,
+  "rf_db10_last": -3,
+  "recording_test": "REC EVERY 10 at ~1 s, manual SNAP at ~5 s, REC OFF at ~14 s. Absent-video skips occurred first; live video appeared before the next periodic deadline and one non-synthetic frame was saved at that deadline.",
+  "last_frame": "/FPVLOG/F0000043.PGM",
+  "crc32": "25c2fe4b",
+  "rf_note": "RF ADC level approached full scale; not antenna dBm or calibrated RSSI. No transmitter power or range inferred.",
+  "physical_button_test": "User saw no video lock with source off, AUTO RECORD ON and AUTO RECORD OFF; cached serial history contains SD SNAP queued and corresponding REC LIVE/OFF commands. No-video requests were skipped without empty files.",
+  "interval_bounds": "REC EVERY 30 accepted; REC EVERY 9 rejected; active interval remained 30 seconds.",
+  "periodic_frame_readback_verified": true,
+  "final_state": {
+    "carrier_mhz": 5880,
+    "recording": false,
+    "interval_seconds": 10,
+    "test_pattern": false
+  }
+}

@@ -1,6 +1,6 @@
 {
   "board": "ESP32-C5-LCD-2.73-EN",
-  "version": "prototype-0.4-dev",
+  "version": "prototype-0.5-dev",
   "chip": "esp32c5",
   "flash_size": "32MB",
   "flash_mode": "dio",
@@ -21,9 +21,9 @@
     {
       "file": "esp_sdr.bin",
       "offset": "0x10000",
-      "bytes": 1062832,
-      "sha256": "c972646998839526521f961750aeb97174b64e7c3c0dc8d29cc6e65c435ae356"
+      "bytes": 1065856,
+      "sha256": "99ab4b0b4576ca04f1e95f65c6b8cc3b47a65891dc6ccf02fe1556bd2b70fc15"
     }
   ],
-  "status": "development prototype; synthetic modes and real NTSC snapshot/read-back verified; recording off by default; visual quality qualification pending"
+  "status": "development prototype; button gestures physically checked; interval scheduler and RF on/off telemetry verified; recording off at boot; RF is uncalibrated dBFS"
 }
