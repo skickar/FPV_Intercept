@@ -28,6 +28,9 @@
 #define DM_CYC() 0u
 #endif
 #define DM_INLINE static inline __attribute__((always_inline))
+#ifndef VF_DUMP_ATTR
+#define VF_DUMP_ATTR
+#endif
 #ifndef VFP_ATTR
 #define VFP_ATTR          /* device: IRAM for the PARLIO discriminator (40 MS/s hot loop) */
 #endif
@@ -58,6 +61,7 @@ typedef struct { int32_t e8; int32_t len; } vf_run_t;  /* leading edge (Q8 bins,
 typedef struct {
     /* configuration */
     unsigned fin, D, px, std_force, pol_force, sel, rate_Bps;   /* pol_force: 0 auto, else device-domain +1/-1 as 1/2 */
+    unsigned dump_hot;    /* optional bit-identical 20 MS/s D2 discriminator in IRAM */
     /* derived by vf_init */
     unsigned B, nd, shl;
     /* caller-provided buffers */
@@ -120,13 +124,18 @@ DM_INLINE void vf_disc_t(const uint32_t *restrict w, unsigned nb, const uint8_t 
 }
 static void __attribute__((noinline)) DM_ATTR vf_disc_41(const uint32_t *w, unsigned nb, const uint8_t *t, unsigned s, int16_t *v) { vf_disc_t(w, nb, t, s, v, 4, 1, 0); }
 static void __attribute__((noinline)) DM_ATTR vf_disc_42(const uint32_t *w, unsigned nb, const uint8_t *t, unsigned s, int16_t *v) { vf_disc_t(w, nb, t, s, v, 4, 2, 0); }
+/* The flash control and RAM candidate instantiate the same integer algorithm. */
+static void __attribute__((noinline)) VF_DUMP_ATTR vf_disc_42_hot(const uint32_t *w, unsigned nb, const uint8_t *t, unsigned s, int16_t *v) { vf_disc_t(w, nb, t, s, v, 4, 2, 0); }
 static void __attribute__((noinline)) DM_ATTR vf_disc_44(const uint32_t *w, unsigned nb, const uint8_t *t, unsigned s, int16_t *v) { vf_disc_t(w, nb, t, s, v, 4, 4, 0); }
 static void __attribute__((noinline)) DM_ATTR vf_disc_21(const uint32_t *w, unsigned nb, const uint8_t *t, unsigned s, int16_t *v) { vf_disc_t(w, nb, t, s, v, 2, 1, 1); }
 static void __attribute__((noinline)) DM_ATTR vf_disc_22(const uint32_t *w, unsigned nb, const uint8_t *t, unsigned s, int16_t *v) { vf_disc_t(w, nb, t, s, v, 2, 2, 1); }
 static void vf_disc(const vf_t *s, const uint32_t *w, unsigned nb, int16_t *v) {
     switch (s->B * 8 + s->D) {
     case 33: vf_disc_41(w, nb, s->tab, s->qs, v); break;
-    case 34: vf_disc_42(w, nb, s->tab, s->qs, v); break;
+    case 34:
+        if (s->dump_hot) vf_disc_42_hot(w, nb, s->tab, s->qs, v);
+        else vf_disc_42(w, nb, s->tab, s->qs, v);
+        break;
     case 36: vf_disc_44(w, nb, s->tab, s->qs, v); break;
     case 17: vf_disc_21(w, nb, s->tab, s->qs, v); break;
     default: vf_disc_22(w, nb, s->tab, s->qs, v); break;

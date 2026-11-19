@@ -1,0 +1,8 @@
+{"event": "command", "command": "DFU", "result": {"ok": true, "written": 5}}
+{"event": "serial", "monotonic": 768514.60909229, "text": "FPV entering ROM downloader"}
+{"event": "serial", "monotonic": 768514.609140586, "text": "ESP-ROM:esp32c5-eco3-20250704"}
+{"event": "serial", "monotonic": 768514.609158586, "text": "Build:Jul  4 2025"}
+{"event": "serial", "monotonic": 768514.609173567, "text": "rst:0xc (SW_CPU),boot:0x2f (DOWNLOAD(UART0/USB))"}
+{"event": "serial", "monotonic": 768514.609186104, "text": "Core0 Saved PC:0x408008da"}
+{"event": "serial", "monotonic": 768514.609198122, "text": "waiting for download"}
+{"event": "capture_finished", "seconds": 2.0}

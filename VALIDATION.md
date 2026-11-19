@@ -1,8 +1,9 @@
 # Prototype validation — 19 November 2026
 
-**Current version: 0.2.** See [CONTINUITY-0.2.md](CONTINUITY-0.2.md) for the
-validated 15 Hz / 64% capture update and its raw evidence. The record below
-describes the original 0.1 baseline; its sizes, memory and rates are historical.
+**Current development candidate: 0.3.0-dev.** See [CAPTURE-0.3.md](CAPTURE-0.3.md)
+for completed checks and pending live A/B validation. Version 0.2 remains the
+validated performance baseline: [CONTINUITY-0.2.md](CONTINUITY-0.2.md). The record
+below describes 0.1; its sizes, memory and rates are historical.
 
 ## Original 0.1 baseline
 

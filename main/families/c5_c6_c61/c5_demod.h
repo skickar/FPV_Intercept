@@ -10,6 +10,7 @@
 #define DM_ATTR
 #define DM_CYC() esp_cpu_get_cycle_count()
 #define VFP_ATTR IRAM_ATTR
+#define VF_DUMP_ATTR IRAM_ATTR
 #include "demod_dsp.h"
 static vf_t vf_last; static gf_t gf_last;            /* DSTAT? */
 /* VFM colour (VFMCOLOR): the request of the last VFM line (nseg 0 = off) and the statistics of the last run */
@@ -388,10 +389,11 @@ static bool demod_command(const char *line) {
         uint32_t *hits = heap_caps_malloc(256 * 4, MALLOC_CAP_8BIT);
         if (!w || !v || !runs || !tab || !hits) { free(w); free(v); free(runs); free(tab); free(hits); reply("ERR mem\n"); return true; }
         memcpy(w, DUMP_BUF, 8192 * 4); memcpy(tab, vf_atan_tab, 4096);
-        uint32_t cy[12], c0;
+        uint32_t cy[13], c0;
 #define DMB(i, expr) do { c0 = esp_cpu_get_cycle_count(); expr; cy[i] = esp_cpu_get_cycle_count() - c0; } while (0)
         DMB(0, vf_disc_41(w, 2048, tab, 3, v)); DMB(1, vf_disc_42(w, 2048, tab, 3, v)); DMB(2, vf_disc_44(w, 2048, tab, 3, v));
         DMB(3, vf_disc_21(w, 4096, tab, 3, v)); DMB(4, vf_disc_22(w, 4096, tab, 3, v));
+        DMB(12, vf_disc_42_hot(w, 2048, tab, 3, v));
         vf_disc_42(w, 2048, tab, 3, v);
         DMB(5, vf_find_runs(v, 2048, 1, 0, runs, 384));
         static gf_t gb; memset(&gb, 0, sizeof(gb)); gb.R = 1; gb.sps = 4; gb.mode = 1; gb.len = 8; gb.sync = 0x12345678u; gb.nbits = 32; gf_init(&gb);
@@ -400,10 +402,10 @@ static bool demod_command(const char *line) {
         DMB(8, gf_scan_2_2(&gb, w, 4095, 0, 0, hits, 256, &ov)); DMB(9, gf_scan_4_8(&gb, w, 2047, 0, 0, hits, 256, &ov));
         DMB(10, gf_scan_1_8(&gb, w, 8191, 0, 0, hits, 256, &ov)); DMB(11, gf_scan_1_2(&gb, w, 8191, 0, 0, hits, 256, &ov));
 #undef DMB
-        char h[300];
-        snprintf(h, sizeof(h), "DMBENCH vfd41 %.2f vfd42 %.2f vfd44 %.2f vfd21 %.2f vfd22 %.2f runs20 %.2f gf14 %.2f gf24 %.2f gf22 %.2f gf48 %.2f gf18 %.2f gf12 %.2f\n",
+        char h[320];
+        snprintf(h, sizeof(h), "DMBENCH vfd41 %.2f vfd42 %.2f vfd44 %.2f vfd21 %.2f vfd22 %.2f runs20 %.2f gf14 %.2f gf24 %.2f gf22 %.2f gf48 %.2f gf18 %.2f gf12 %.2f vfd42_hot %.2f\n",
                  cy[0] / 8192.0, cy[1] / 8192.0, cy[2] / 8192.0, cy[3] / 8192.0, cy[4] / 8192.0, cy[5] / 8192.0, cy[6] / 8192.0, cy[7] / 8192.0, cy[8] / 8192.0,
-                 cy[9] / 8192.0, cy[10] / 8192.0, cy[11] / 8192.0);
+                 cy[9] / 8192.0, cy[10] / 8192.0, cy[11] / 8192.0, cy[12] / 8192.0);
         free(w); free(v); free(runs); free(tab); free(hits); reply(h); return true;
     }
     return false;

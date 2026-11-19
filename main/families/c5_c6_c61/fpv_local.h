@@ -33,6 +33,7 @@ static void fpv_tx_drain(void) {
 }
 static unsigned fpv_channel, fpv_carrier=5805, fpv_norm, fpv_gain=50;
 static bool fpv_custom,fpv_scan=true,fpv_pattern;
+static unsigned fpv_hot=1;
 static void fpv_step(int direction) {
     if(fpv_custom) {fpv_channel=direction<0?FPV_CHANNEL_COUNT-1:0;fpv_custom=false;}
     else fpv_channel=(fpv_channel+FPV_CHANNEL_COUNT+(direction<0?-1:1))%FPV_CHANNEL_COUNT;
@@ -68,11 +69,11 @@ static void fpv_run(void) {
     if(!capture||!table||!out||!bins||!runs) {reply("FPV ERROR decoder allocation\n");free(capture);free(table);free(out);free(bins);free(runs);return;}
     memcpy(table,vf_atan_tab,4096);
     fpv_tune(fpv_custom?fpv_carrier:fpv_channels[fpv_channel].mhz);
-    fpv_message("FPV prototype 0.2 dump20 grayscale128 commands: STATUS FREQ MHz SCAN NEXT PREV NORM 0|1|2 GAIN n LCDHZ 1..20 TEST ON|OFF CONSOLE DFU\n");
+    fpv_message("FPV prototype 0.3 candidate dump20 grayscale128 commands: STATUS FREQ MHz SCAN NEXT PREV NORM 0|1|2 GAIN n HOT 0|1 LCDHZ 1..20 TEST ON|OFF CONSOLE DFU\n");
     bool quit=false;
     int64_t status_at=0;
     while(!quit) {
-        vf_t video={.fin=20000000,.D=2,.px=FPV_WIDTH,.std_force=fpv_norm,.sel=1,.rate_Bps=0};
+        vf_t video={.fin=20000000,.D=2,.px=FPV_WIDTH,.std_force=fpv_norm,.sel=1,.rate_Bps=0,.dump_hot=fpv_hot};
         vf_init(&video);video.tab=table;video.bins=bins;video.runs=runs;video.maxruns=384;
         cont_t engine;
         cont_start(&engine,2,capture,words);
@@ -80,6 +81,7 @@ static void fpv_run(void) {
         bool retune=false,report=false,dfu=false;
         uint64_t dsp_us=0,image_us=0,previous_lost=0,previous_dsp=0,previous_image=0;
         uint64_t previous_copy=0,previous_wait=0,previous_render=0,previous_bytes=0;
+        uint64_t previous_disc=0,previous_sync_cyc=0,previous_slice=0;
         uint32_t previous_blocks=0,previous_frames=fpv_lcd_frames(),previous_lines=fpv_lcd_line_count();
         uint32_t previous_sync=0,previous_relocks=0;
         int64_t previous_stats=esp_timer_get_time();
@@ -117,6 +119,10 @@ static void fpv_run(void) {
                     fpv_custom=true;
                 } else if(sscanf(line,"NORM %u %c",&value,&extra)==1&&value<=2) {fpv_norm=value;retune=true;}
                 else if(sscanf(line,"GAIN %u %c",&value,&extra)==1&&value<=gain_max()) {fpv_gain=value;retune=true;}
+                else if(sscanf(line,"HOT %u %c",&value,&extra)==1&&value<=1) {
+                    fpv_hot=value;video.dump_hot=value;
+                    fpv_message(value?"FPV HOT 1\n":"FPV HOT 0\n");
+                }
                 else if(!strcmp(line,"TEST ON")||!strcmp(line,"TEST OFF")) {fpv_pattern=!strcmp(line,"TEST ON");fpv_lcd_test(fpv_pattern);fpv_message(fpv_pattern?"FPV TEST ON\n":"FPV TEST OFF\n");}
                 else if(sscanf(line,"LCDHZ %u %c",&value,&extra)==1&&value>=1&&value<=20) {fpv_lcd_refresh(value);fpv_message("FPV LCDHZ OK\n");}
                 else if(!strcmp(line,"CONSOLE"))quit=true;
@@ -134,21 +140,26 @@ static void fpv_run(void) {
                 uint32_t lcd_frames=fpv_lcd_frames(),lcd_lines=fpv_lcd_line_count();
                 uint32_t elapsed=(uint32_t)(now-previous_stats);
                 char msg[640];
-                snprintf(msg,sizeof(msg),"FPV mhz=%u norm=%u hlock=%d vlock=%d scan=%d test=%d sync=%" PRIu32 " lines=%" PRIu32 " lcd=%" PRIu32 " duty_permille=%u lost=%" PRIu64 " dt_us=%" PRIu32 " hz10=%u lps=%u copy_us=%u wait_us=%u dsp_us=%u image_us=%u render_us=%u spi_bytes=%u relocks=%" PRIu32 " tx_drop=%u internal=%u psram=%u\n",
+                snprintf(msg,sizeof(msg),"FPV mhz=%u norm=%u hlock=%d vlock=%d scan=%d test=%d hot=%u sync=%" PRIu32 " lines=%" PRIu32 " lcd=%" PRIu32 " duty_permille=%u lost=%" PRIu64 " dt_us=%" PRIu32 " hz10=%u lps=%u copy_us=%u wait_us=%u dsp_us=%u disc_us=%u sync_us=%u slice_us=%u image_us=%u render_us=%u spi_bytes=%u relocks=%" PRIu32 " tx_drop=%u internal=%u psram=%u\n",
                     fpv_carrier,video.std,video.locked,video.vlocked,fpv_scan,fpv_pattern,
-                    video.l_sync-previous_sync,lcd_lines,lcd_frames,
+                    fpv_hot,video.l_sync-previous_sync,lcd_lines,lcd_frames,
                     total?(unsigned)((uint64_t)blocks*words*1000/total):0,lost,elapsed,
                     elapsed?(unsigned)((uint64_t)(lcd_frames-previous_frames)*10000000/elapsed):0,
                     elapsed?(unsigned)((uint64_t)(lcd_lines-previous_lines)*1000000/elapsed):0,
                     (unsigned)((engine.copy_cyc-previous_copy)/240),
                     (unsigned)((engine.wait_cyc-previous_wait)/240),
-                    (unsigned)(dsp_us-previous_dsp),(unsigned)(image_us-previous_image),
+                    (unsigned)(dsp_us-previous_dsp),
+                    (unsigned)((video.cyc_disc-previous_disc)/240),
+                    (unsigned)((video.cyc_sync-previous_sync_cyc)/240),
+                    (unsigned)((video.cyc_slice-previous_slice)/240),
+                    (unsigned)(image_us-previous_image),
                     (unsigned)(render-previous_render),(unsigned)(bytes-previous_bytes),
                     video.relocks-previous_relocks,fpv_tx_drops,
                     (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),(unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
                 fpv_message(msg);status_at=now;report=false;
                 previous_blocks=engine.blocks;previous_lost=engine.lost;
                 previous_dsp=dsp_us;previous_image=image_us;
+                previous_disc=video.cyc_disc;previous_sync_cyc=video.cyc_sync;previous_slice=video.cyc_slice;
                 previous_copy=engine.copy_cyc;previous_wait=engine.wait_cyc;
                 previous_render=render;previous_bytes=bytes;
                 previous_frames=lcd_frames;previous_lines=lcd_lines;

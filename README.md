@@ -8,6 +8,13 @@ and **64% capture duty**, up from 5.5 Hz and 40–42% in version 0.1. The user
 confirmed a correctly drawn, noticeably smoother live picture. See
 [CONTINUITY-0.2.md](CONTINUITY-0.2.md) for measurements and limitations.
 
+The next development candidate is 0.3.0-dev: a selectable, bit-identical RAM
+discriminator and finer DSP profiling. Its live comparison is pending; the
+0.2 figures above remain the validated baseline. See
+[CAPTURE-CHECKLIST.md](CAPTURE-CHECKLIST.md) and
+[SD-RECORDING.md](SD-RECORDING.md) for the work checklist and proposed recording
+modes. SD recording is not implemented or enabled in this candidate.
+
 ## Upstream sources and credit
 
 - Receiver, RF capture, PAL/NTSC timing recovery and integer video DSP:
@@ -76,6 +83,7 @@ USB serial commands, newline terminated:
 | `NEXT` / `PREV` | Step through the supplied VTX table |
 | `NORM 0` / `1` / `2` | Automatic / PAL / NTSC |
 | `GAIN 50` | Fixed receiver gain code, not calibrated dB |
+| `HOT 0` / `HOT 1` | Original flash / candidate internal-RAM FM discriminator; switches without clearing sync |
 | `LCDHZ 15` | Set target video refresh rate, 1–20 Hz; achieved rate appears as `hz10` |
 | `TEST ON` / `TEST OFF` | Clearly labelled synthetic grayscale bars / received picture |
 | `CONSOLE` | Stop standalone reception and enter the upstream diagnostic console |
@@ -91,6 +99,10 @@ reporting interval (`dt_us`); counters remain intact across status reports.
 `tx_drop` counts messages dropped because the bounded USB queue was full.
 Phase timings are wall-time measurements that can include preemption; do not
 sum them as independent CPU utilization.
+The candidate adds `hot`, `disc_us`, `sync_us` and `slice_us`. The three DSP
+phase timings subdivide decoder work, including preemption; `hot` is the path
+selected at report time. Discard an interval spanning a HOT transition when
+comparing paths. The new status fields do not represent extra processing stages.
 Without a recent valid line the display says NO VIDEO LOCK, hiding stale imagery.
 
 ## Build

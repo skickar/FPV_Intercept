@@ -6,4 +6,7 @@ trap 'rm -rf "$task_tmp"' EXIT
 cc -Wall -Wextra -Werror -fsanitize=address,undefined -Imain \
   tests/prototype/pixels.c -o "$task_tmp/pixels"
 "$task_tmp/pixels"
+cc -O2 -fsanitize=address,undefined -Imain \
+  tests/prototype/discriminator.c -o "$task_tmp/discriminator"
+"$task_tmp/discriminator"
 python3 -m unittest discover -s tests -p test_espsoup_c5.py

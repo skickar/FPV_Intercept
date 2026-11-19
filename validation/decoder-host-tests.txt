@@ -1,0 +1,7 @@
+ld: warning: symbols in __TEXT,__fpv_hot (/private/var/folders/vd/5wrly8qx437d1tf6g38sq_t80000gn/T/discriminator-3b46e7.o) have unwind information, but it's not a code section (missing 'regular,pure_instructions' section flag)
+PASS discriminator reference, RAM/control and dispatch
+...
+----------------------------------------------------------------------
+Ran 3 tests in 24.304s
+
+OK
