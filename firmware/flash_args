@@ -1,0 +1,4 @@
+--flash-mode dio --flash-size 32MB --flash-freq 80m
+0x2000 bootloader.bin
+0x8000 partition-table.bin
+0x10000 esp_sdr.bin

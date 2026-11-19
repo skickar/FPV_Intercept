@@ -1,0 +1,6 @@
+User observation: Live camera picture is visible.
+Read-only fan-out telemetry, 19 November 2026:
+FPV mhz=5880 norm=2 hlock=1 vlock=1 scan=0 sync=360067 lines=280737 lcd=1573 duty_permille=412 lost=23474219 internal=49087 psram=8322312
+FPV mhz=5880 norm=2 hlock=1 vlock=1 scan=0 sync=373051 lines=290797 lcd=1584 duty_permille=413 lost=23405809 internal=49087 psram=8322312
+FPV mhz=5880 norm=2 hlock=1 vlock=1 scan=0 sync=386250 lines=300906 lcd=1595 duty_permille=419 lost=23178349 internal=49087 psram=8322312
+FPV mhz=5880 norm=2 hlock=1 vlock=1 scan=0 sync=398939 lines=311139 lcd=1606 duty_permille=404 lost=23826831 internal=49087 psram=8322312

@@ -1,0 +1,6 @@
+FPV entering ROM downloader
+ESP-ROM:esp32c5-eco3-20250704
+Build:Jul  4 2025
+rst:0xc (SW_CPU),boot:0x2f (DOWNLOAD(UART0/USB))
+Core0 Saved PC:0x408008da
+waiting for download

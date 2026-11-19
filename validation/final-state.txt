@@ -1,0 +1,35 @@
+TEST OFF {'ok': True, 'written': 10}
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=927 duty_permille=528 lost=18836605 internal=49087 psram=8322312
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=938 duty_permille=540 lost=18357815 internal=49087 psram=8322312
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=949 duty_permille=542 lost=18273615 internal=49087 psram=8322312
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=960 duty_permille=542 lost=18301973 internal=49087 psram=8322312
+SCAN {'ok': True, 'written': 6}
+OK
+OK
+FPV mhz=5845 norm=0 hlock=0 vlock=0 scan=1 sync=0 lines=0 lcd=971 duty_permille=539 lost=4014247 internal=49087 psram=8322312
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+FPV mhz=5745 norm=0 hlock=0 vlock=0 scan=1 sync=0 lines=0 lcd=982 duty_permille=614 lost=1093333 internal=49087 psram=8322312
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+FPV mhz=5771 norm=0 hlock=0 vlock=0 scan=1 sync=0 lines=0 lcd=992 duty_permille=539 lost=2823089 internal=49087 psram=8322312
+OK
+OK
+OK
+OK
+OK
+OK

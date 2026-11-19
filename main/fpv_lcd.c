@@ -1,0 +1,191 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Waveshare ESP32-C5-LCD-2.73. Panel command values adapted from Waveshare's
+ * example (Apache-2.0, see THIRD_PARTY-waveshare-LICENSE). No unbounded table walk.
+ * Raw RGB666 avoids the vendor driver's per-transfer RGB565 conversion.
+ */
+#include <stdio.h>
+#include <string.h>
+#include "fpv_lcd.h"
+#include <stdbool.h>
+#include "fpv_pixels.h"
+#include "driver/gpio.h"
+#include "driver/i2c_master.h"
+#include "driver/spi_master.h"
+#include "esp_heap_caps.h"
+#include "esp_check.h"
+#include "esp_lcd_panel_io.h"
+#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/semphr.h"
+#include "freertos/task.h"
+
+static esp_lcd_panel_io_handle_t lcd;
+static SemaphoreHandle_t done;
+static uint8_t *gray, *stripe;
+static portMUX_TYPE guard = portMUX_INITIALIZER_UNLOCKED;
+static unsigned frequency = 5805, standard;
+static bool horizontal, vertical, scan, test_pattern;
+static int64_t last_line;
+static uint32_t frames, line_count;
+static uint8_t gray_lut[256];
+
+static bool IRAM_ATTR color_done(esp_lcd_panel_io_handle_t io, esp_lcd_panel_io_event_data_t *ev, void *arg) {
+    (void)io; (void)ev; (void)arg;
+    BaseType_t wake = pdFALSE;
+    xSemaphoreGiveFromISR(done, &wake);
+    return wake == pdTRUE;
+}
+static esp_err_t cmd(int command, const void *data, size_t size) {
+    return esp_lcd_panel_io_tx_param(lcd, command, data, size);
+}
+static esp_err_t exp_write(i2c_master_dev_handle_t dev, uint8_t reg, uint16_t value, unsigned n) {
+    uint8_t data[] = {reg, (uint8_t)value, (uint8_t)(value >> 8)};
+    return i2c_master_transmit(dev, data, n + 1, 100);
+}
+static esp_err_t panel_start(void) {
+    i2c_master_bus_handle_t bus;
+    i2c_master_bus_config_t ic = {.i2c_port=0, .sda_io_num=27, .scl_io_num=26,
+        .clk_source=I2C_CLK_SRC_DEFAULT, .glitch_ignore_cnt=7, .flags.enable_internal_pullup=true};
+    ESP_RETURN_ON_ERROR(i2c_new_master_bus(&ic, &bus), "fpv", "I2C bus");
+    i2c_master_dev_handle_t dev;
+    i2c_device_config_t dc = {.dev_addr_length=I2C_ADDR_BIT_LEN_7, .device_address=0x24, .scl_speed_hz=100000};
+    ESP_RETURN_ON_ERROR(i2c_master_bus_add_device(bus, &dc, &dev), "fpv", "CH32");
+    // Only LCD reset IO0 becomes an output; preserve unrelated expander pins.
+    uint8_t reg=2, mode[2];
+    ESP_RETURN_ON_ERROR(i2c_master_transmit_receive(dev, &reg, 1, mode, 2, 100), "fpv", "CH32 mode");
+    ESP_RETURN_ON_ERROR(exp_write(dev, 2, (mode[0] | (mode[1]<<8)) | 1, 2), "fpv", "CH32 mode write");
+    reg=3; uint8_t levels[2];
+    ESP_RETURN_ON_ERROR(i2c_master_transmit_receive(dev, &reg, 1, levels, 2, 100), "fpv", "CH32 levels");
+    uint16_t level=levels[0] | (levels[1]<<8);
+    ESP_RETURN_ON_ERROR(exp_write(dev, 3, level & ~1, 2), "fpv", "reset low");
+    vTaskDelay(pdMS_TO_TICKS(20));
+    ESP_RETURN_ON_ERROR(exp_write(dev, 3, level | 1, 2), "fpv", "reset high");
+    vTaskDelay(pdMS_TO_TICKS(120));
+    ESP_RETURN_ON_ERROR(exp_write(dev, 5, 180, 1), "fpv", "backlight");
+    // De-select the shared SD socket. This prototype never mounts it.
+    gpio_set_direction(9, GPIO_MODE_OUTPUT); gpio_set_level(9, 1);
+    spi_bus_config_t spi = {.sclk_io_num=6, .mosi_io_num=7, .miso_io_num=-1,
+        .quadwp_io_num=-1, .quadhd_io_num=-1, .max_transfer_sz=320*8*3};
+    ESP_RETURN_ON_ERROR(spi_bus_initialize(SPI2_HOST, &spi, SPI_DMA_CH_AUTO), "fpv", "SPI");
+    esp_lcd_panel_io_spi_config_t io = {.dc_gpio_num=4, .cs_gpio_num=8, .pclk_hz=40000000,
+        .lcd_cmd_bits=8, .lcd_param_bits=8, .spi_mode=0, .trans_queue_depth=2,
+        .on_color_trans_done=color_done};
+    ESP_RETURN_ON_ERROR(esp_lcd_new_panel_io_spi((esp_lcd_spi_bus_handle_t)SPI2_HOST, &io, &lcd), "fpv", "LCD IO");
+    const struct { uint8_t code, n, data[15]; } init[] = {
+        {0xc0,2,{0x10,0x12}}, {0xc1,1,{0x66}}, {0xc5,3,{0,0x45,0x80}},
+        {0x36,1,{0x48}}, {0x3a,1,{0x66}}, {0xb0,1,{0x80}}, {0xb1,1,{0xa0}},
+        {0xb4,1,{2}}, {0xb6,3,{0,2,0x3b}},
+        {0xe0,15,{0,8,0x19,5,0x16,9,0x35,0x47,0x4a,4,0x0d,0x0c,0x30,0x33,0x0f}},
+        {0xe1,15,{0,8,0x19,5,0x16,9,0x35,0x47,0x4a,4,0x0d,0x0c,0x30,0x33,0x0f}},
+        {0xe9,1,{0}}, {0xf7,4,{0xa9,0x51,0x2c,0x82}}, {0x21,0,{0}}, {0x34,0,{0}}
+    };
+    for (unsigned i=0; i<sizeof(init)/sizeof(init[0]); i++)
+        ESP_RETURN_ON_ERROR(cmd(init[i].code,init[i].data,init[i].n), "fpv", "panel init");
+    ESP_RETURN_ON_ERROR(cmd(0x11,NULL,0), "fpv", "sleep out");
+    vTaskDelay(pdMS_TO_TICKS(120));
+    return cmd(0x29,NULL,0);
+}
+
+// Five columns, low bit at top. A compact 5x7 status font.
+static const uint8_t font[][5] = {
+    {0x3e,0x51,0x49,0x45,0x3e},{0,0x42,0x7f,0x40,0},{0x62,0x51,0x49,0x49,0x46},
+    {0x22,0x41,0x49,0x49,0x36},{0x18,0x14,0x12,0x7f,0x10},{0x27,0x45,0x45,0x45,0x39},
+    {0x3e,0x49,0x49,0x49,0x32},{1,0x71,9,5,3},{0x36,0x49,0x49,0x49,0x36},{0x26,0x49,0x49,0x49,0x3e},
+    {0x7e,9,9,9,0x7e},{0x7f,0x49,0x49,0x49,0x36},{0x3e,0x41,0x41,0x41,0x22},
+    {0x7f,0x41,0x41,0x22,0x1c},{0x7f,0x49,0x49,0x49,0x41},{0x7f,9,9,9,1},
+    {0x3e,0x41,0x49,0x49,0x7a},{0x7f,8,8,8,0x7f},{0,0x41,0x7f,0x41,0},
+    {0x20,0x40,0x41,0x3f,1},{0x7f,8,0x14,0x22,0x41},{0x7f,0x40,0x40,0x40,0x40},
+    {0x7f,2,0x0c,2,0x7f},{0x7f,4,8,0x10,0x7f},{0x3e,0x41,0x41,0x41,0x3e},
+    {0x7f,9,9,9,6},{0x3e,0x41,0x51,0x21,0x5e},{0x7f,9,0x19,0x29,0x46},
+    {0x26,0x49,0x49,0x49,0x32},{1,1,0x7f,1,1},{0x3f,0x40,0x40,0x40,0x3f},
+    {0x1f,0x20,0x40,0x20,0x1f},{0x3f,0x40,0x38,0x40,0x3f},
+    {0x63,0x14,8,0x14,0x63},{7,8,0x70,8,7},{0x61,0x51,0x49,0x45,0x43}
+};
+static bool letter_pixel(const char *text,int x,int y,int x0,int y0) {
+    x-=x0; y-=y0;
+    if (x<0 || y<0 || y>=14) return false;
+    unsigned pos=x/12;
+    if (pos>=strlen(text) || (x%12)>=10) return false;
+    char c=text[pos]; int idx=c>='0'&&c<='9'?c-'0':c>='A'&&c<='Z'?c-'A'+10:-1;
+    return idx>=0 && ((font[idx][(x%12)/2]>>(y/2))&1);
+}
+static void display_task(void *arg) {
+    (void)arg;
+    uint8_t row[FPV_WIDTH];
+    for (;;) {
+        unsigned mhz,norm; bool hl,vl,sc,tp; int64_t last;
+        portENTER_CRITICAL(&guard);
+        mhz=frequency; norm=standard; hl=horizontal; vl=vertical; sc=scan; tp=test_pattern; last=last_line;
+        portEXIT_CRITICAL(&guard);
+        bool live=hl&&vl&&esp_timer_get_time()-last<500000;
+        char top[28], bottom[28];
+        snprintf(top,sizeof(top),"FPV %u MHZ",mhz);
+        snprintf(bottom,sizeof(bottom),"%s",tp?"TEST PATTERN":sc?"SCANNING":live?(norm==2?"NTSC LIVE":"PAL LIVE"):"NO VIDEO LOCK");
+        for (int y0=0;y0<320;y0+=8) {
+            for (int y=y0;y<y0+8;y++) {
+                if (y>=40 && y<280 && live && !tp) {
+                    int sy=(y-40)*(norm==2?240:288)/240;
+                    portENTER_CRITICAL(&guard);
+                    memcpy(row,gray+sy*FPV_WIDTH,FPV_WIDTH);
+                    portEXIT_CRITICAL(&guard);
+                }
+                for (int x=0;x<320;x++) {
+                    uint8_t r=4,g=8,b=12;
+                    if (y>=40&&y<280) {
+                        uint8_t v=tp?(uint8_t)((x/40)*36):live?gray_lut[row[x*FPV_WIDTH/320]]:12;
+                        r=g=b=v;
+                    }
+                    if (letter_pixel(top,x,y,10,12)) {r=80;g=220;b=220;}
+                    if (letter_pixel(bottom,x,y,10,296)) {r=live?80:240;g=live?220:180;b=80;}
+                    unsigned o=((y-y0)*320+x)*3; stripe[o]=r&0xfc;stripe[o+1]=g&0xfc;stripe[o+2]=b&0xfc;
+                }
+            }
+            uint8_t xa[]={0,0,1,0x3f}, ya[]={0,(uint8_t)y0,1,(uint8_t)(y0+7)};
+            ya[0]=y0>>8;ya[2]=(y0+7)>>8;
+            ESP_ERROR_CHECK(cmd(0x2a,xa,4)); ESP_ERROR_CHECK(cmd(0x2b,ya,4));
+            ESP_ERROR_CHECK(esp_lcd_panel_io_tx_color(lcd,0x2c,stripe,320*8*3));
+            if (!xSemaphoreTake(done,pdMS_TO_TICKS(1000))) abort();
+            vTaskDelay(1);
+        }
+        portENTER_CRITICAL(&guard);frames++;portEXIT_CRITICAL(&guard);
+        vTaskDelay(pdMS_TO_TICKS(20));
+    }
+}
+esp_err_t fpv_lcd_init(void) {
+    gray=heap_caps_calloc(FPV_ROWS,FPV_WIDTH,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
+    stripe=heap_caps_malloc(320*8*3,MALLOC_CAP_DMA|MALLOC_CAP_INTERNAL);
+    done=xSemaphoreCreateBinary();
+    if (!gray||!stripe||!done) return ESP_ERR_NO_MEM;
+    for (unsigned i=0;i<256;i++) gray_lut[i]=fpv_luma(i);
+    ESP_RETURN_ON_ERROR(panel_start(), "fpv", "panel start");
+    gpio_config_t buttons={.pin_bit_mask=(1ULL<<2)|(1ULL<<3)|(1ULL<<28),.mode=GPIO_MODE_INPUT,.pull_up_en=1};
+    ESP_RETURN_ON_ERROR(gpio_config(&buttons),"fpv","buttons");
+    return xTaskCreate(display_task,"fpv_lcd",4096,NULL,1,NULL)==pdPASS?ESP_OK:ESP_ERR_NO_MEM;
+}
+void fpv_lcd_lines(const uint8_t *p,unsigned n,unsigned width) {
+    if(width!=FPV_WIDTH)return;
+    for(unsigned i=0;i<n;i++,p+=8+width) {
+        int row=fpv_row(p[0]|(p[1]<<8),p[2]);
+        if(row<0)continue;
+        portENTER_CRITICAL(&guard);
+        memcpy(gray+row*FPV_WIDTH,p+8,width);last_line=esp_timer_get_time();line_count++;
+        portEXIT_CRITICAL(&guard);
+    }
+}
+void fpv_lcd_status(unsigned mhz,unsigned norm,bool hl,bool vl,bool scanning) {
+    portENTER_CRITICAL(&guard);frequency=mhz;standard=norm;horizontal=hl;vertical=vl;scan=scanning;portEXIT_CRITICAL(&guard);
+}
+void fpv_lcd_clear(void) {
+    // Clear a row at a time; never hold an interrupt mask over the whole PSRAM frame.
+    for(unsigned r=0;r<FPV_ROWS;r++) {portENTER_CRITICAL(&guard);memset(gray+r*FPV_WIDTH,64,FPV_WIDTH);portEXIT_CRITICAL(&guard);}
+}
+void fpv_lcd_test(bool enabled) {portENTER_CRITICAL(&guard);test_pattern=enabled;portEXIT_CRITICAL(&guard);}
+uint32_t fpv_lcd_frames(void) {portENTER_CRITICAL(&guard);uint32_t v=frames;portEXIT_CRITICAL(&guard);return v;}
+uint32_t fpv_lcd_line_count(void) {portENTER_CRITICAL(&guard);uint32_t v=line_count;portEXIT_CRITICAL(&guard);return v;}
+int fpv_lcd_button(void) {
+    static unsigned previous=7;static int64_t changed;
+    unsigned bits=gpio_get_level(2)|(gpio_get_level(3)<<1)|(gpio_get_level(28)<<2);
+    int result=0;int64_t now=esp_timer_get_time();
+    if(bits!=previous && now-changed>150000) {unsigned down=previous&~bits;previous=bits;changed=now;result=down&1?-1:down&2?1:down&4?2:0;}
+    return result;
+}

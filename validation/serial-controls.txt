@@ -1,0 +1,18 @@
+FREQ 5805 {'ok': True, 'written': 11}
+NORM 0 {'ok': True, 'written': 8}
+STATUS {'ok': True, 'written': 8}
+OK
+FPV ERROR unknown command
+OK
+OK
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=493 duty_permille=542 lost=11013112 internal=49095 psram=8322312
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=503 duty_permille=538 lost=18459516 internal=49095 psram=8322312
+OK
+OK
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=514 duty_permille=540 lost=9993144 internal=49095 psram=8322312
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=525 duty_permille=538 lost=18437563 internal=49095 psram=8322312
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=530 duty_permille=542 lost=8275851 internal=49095 psram=8322312
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=541 duty_permille=537 lost=18501047 internal=49095 psram=8322312
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=552 duty_permille=526 lost=18939724 internal=49095 psram=8322312
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=563 duty_permille=537 lost=18477307 internal=49095 psram=8322312
+SCAN {'ok': True, 'written': 6}

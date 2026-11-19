@@ -1,0 +1,4 @@
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=698 duty_permille=510 lost=11792329 internal=49087 psram=8322312
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=709 duty_permille=515 lost=19393774 internal=49087 psram=8322312
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=720 duty_permille=510 lost=19548507 internal=49087 psram=8322312
+FPV mhz=5805 norm=0 hlock=0 vlock=0 scan=0 sync=0 lines=0 lcd=731 duty_permille=514 lost=19418518 internal=49087 psram=8322312

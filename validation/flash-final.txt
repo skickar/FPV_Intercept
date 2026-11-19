@@ -1,0 +1,4 @@
+Chip type:          ESP32-C5HR8 (revision v1.2)
+Crystal frequency:  48MHz
+Hash of data verified.
+Hard resetting with a watchdog...
