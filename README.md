@@ -9,8 +9,10 @@ confirmed a correctly drawn, noticeably smoother live picture. See
 [CONTINUITY-0.2.md](CONTINUITY-0.2.md) for measurements and limitations.
 
 The next development candidate is 0.3.0-dev: a selectable, bit-identical RAM
-discriminator and finer DSP profiling. Its live comparison is pending; the
-0.2 figures above remain the validated baseline. See
+discriminator and finer DSP profiling. A short live A/B burst measured 63.7%
+coverage with the flash control and 64.5% with the RAM candidate, both at
+14.9 Hz LCD refresh with a correct picture. This small exploratory result needs
+more repetitions; see [CAPTURE-0.3.md](CAPTURE-0.3.md). See
 [CAPTURE-CHECKLIST.md](CAPTURE-CHECKLIST.md) and
 [SD-RECORDING.md](SD-RECORDING.md) for the work checklist and proposed recording
 modes. SD recording is not implemented or enabled in this candidate.

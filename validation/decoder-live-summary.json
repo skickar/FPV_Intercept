@@ -1,0 +1,120 @@
+{
+  "capture_seconds": 10,
+  "frequency_mhz": 5880,
+  "standard": "NTSC",
+  "user_observation": "Picture stayed correct",
+  "method": "HOT 0 already selected before powering source; omit interval spanning HOT 1 acknowledgement; two locked intervals per path. First control interval began before monitor connection; all retained reports show H/V lock; first interval was not observed in full. Short exploratory burst, not a statistical or calibrated RF study.",
+  "excluded_transition_intervals": 1,
+  "paths": {
+    "0": {
+      "samples": 2,
+      "metrics": {
+        "duty_permille": {
+          "min": 636,
+          "median": 637.0,
+          "max": 638
+        },
+        "hz10": {
+          "min": 149,
+          "median": 149.0,
+          "max": 149
+        },
+        "lps": {
+          "min": 7936,
+          "median": 7954.0,
+          "max": 7972
+        },
+        "disc_us": {
+          "min": 889819,
+          "median": 890021.0,
+          "max": 890223
+        },
+        "sync_us": {
+          "min": 167485,
+          "median": 168984.0,
+          "max": 170483
+        },
+        "slice_us": {
+          "min": 450047,
+          "median": 450583.0,
+          "max": 451119
+        },
+        "dsp_us": {
+          "min": 1514071,
+          "median": 1516253.5,
+          "max": 1518436
+        },
+        "relocks": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "internal": {
+          "min": 40183,
+          "median": 40183.0,
+          "max": 40183
+        },
+        "psram": {
+          "min": 8322312,
+          "median": 8322312.0,
+          "max": 8322312
+        }
+      }
+    },
+    "1": {
+      "samples": 2,
+      "metrics": {
+        "duty_permille": {
+          "min": 644,
+          "median": 645.0,
+          "max": 646
+        },
+        "hz10": {
+          "min": 149,
+          "median": 149.0,
+          "max": 149
+        },
+        "lps": {
+          "min": 8075,
+          "median": 8076.5,
+          "max": 8078
+        },
+        "disc_us": {
+          "min": 878659,
+          "median": 882423.5,
+          "max": 886188
+        },
+        "sync_us": {
+          "min": 166726,
+          "median": 169051.5,
+          "max": 171377
+        },
+        "slice_us": {
+          "min": 455687,
+          "median": 456571.5,
+          "max": 457456
+        },
+        "dsp_us": {
+          "min": 1514150,
+          "median": 1514920.5,
+          "max": 1515691
+        },
+        "relocks": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "internal": {
+          "min": 40183,
+          "median": 40183.0,
+          "max": 40183
+        },
+        "psram": {
+          "min": 8322312,
+          "median": 8322312.0,
+          "max": 8322312
+        }
+      }
+    }
+  }
+}

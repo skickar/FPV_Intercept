@@ -25,5 +25,5 @@
       "sha256": "0ed6bdc1ad31872243b7479e6594d7b802642ab79e5b5f515498668e9f3b8808"
     }
   ],
-  "status": "candidate; live A/B comparison pending; SD recording not implemented"
+  "status": "development candidate; short live A/B tested; SD recording not implemented"
 }

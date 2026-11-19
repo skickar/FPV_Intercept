@@ -31,16 +31,47 @@ transition must be discarded from A/B comparisons.
 - Timed HOT switching through the existing serial portal was verified, without
   resetting H/V state or opening a competing USB reader.
 
-## Still needed
+## Short live A/B result
 
-A controlled live A/B burst and visual comparison. Do not compare unlabelled
-no-signal coverage against locked video. Keep the source power and placement
-unchanged, discard startup and transition intervals, and report lock/relocks,
-accepted lines, capture duty, LCD rate and memory along with the DSP phases.
-The user must explicitly power the drone for a short burst and switch it off
-promptly afterwards. No claim of higher range, lower end-to-end latency or
-gap-free capture is made.
+The user powered the same Baby Ape at 5880 MHz NTSC for a bounded 10-second
+recording and confirmed **"Picture stayed correct."** HOT 0 was selected before
+power-on; the capture helper dispatched HOT 1 at 4.18 seconds, acknowledged by
+the firmware without retuning. The interval containing that switch is excluded.
+Two locked report intervals remain for each path:
+
+| Metric | Original flash (HOT 0) | RAM candidate (HOT 1) |
+|---|---:|---:|
+| Capture coverage, median | 63.7% | 64.5% |
+| Accepted active lines/s, median | 7,954 | 8,076.5 |
+| LCD viewport refresh | 14.9 Hz | 14.9 Hz |
+| Decoder relocks | 0 | 0 |
+| Free internal memory | 40,183 bytes | 40,183 bytes |
+| Free PSRAM | 8,322,312 bytes | 8,322,312 bytes |
+
+This is a modest 0.8 percentage-point coverage increase and about 1.5% more
+accepted lines in this short comparison. It is not a statistical significance
+or calibrated RF/range/latency test. The first control interval started before
+the monitor connected; all retained reports show H/V lock, but the monitor did
+not observe the entire first interval. More repetitions would be needed to
+establish how reproducible the small gain is. Keep HOT 0 available.
+
+With the RAM path, median discriminator/sync/slice times per ~2-second interval
+were 882,424 / 169,052 / 456,572 us. These suggest roughly 58% / 11% / 30% of
+DSP wall time respectively. The decoder performs more blocks as coverage rises,
+so phase time per wall-clock interval is not a fixed-work benchmark. Further
+optimization should target the discriminator and slice loops before increasing
+LCD rate or adding compression.
+
+Raw records: `validation/decoder-live-ab.jsonl`; summary:
+`validation/decoder-live-summary.json`. PAL, controlled weak-signal recovery,
+long-run reliability and end-to-end latency remain untested in this iteration.
 
 SD logging is not enabled or implemented here. See SD-RECORDING.md for the
 proposed LIVE/sparse snapshot and LOG/slower preview modes and preservation
 of the installed card's existing files.
+
+Signal-removal checks earlier in this iteration (`decoder-signal-check.jsonl`)
+showed cleared H/V lock, unchanged accepted-line count and stable memory. The
+final signal check after the A/B run still reported locked video; it does not
+verify transmitter power-off. No further powered test was requested, and the
+user was reminded to disconnect the drone battery.

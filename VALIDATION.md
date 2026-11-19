@@ -1,8 +1,8 @@
 # Prototype validation — 19 November 2026
 
 **Current development candidate: 0.3.0-dev.** See [CAPTURE-0.3.md](CAPTURE-0.3.md)
-for completed checks and pending live A/B validation. Version 0.2 remains the
-validated performance baseline: [CONTINUITY-0.2.md](CONTINUITY-0.2.md). The record
+for build, microbenchmarks and a short live A/B comparison. Version 0.2 is the
+prior validated performance baseline: [CONTINUITY-0.2.md](CONTINUITY-0.2.md). The record
 below describes 0.1; its sizes, memory and rates are historical.
 
 ## Original 0.1 baseline

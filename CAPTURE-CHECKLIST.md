@@ -12,8 +12,8 @@ explicitly requested, bounded video bursts.
 - [x] Add separate discriminator, sync and pixel-slicing interval timings.
 - [x] Verify bit-exact discriminator output, existing DSP vectors, build and SRAM guard.
 - [x] Run the RAM/control benchmark on the physical board without a transmitter.
-- [ ] Compare capture duty, accepted lines, lock/relocks, refresh and memory in a short live A/B burst.
-- [ ] Keep only measured improvements; retain the control path for diagnosis.
+- [x] Compare capture duty, accepted lines, lock/relocks, refresh and memory in a short live A/B burst.
+- [x] Retain the RAM path after a modest positive short-burst result; keep the control for diagnosis.
 - [ ] Evaluate selective optimization of the next measured bottleneck.
 - [ ] Evaluate DC calibration and controlled gain sweeps separately, including retune recovery.
 - [ ] Test weak-signal recovery and stale-line handling with repeatable RF conditions.
