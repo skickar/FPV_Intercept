@@ -3,6 +3,11 @@
 Standalone grayscale analog FPV receiver for **Waveshare ESP32-C5-LCD-2.73-EN**.
 This is a prototype derived from ESPsoup, not an official upstream release.
 
+A dark-picture regression is under investigation. See
+[REGRESSION-STUDY.md](REGRESSION-STUDY.md) for per-board firmware assignments,
+matched test conditions and capture tools. The original board was restored to
+0.2; the new study board runs 0.5. No causal fix is claimed yet.
+
 Current development build **0.5.0-dev** adds button snapshot/auto controls, a
 configurable interval and an RF baseband level display. See
 [CONTROLS-0.5.md](CONTROLS-0.5.md). Version 0.4 introduced optional SD PGM snapshots, with

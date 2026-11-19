@@ -1,0 +1,33 @@
+{
+  "prepared_date": "2026-11-19",
+  "timezone": "Europe/Berlin",
+  "control": {
+    "usb_id": "10:BD:A3:DD:8F:64",
+    "version": "prototype-0.2",
+    "commit": "6548544",
+    "sha256": "6096f710928910a41c6ee7b2ce8bdcc3f251e85d775750475e5accbea4b660b1",
+    "flash_hash_verified": true,
+    "connected_at_preflight": false,
+    "fresh_boot_verification": "Pending reconnect; USB device was replaced after successful flash"
+  },
+  "candidate": {
+    "usb_id": "10:BD:A3:DD:8F:B0",
+    "version": "prototype-0.5",
+    "commit": "e19031e",
+    "sha256": "99ab4b0b4576ca04f1e95f65c6b8cc3b47a65891dc6ccf02fe1556bd2b70fc15",
+    "flash_hash_verified": true,
+    "fwopt_verified": true,
+    "slot_at_preparation": "AUTO-5",
+    "carrier_mhz": 5880,
+    "manual_gain": 50,
+    "norm_requested": 2,
+    "lcd_target_hz": 15,
+    "scan": false,
+    "test_pattern": false,
+    "recording": false,
+    "sd_mounted": false,
+    "sd_error": 263
+  },
+  "comparison_run": false,
+  "other_connected_devices": "Not part of this study; do not use as substitute controls"
+}

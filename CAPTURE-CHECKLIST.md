@@ -51,3 +51,15 @@ comparison across all modes and visual quality regression tests remain pending.
 - [x] Host gesture/power reference tests, cross-build/SRAM guards and on-board periodic recording/read-back.
 - [x] User button feedback check and cached command-history correlation.
 - [ ] Calibrated antenna strength/RSSI or SNR measurement; current meter is uncalibrated baseband power.
+
+
+## Dark-picture regression study preparation
+
+- [x] Restore original 8F:64 board to the verified 0.2 artifact; preserve development source.
+- [x] Identify/probe and flash only the new 8F:B0 board with 0.5; verify firmware/version and fixed settings.
+- [x] Audit unchanged luminance/gain helpers and record frequency/ADC-level confounders.
+- [x] Stage verified 0.2/0.3/0.4/0.5 app images for same-board crossover/bisection.
+- [x] Prepare identity-checked simultaneous telemetry and offline native-PGM statistics; test guards/CRC handling.
+- [ ] Reconnect original control, verify its boot and apply identical settings to both boards.
+- [ ] Run matched eight-second video comparison and record visual evidence with fixed scene/lighting.
+- [ ] Isolate firmware, gain, card state and recording work in separate tests; confirm a reproducible fix.

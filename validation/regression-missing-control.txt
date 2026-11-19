@@ -1,0 +1,5 @@
+usage: regression_capture.py [-h] [--portal PORTAL] [--control-id CONTROL_ID]
+                             [--candidate-id CANDIDATE_ID] [--candidate-only]
+                             [--seconds SECONDS] [--output OUTPUT]
+                             {identify,capture}
+regression_capture.py: error: control: expected one 10:BD:A3:DD:8F:64, found 0; do not substitute another slot

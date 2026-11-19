@@ -1,0 +1,17 @@
+{
+  "main/fpv_pixels.h": {
+    "unchanged": true,
+    "control_sha256": "a81f5816a874b8c1079451e2dbf93b7082c08cc468aadba1eaca79634dc5a48a",
+    "candidate_sha256": "a81f5816a874b8c1079451e2dbf93b7082c08cc468aadba1eaca79634dc5a48a"
+  },
+  "main/common/burst_gain.h": {
+    "unchanged": true,
+    "control_sha256": "3678f758a6d7689431e5e7df426d4beca4b474cbb22679eed607cd76bbcc4d52",
+    "candidate_sha256": "3678f758a6d7689431e5e7df426d4beca4b474cbb22679eed607cd76bbcc4d52"
+  },
+  "main/families/c5_c6_c61/c5_cont.h": {
+    "unchanged": true,
+    "control_sha256": "e3d6980f7012cac3457db0033e71a1bbad7f52b214591e62eb3eb39c7030fbb5",
+    "candidate_sha256": "e3d6980f7012cac3457db0033e71a1bbad7f52b214591e62eb3eb39c7030fbb5"
+  }
+}

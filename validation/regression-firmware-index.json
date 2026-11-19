@@ -1,0 +1,34 @@
+[
+  {
+    "version": "0.2",
+    "commit": "6548544c41f512e74ad22afd3f948841a997b129",
+    "file": "prototype-0.2.bin",
+    "offset": "0x10000",
+    "bytes": 985440,
+    "sha256": "6096f710928910a41c6ee7b2ce8bdcc3f251e85d775750475e5accbea4b660b1"
+  },
+  {
+    "version": "0.3",
+    "commit": "c7648c8fd8c3f65958fbece9fe5d7351204339a8",
+    "file": "prototype-0.3.bin",
+    "offset": "0x10000",
+    "bytes": 986416,
+    "sha256": "0ed6bdc1ad31872243b7479e6594d7b802642ab79e5b5f515498668e9f3b8808"
+  },
+  {
+    "version": "0.4",
+    "commit": "e5ff057655a81f569329d79d211a2759b16d86cf",
+    "file": "prototype-0.4.bin",
+    "offset": "0x10000",
+    "bytes": 1062832,
+    "sha256": "c972646998839526521f961750aeb97174b64e7c3c0dc8d29cc6e65c435ae356"
+  },
+  {
+    "version": "0.5",
+    "commit": "e19031e5786de7da01f1fe9041143b26e4fc1eb8",
+    "file": "prototype-0.5.bin",
+    "offset": "0x10000",
+    "bytes": 1065856,
+    "sha256": "99ab4b0b4576ca04f1e95f65c6b8cc3b47a65891dc6ccf02fe1556bd2b70fc15"
+  }
+]

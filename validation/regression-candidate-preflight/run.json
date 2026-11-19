@@ -1,0 +1,16 @@
+{
+  "boards": {
+    "candidate": {
+      "usb_id": "10:BD:A3:DD:8F:B0",
+      "slot": "AUTO-5",
+      "devnode": "/dev/ttyACM0",
+      "monitor_port": 5007,
+      "physical_path": "platform-xhci-hcd.1-usb-0:2.1:1.0",
+      "device_event_sequence": 328
+    }
+  },
+  "seconds": 2.0,
+  "candidate_only": true,
+  "started_utc": "2026-11-19T20:37:01Z",
+  "note": "First status interval may begin before capture. No configuration or image-quality equivalence is inferred."
+}
