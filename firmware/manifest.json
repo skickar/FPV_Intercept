@@ -1,6 +1,6 @@
 {
   "board": "ESP32-C5-LCD-2.73-EN",
-  "version": "prototype-0.1",
+  "version": "prototype-0.2",
   "chip": "esp32c5",
   "flash_size": "32MB",
   "flash_mode": "dio",
@@ -21,8 +21,8 @@
     {
       "file": "esp_sdr.bin",
       "offset": "0x10000",
-      "bytes": 982848,
-      "sha256": "ac012b79d260057393c3c9196f9d43320d3ae8b86b71ba5d19303b317e3b989a"
+      "bytes": 985440,
+      "sha256": "6096f710928910a41c6ee7b2ce8bdcc3f251e85d775750475e5accbea4b660b1"
     }
   ]
 }

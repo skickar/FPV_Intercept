@@ -1,0 +1,44 @@
+{
+  "samples": 5,
+  "user_observation": "Correct picture and smoother",
+  "drone_on_capture_seconds": 10,
+  "frequency_mhz": 5880,
+  "standard": "NTSC",
+  "metrics": {
+    "duty_permille": {
+      "min": 641,
+      "median": 642,
+      "max": 642
+    },
+    "hz10": {
+      "min": 144,
+      "median": 149,
+      "max": 149
+    },
+    "lps": {
+      "min": 8000,
+      "median": 8032,
+      "max": 8043
+    },
+    "relocks": {
+      "min": 0,
+      "median": 0,
+      "max": 0
+    },
+    "tx_drop": {
+      "min": 0,
+      "median": 0,
+      "max": 0
+    },
+    "internal": {
+      "min": 40351,
+      "median": 40351,
+      "max": 40351
+    },
+    "psram": {
+      "min": 8322312,
+      "median": 8322312,
+      "max": 8322312
+    }
+  }
+}

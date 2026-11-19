@@ -1,6 +1,14 @@
 #include <assert.h>
 #include "fpv_pixels.h"
 int main(void) {
+    uint8_t source[128], expanded[960], lut[256];
+    for(unsigned i=0;i<256;i++)lut[i]=fpv_luma(i)&0xfc;
+    for(unsigned seed=0;seed<256;seed++) {
+        for(unsigned i=0;i<128;i++)source[i]=(uint8_t)(i*37+seed);
+        fpv_expand_row(expanded,source,lut);
+        for(unsigned x=0;x<320;x++)for(unsigned c=0;c<3;c++)
+            assert(expanded[x*3+c]==lut[source[x*128/320]]);
+    }
     // Exact active picture boundaries for each field. VBI and unlocked
     // records must never index the PSRAM image.
     assert(fpv_row(23,8)==0); assert(fpv_row(310,8)==287);

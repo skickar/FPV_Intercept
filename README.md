@@ -3,6 +3,11 @@
 Standalone grayscale analog FPV receiver for **Waveshare ESP32-C5-LCD-2.73-EN**.
 This is a prototype derived from ESPsoup, not an official upstream release.
 
+Version 0.2 is bench-tested at 5880 MHz NTSC: approximately **15 Hz LCD refresh**
+and **64% capture duty**, up from 5.5 Hz and 40–42% in version 0.1. The user
+confirmed a correctly drawn, noticeably smoother live picture. See
+[CONTINUITY-0.2.md](CONTINUITY-0.2.md) for measurements and limitations.
+
 ## Upstream sources and credit
 
 - Receiver, RF capture, PAL/NTSC timing recovery and integer video DSP:
@@ -42,7 +47,11 @@ FPV feasibility assessment.
 - ESPsoup finite-dump engine at 20 MS/s, integer FM discriminator and sync recovery.
 - Grayscale image: 128 samples per line, scaled to a 320 x 240 picture inside
   the square 320 x 320 LCD; PAL fields map 288 rows, NTSC fields 240.
-- PSRAM holds the latest image rows; SPI DMA sends RGB666 in eight-row strips.
+- PSRAM holds the latest image rows. Two independent eight-row DMA buffers
+  stream RGB666; the 320 x 240 viewport refreshes at a configurable 1–20 Hz
+  (15 Hz default), and static UI bands update only when changed.
+- Telemetry uses a bounded nonblocking USB queue and does not reset capture or
+  PAL/NTSC sync. Disconnecting the host drops new messages when the queue is full.
 - Capture gaps are measured. This build does **not** promise gapless reception,
   full analog resolution, flight-grade latency, audio, or colour.
 - Starts scanning the Baby Ape channel list; a sustained H/V sync lock stops it.
@@ -67,13 +76,21 @@ USB serial commands, newline terminated:
 | `NEXT` / `PREV` | Step through the supplied VTX table |
 | `NORM 0` / `1` / `2` | Automatic / PAL / NTSC |
 | `GAIN 50` | Fixed receiver gain code, not calibrated dB |
+| `LCDHZ 15` | Set target video refresh rate, 1–20 Hz; achieved rate appears as `hz10` |
 | `TEST ON` / `TEST OFF` | Clearly labelled synthetic grayscale bars / received picture |
 | `CONSOLE` | Stop standalone reception and enter the upstream diagnostic console |
 | `TV` | Restart standalone reception from the diagnostic console |
 | `DFU` | Stop capture and reboot into the ROM downloader |
 
-`lcd` is completed LCD refresh count, not decoded video frames or measured
-glass-to-glass FPS. `lines` is the count of active VLOCK line records accepted.
+`lcd` counts completed video-viewport transfers, including the synthetic test.
+It is not decoded video-frame FPS or glass-to-glass FPS. `hz10` is achieved
+viewport transfers/s multiplied by 10; static no-signal video is not resent.
+`lines` counts accepted active VLOCK line records; `lps` is its interval rate.
+`duty_permille`, `lost`, `sync`, `relocks` and timing fields describe the latest
+reporting interval (`dt_us`); counters remain intact across status reports.
+`tx_drop` counts messages dropped because the bounded USB queue was full.
+Phase timings are wall-time measurements that can include preemption; do not
+sum them as independent CPU utilization.
 Without a recent valid line the display says NO VIDEO LOCK, hiding stale imagery.
 
 ## Build
@@ -96,8 +113,9 @@ The board has 32 MB flash / 8 MB PSRAM / 48 MHz crystal, physically verified.
 
 Live reception is confirmed on this board: **5880 MHz, NTSC**, H/V sync locked,
 automatic scan stopped, and the user reports a visible live camera picture.
-The initial implementation refreshes the LCD at about 5.5 Hz and captures
-about 40–42% of samples while locked; reducing these gaps is the next priority.
+Version 0.2 refreshes the LCD at approximately 15 Hz and captures about 64% of
+samples while locked in the short NTSC bench test. The remaining sample gaps
+are measured; reception is not gapless.
 
 
 See `VALIDATION.md` for actual build and bench results. The tested build configuration is saved in `sdkconfig.prototype`. A successful DMA transfer

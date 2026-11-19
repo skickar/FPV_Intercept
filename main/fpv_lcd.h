@@ -14,3 +14,6 @@ void fpv_lcd_test(bool enabled);
 uint32_t fpv_lcd_frames(void);
 uint32_t fpv_lcd_line_count(void);
 int fpv_lcd_button(void);
+
+void fpv_lcd_refresh(unsigned hz);
+void fpv_lcd_metrics(uint64_t *render_us,uint64_t *bytes);

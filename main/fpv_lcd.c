@@ -21,7 +21,11 @@
 
 static esp_lcd_panel_io_handle_t lcd;
 static SemaphoreHandle_t done;
-static uint8_t *gray, *stripe;
+static uint8_t *gray, *stripe[2];
+#define STRIPE_ROWS 8
+#define STRIPE_BYTES (320 * STRIPE_ROWS * 3)
+static unsigned refresh_hz=15;
+static uint64_t rendered_us, transferred_bytes;
 static portMUX_TYPE guard = portMUX_INITIALIZER_UNLOCKED;
 static unsigned frequency = 5805, standard;
 static bool horizontal, vertical, scan, test_pattern;
@@ -109,58 +113,102 @@ static bool letter_pixel(const char *text,int x,int y,int x0,int y0) {
     char c=text[pos]; int idx=c>='0'&&c<='9'?c-'0':c>='A'&&c<='Z'?c-'A'+10:-1;
     return idx>=0 && ((font[idx][(x%12)/2]>>(y/2))&1);
 }
+/* The panel retains the write cursor across data-only SPI chunks. Set a
+ * rectangle once; subsequent -1 commands use the driver's queued DMA path.
+ * Two independent buffers are recycled only after their completion callback. */
+static void rectangle(int y, int height) {
+    uint8_t xa[]={0,0,1,0x3f}, ya[]={(uint8_t)(y>>8),(uint8_t)y,
+        (uint8_t)((y+height-1)>>8),(uint8_t)(y+height-1)};
+    ESP_ERROR_CHECK(cmd(0x2a,xa,4)); ESP_ERROR_CHECK(cmd(0x2b,ya,4));
+}
+static void completed(void) {
+    if(!xSemaphoreTake(done,pdMS_TO_TICKS(1000)))abort();
+}
+static void draw_text_area(int y0, const char *text, bool green) {
+    rectangle(y0,40);
+    for(int y=y0;y<y0+40;y+=STRIPE_ROWS) {
+        uint8_t *pixels=stripe[0];
+        for(int yy=0;yy<STRIPE_ROWS;yy++)for(int x=0;x<320;x++) {
+            unsigned o=(yy*320+x)*3;
+            bool ink=letter_pixel(text,x,y+yy,10,y0+(y0?16:12));
+            pixels[o]=ink?(green?80:240):4;
+            pixels[o+1]=ink?(green?220:180):8;
+            pixels[o+2]=ink?80:12;
+        }
+        ESP_ERROR_CHECK(esp_lcd_panel_io_tx_color(lcd,y==y0?0x2c:-1,pixels,STRIPE_BYTES));
+        completed();
+        portENTER_CRITICAL(&guard);transferred_bytes+=STRIPE_BYTES;portEXIT_CRITICAL(&guard);
+    }
+}
 static void display_task(void *arg) {
     (void)arg;
     uint8_t row[FPV_WIDTH];
+    char previous_top[28]="", previous_bottom[28]="";
+    bool previous_live=false, previous_pattern=false, initialized=false;
     for (;;) {
-        unsigned mhz,norm; bool hl,vl,sc,tp; int64_t last;
+        int64_t frame_start=esp_timer_get_time();
+        unsigned mhz,norm,hz; bool hl,vl,sc,tp; int64_t last;
         portENTER_CRITICAL(&guard);
-        mhz=frequency; norm=standard; hl=horizontal; vl=vertical; sc=scan; tp=test_pattern; last=last_line;
+        mhz=frequency; norm=standard; hl=horizontal; vl=vertical; sc=scan;
+        tp=test_pattern; last=last_line; hz=refresh_hz;
         portEXIT_CRITICAL(&guard);
-        bool live=hl&&vl&&esp_timer_get_time()-last<500000;
+        bool live=hl&&vl&&frame_start-last<500000;
         char top[28], bottom[28];
         snprintf(top,sizeof(top),"FPV %u MHZ",mhz);
         snprintf(bottom,sizeof(bottom),"%s",tp?"TEST PATTERN":sc?"SCANNING":live?(norm==2?"NTSC LIVE":"PAL LIVE"):"NO VIDEO LOCK");
-        for (int y0=0;y0<320;y0+=8) {
-            for (int y=y0;y<y0+8;y++) {
-                if (y>=40 && y<280 && live && !tp) {
-                    int sy=(y-40)*(norm==2?240:288)/240;
-                    portENTER_CRITICAL(&guard);
-                    memcpy(row,gray+sy*FPV_WIDTH,FPV_WIDTH);
-                    portEXIT_CRITICAL(&guard);
-                }
-                for (int x=0;x<320;x++) {
-                    uint8_t r=4,g=8,b=12;
-                    if (y>=40&&y<280) {
-                        uint8_t v=tp?(uint8_t)((x/40)*36):live?gray_lut[row[x*FPV_WIDTH/320]]:12;
-                        r=g=b=v;
+        if(strcmp(top,previous_top)) {draw_text_area(0,top,true);strcpy(previous_top,top);}
+        if(strcmp(bottom,previous_bottom)) {draw_text_area(280,bottom,live);strcpy(previous_bottom,bottom);}
+        if(live||tp||!initialized||previous_live!=live||previous_pattern!=tp) {
+            rectangle(40,240);
+            unsigned queued=0, chunks=0;
+            uint64_t render_sum=0;
+            for(unsigned y0=0;y0<240;y0+=STRIPE_ROWS,chunks++) {
+                if(queued==2) {completed();queued--;}
+                uint8_t *pixels=stripe[chunks&1];
+                int64_t render_start=esp_timer_get_time();
+                for(unsigned y=0;y<STRIPE_ROWS;y++) {
+                    if(live&&!tp) {
+                        unsigned sy=norm==2?y0+y:(y0+y)*6/5;
+                        portENTER_CRITICAL(&guard);
+                        memcpy(row,gray+sy*FPV_WIDTH,FPV_WIDTH);
+                        portEXIT_CRITICAL(&guard);
+                        fpv_expand_row(pixels+y*320*3,row,gray_lut);
+                    } else {
+                        for(unsigned x=0;x<320;x++) {
+                            uint8_t v=tp?(uint8_t)((x/40)*36)&0xfc:12;
+                            unsigned o=(y*320+x)*3;
+                            pixels[o]=pixels[o+1]=pixels[o+2]=v;
+                        }
                     }
-                    if (letter_pixel(top,x,y,10,12)) {r=80;g=220;b=220;}
-                    if (letter_pixel(bottom,x,y,10,296)) {r=live?80:240;g=live?220:180;b=80;}
-                    unsigned o=((y-y0)*320+x)*3; stripe[o]=r&0xfc;stripe[o+1]=g&0xfc;stripe[o+2]=b&0xfc;
                 }
+                render_sum+=esp_timer_get_time()-render_start;
+                ESP_ERROR_CHECK(esp_lcd_panel_io_tx_color(lcd,chunks? -1:0x2c,pixels,STRIPE_BYTES));
+                queued++;
             }
-            uint8_t xa[]={0,0,1,0x3f}, ya[]={0,(uint8_t)y0,1,(uint8_t)(y0+7)};
-            ya[0]=y0>>8;ya[2]=(y0+7)>>8;
-            ESP_ERROR_CHECK(cmd(0x2a,xa,4)); ESP_ERROR_CHECK(cmd(0x2b,ya,4));
-            ESP_ERROR_CHECK(esp_lcd_panel_io_tx_color(lcd,0x2c,stripe,320*8*3));
-            if (!xSemaphoreTake(done,pdMS_TO_TICKS(1000))) abort();
-            vTaskDelay(1);
+            while(queued) {completed();queued--;}
+            portENTER_CRITICAL(&guard);
+            frames++;rendered_us+=render_sum;transferred_bytes+=320*240*3;
+            portEXIT_CRITICAL(&guard);
+            initialized=true;previous_live=live;previous_pattern=tp;
         }
-        portENTER_CRITICAL(&guard);frames++;portEXIT_CRITICAL(&guard);
-        vTaskDelay(pdMS_TO_TICKS(20));
+        // Higher-priority display work blocks on DMA, allowing capture to run.
+        // Wait for a frame deadline, not for a tick after every stripe.
+        int64_t left=1000000/hz-(esp_timer_get_time()-frame_start);
+        if(left>0)vTaskDelay(pdMS_TO_TICKS((left+999)/1000));
+        else vTaskDelay(1);
     }
 }
 esp_err_t fpv_lcd_init(void) {
     gray=heap_caps_calloc(FPV_ROWS,FPV_WIDTH,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
-    stripe=heap_caps_malloc(320*8*3,MALLOC_CAP_DMA|MALLOC_CAP_INTERNAL);
-    done=xSemaphoreCreateBinary();
-    if (!gray||!stripe||!done) return ESP_ERR_NO_MEM;
-    for (unsigned i=0;i<256;i++) gray_lut[i]=fpv_luma(i);
+    stripe[0]=heap_caps_malloc(STRIPE_BYTES,MALLOC_CAP_DMA|MALLOC_CAP_INTERNAL);
+    stripe[1]=heap_caps_malloc(STRIPE_BYTES,MALLOC_CAP_DMA|MALLOC_CAP_INTERNAL);
+    done=xSemaphoreCreateCounting(2,0);
+    if (!gray||!stripe[0]||!stripe[1]||!done) return ESP_ERR_NO_MEM;
+    for (unsigned i=0;i<256;i++) gray_lut[i]=fpv_luma(i)&0xfc;
     ESP_RETURN_ON_ERROR(panel_start(), "fpv", "panel start");
     gpio_config_t buttons={.pin_bit_mask=(1ULL<<2)|(1ULL<<3)|(1ULL<<28),.mode=GPIO_MODE_INPUT,.pull_up_en=1};
     ESP_RETURN_ON_ERROR(gpio_config(&buttons),"fpv","buttons");
-    return xTaskCreate(display_task,"fpv_lcd",4096,NULL,1,NULL)==pdPASS?ESP_OK:ESP_ERR_NO_MEM;
+    return xTaskCreate(display_task,"fpv_lcd",4096,NULL,2,NULL)==pdPASS?ESP_OK:ESP_ERR_NO_MEM;
 }
 void fpv_lcd_lines(const uint8_t *p,unsigned n,unsigned width) {
     if(width!=FPV_WIDTH)return;
@@ -188,4 +236,9 @@ int fpv_lcd_button(void) {
     int result=0;int64_t now=esp_timer_get_time();
     if(bits!=previous && now-changed>150000) {unsigned down=previous&~bits;previous=bits;changed=now;result=down&1?-1:down&2?1:down&4?2:0;}
     return result;
+}
+
+void fpv_lcd_refresh(unsigned hz) {portENTER_CRITICAL(&guard);refresh_hz=hz;portEXIT_CRITICAL(&guard);}
+void fpv_lcd_metrics(uint64_t *render_us,uint64_t *bytes) {
+    portENTER_CRITICAL(&guard);*render_us=rendered_us;*bytes=transferred_bytes;portEXIT_CRITICAL(&guard);
 }

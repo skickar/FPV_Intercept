@@ -4,7 +4,17 @@ Reviewed 19 November 2026. This document proposes work; it does not claim that
 the improvements below are implemented or measured. The prototype firmware on
 the bench and the checked-in binaries remain the validated baseline.
 
-## Baseline
+## Completed in 0.2
+
+Viewport-only double-buffered DMA, cached UI bands, fast grayscale expansion,
+nonblocking telemetry that preserves sync, new timing/rate counters, and the
+custom-frequency/gain fixes are implemented and bench-validated. Live NTSC
+improved to approximately 15 Hz LCD refresh and 64% capture duty; see
+[CONTINUITY-0.2.md](CONTINUITY-0.2.md). The original review below is retained as
+a record; its descriptions of old behavior refer to 0.1. PAL, signal recovery,
+latency, persistence and continuous-capture research remain future work.
+
+## Original 0.1 baseline
 
 Live NTSC at 5880 MHz is visually confirmed on the Waveshare C5 LCD. Measured
 capture duty is approximately 40–42% while locked, and the display completes

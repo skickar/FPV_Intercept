@@ -9,17 +9,45 @@
 #include "soc/lp_aon_reg.h"
 #include "fpv_channels.h"
 
+/* A bounded, nonblocking USB queue. Only the capture task produces/drains it;
+ * an unplugged host can drop whole new messages but cannot stall acquisition. */
+static char fpv_tx[1024];
+static unsigned fpv_tx_head,fpv_tx_tail,fpv_tx_drops;
+static void fpv_tx_pump(void) {
+    if(fpv_tx_head==fpv_tx_tail)return;
+    unsigned off=fpv_tx_tail%sizeof(fpv_tx),n=fpv_tx_head-fpv_tx_tail;
+    if(n>sizeof(fpv_tx)-off)n=sizeof(fpv_tx)-off;
+    if(n>64)n=64;
+    int sent=burst_serial_try_send(fpv_tx+off,n);
+    if(sent>0)fpv_tx_tail+=(unsigned)sent;
+}
+static void fpv_message(const char *text) {
+    unsigned n=strlen(text);
+    if(n>sizeof(fpv_tx)-(fpv_tx_head-fpv_tx_tail)) {fpv_tx_drops++;return;}
+    for(unsigned i=0;i<n;i++)fpv_tx[(fpv_tx_head+i)%sizeof(fpv_tx)]=text[i];
+    fpv_tx_head+=n;
+}
+static void fpv_tx_drain(void) {
+    int64_t deadline=esp_timer_get_time()+100000;
+    while(fpv_tx_head!=fpv_tx_tail&&esp_timer_get_time()<deadline) {fpv_tx_pump();vTaskDelay(1);}
+}
 static unsigned fpv_channel, fpv_carrier=5805, fpv_norm, fpv_gain=50;
-static bool fpv_scan=true, fpv_pattern, fpv_console;
+static bool fpv_custom,fpv_scan=true,fpv_pattern;
+static void fpv_step(int direction) {
+    if(fpv_custom) {fpv_channel=direction<0?FPV_CHANNEL_COUNT-1:0;fpv_custom=false;}
+    else fpv_channel=(fpv_channel+FPV_CHANNEL_COUNT+(direction<0?-1:1))%FPV_CHANNEL_COUNT;
+}
 static void fpv_tune(unsigned mhz) {
     fpv_carrier=mhz;
     frequency_mhz=mhz-2; // ESPsoup's documented offset avoids the DC notch.
-    c5_khz_offset=0; rx_ready=false;
-    prepare_rx(); gain_command("GAIN MANUAL 50");
+    c5_khz_offset=0;rx_ready=false;
+    gain_mode=GAIN_MANUAL;gain_code=fpv_gain;
+    prepare_rx();
     fpv_lcd_clear();
     fpv_lcd_status(mhz,0,false,false,fpv_scan);
 }
 static void fpv_dfu(void) {
+    fpv_tx_drain();
     reply("FPV entering ROM downloader\n");
     vTaskDelay(pdMS_TO_TICKS(50));
     /* Loader cleanup adapted from C5VRX by Twotoz and contributors,
@@ -39,8 +67,8 @@ static void fpv_run(void) {
     vf_run_t *runs=heap_caps_malloc(384*sizeof(vf_run_t),MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
     if(!capture||!table||!out||!bins||!runs) {reply("FPV ERROR decoder allocation\n");free(capture);free(table);free(out);free(bins);free(runs);return;}
     memcpy(table,vf_atan_tab,4096);
-    fpv_tune(fpv_channels[fpv_channel].mhz);
-    reply("FPV prototype 0.1 dump20 grayscale128 commands: STATUS FREQ MHz SCAN NEXT PREV NORM 0|1|2 GAIN 0..80 TEST ON|OFF CONSOLE DFU\n");
+    fpv_tune(fpv_custom?fpv_carrier:fpv_channels[fpv_channel].mhz);
+    fpv_message("FPV prototype 0.2 dump20 grayscale128 commands: STATUS FREQ MHz SCAN NEXT PREV NORM 0|1|2 GAIN n LCDHZ 1..20 TEST ON|OFF CONSOLE DFU\n");
     bool quit=false;
     int64_t status_at=0;
     while(!quit) {
@@ -49,39 +77,50 @@ static void fpv_run(void) {
         cont_t engine;
         cont_start(&engine,2,capture,words);
         int64_t started=esp_timer_get_time(), ui_at=0, yield_at=0;
-        bool retune=false, report=false, dfu=false;
+        bool retune=false,report=false,dfu=false;
+        uint64_t dsp_us=0,image_us=0,previous_lost=0,previous_dsp=0,previous_image=0;
+        uint64_t previous_copy=0,previous_wait=0,previous_render=0,previous_bytes=0;
+        uint32_t previous_blocks=0,previous_frames=fpv_lcd_frames(),previous_lines=fpv_lcd_line_count();
+        uint32_t previous_sync=0,previous_relocks=0;
+        int64_t previous_stats=esp_timer_get_time();
+        fpv_lcd_metrics(&previous_render,&previous_bytes);
         uint32_t good_at=0;
         while(!retune&&!quit) {
-            if(!cont_next(&engine)) {reply("FPV ERROR capture timeout\n");break;}
+            if(!cont_next(&engine)) {fpv_message("FPV ERROR capture timeout\n");break;}
+            int64_t dsp_start=esp_timer_get_time();
             unsigned count=vf_block(&video,capture,words,engine.blk_gap,engine.blk_t0,out,maxl);
+            int64_t dsp_end=esp_timer_get_time();
             fpv_lcd_lines(out,count,FPV_WIDTH);
+            dsp_us+=dsp_end-dsp_start;image_us+=esp_timer_get_time()-dsp_end;
+            fpv_tx_pump();
             int64_t now=esp_timer_get_time();
             if(now-ui_at>50000) {fpv_lcd_status(fpv_carrier,video.std,video.locked,video.vlocked,fpv_scan);ui_at=now;}
-            // Give the SPI task CPU time. Capture gaps are tracked explicitly.
-            if(now-yield_at>2000) {vTaskDelay(1);yield_at=now;}
+            // LCD runs at priority 2 and blocks on DMA; it no longer needs us
+            // to sleep after every few capture blocks. Let idle run occasionally.
+            if(now-yield_at>250000) {vTaskDelay(1);yield_at=now;}
             char line[128];unsigned value;char extra;
             int button=fpv_lcd_button();
             if(button==-1||button==1) {
-                fpv_scan=false;fpv_channel=(fpv_channel+FPV_CHANNEL_COUNT+(button<0?-1:1))%FPV_CHANNEL_COUNT;
+                fpv_scan=false;fpv_step(button);
                 retune=true;
-            } else if(button==2) {fpv_scan=!fpv_scan;retune=true;}
+            } else if(button==2) {fpv_scan=!fpv_scan;if(fpv_scan)fpv_custom=false;retune=true;}
             if(burst_serial_poll_run_line(line,sizeof(line))) {
                 if(!line[0])continue; // Accept the bench portal's CRLF termination.
                 if(!strcmp(line,"DFU")||!strcmp(line,"dfu")) {dfu=true;retune=true;}
                 else if(!strcmp(line,"STATUS"))report=true;
-                else if(!strcmp(line,"SCAN")) {fpv_scan=true;retune=true;}
+                else if(!strcmp(line,"SCAN")) {fpv_scan=true;fpv_custom=false;retune=true;}
                 else if(!strcmp(line,"STOP")) {fpv_scan=false;}
                 else if(!strcmp(line,"NEXT")||!strcmp(line,"PREV")) {
-                    fpv_scan=false;fpv_channel=(fpv_channel+FPV_CHANNEL_COUNT+(!strcmp(line,"NEXT")?1:-1))%FPV_CHANNEL_COUNT;retune=true;
+                    fpv_scan=false;fpv_step(!strcmp(line,"NEXT")?1:-1);retune=true;
                 } else if(sscanf(line,"FREQ %u %c",&value,&extra)==1&&value>=4792&&value<=5990) {
                     fpv_scan=false;fpv_carrier=value;retune=true;
-                    // A custom frequency is handled after stopping the capture.
-                    fpv_channel=FPV_CHANNEL_COUNT;
+                    fpv_custom=true;
                 } else if(sscanf(line,"NORM %u %c",&value,&extra)==1&&value<=2) {fpv_norm=value;retune=true;}
-                else if(sscanf(line,"GAIN %u %c",&value,&extra)==1&&value<=80) {fpv_gain=value;retune=true;}
-                else if(!strcmp(line,"TEST ON")||!strcmp(line,"TEST OFF")) {fpv_pattern=!strcmp(line,"TEST ON");fpv_lcd_test(fpv_pattern);}
-                else if(!strcmp(line,"CONSOLE")) {fpv_console=true;quit=true;}
-                else reply("FPV ERROR unknown command\n");
+                else if(sscanf(line,"GAIN %u %c",&value,&extra)==1&&value<=gain_max()) {fpv_gain=value;retune=true;}
+                else if(!strcmp(line,"TEST ON")||!strcmp(line,"TEST OFF")) {fpv_pattern=!strcmp(line,"TEST ON");fpv_lcd_test(fpv_pattern);fpv_message(fpv_pattern?"FPV TEST ON\n":"FPV TEST OFF\n");}
+                else if(sscanf(line,"LCDHZ %u %c",&value,&extra)==1&&value>=1&&value<=20) {fpv_lcd_refresh(value);fpv_message("FPV LCDHZ OK\n");}
+                else if(!strcmp(line,"CONSOLE"))quit=true;
+                else fpv_message("FPV ERROR unknown command\n");
             }
             if(video.locked&&video.vlocked&&video.l_sync>=80) {
                 if(!good_at)good_at=(uint32_t)((now-started)/1000)+1;
@@ -89,29 +128,43 @@ static void fpv_run(void) {
             } else good_at=0;
             if(fpv_scan&&now-started>450000) {fpv_channel=(fpv_channel+1)%FPV_CHANNEL_COUNT;retune=true;}
             if(now-status_at>2000000||report) {
-                // Stop before serial output so USB backpressure never owns dump RAM.
-                cont_stop(&engine);
-                char msg[320];
-                uint64_t total=(uint64_t)engine.blocks*words+engine.lost;
-                unsigned duty=total?(unsigned)((uint64_t)engine.blocks*words*1000/total):0;
-                snprintf(msg,sizeof(msg),"FPV mhz=%u norm=%u hlock=%d vlock=%d scan=%d sync=%" PRIu32 " lines=%" PRIu32 " lcd=%" PRIu32 " duty_permille=%u lost=%" PRIu64 " internal=%u psram=%u\n",
-                    fpv_carrier,video.std,video.locked,video.vlocked,fpv_scan,video.l_sync,fpv_lcd_line_count(),fpv_lcd_frames(),duty,engine.lost,
+                uint64_t render,bytes;fpv_lcd_metrics(&render,&bytes);
+                uint32_t blocks=engine.blocks-previous_blocks;
+                uint64_t lost=engine.lost-previous_lost,total=(uint64_t)blocks*words+lost;
+                uint32_t lcd_frames=fpv_lcd_frames(),lcd_lines=fpv_lcd_line_count();
+                uint32_t elapsed=(uint32_t)(now-previous_stats);
+                char msg[640];
+                snprintf(msg,sizeof(msg),"FPV mhz=%u norm=%u hlock=%d vlock=%d scan=%d test=%d sync=%" PRIu32 " lines=%" PRIu32 " lcd=%" PRIu32 " duty_permille=%u lost=%" PRIu64 " dt_us=%" PRIu32 " hz10=%u lps=%u copy_us=%u wait_us=%u dsp_us=%u image_us=%u render_us=%u spi_bytes=%u relocks=%" PRIu32 " tx_drop=%u internal=%u psram=%u\n",
+                    fpv_carrier,video.std,video.locked,video.vlocked,fpv_scan,fpv_pattern,
+                    video.l_sync-previous_sync,lcd_lines,lcd_frames,
+                    total?(unsigned)((uint64_t)blocks*words*1000/total):0,lost,elapsed,
+                    elapsed?(unsigned)((uint64_t)(lcd_frames-previous_frames)*10000000/elapsed):0,
+                    elapsed?(unsigned)((uint64_t)(lcd_lines-previous_lines)*1000000/elapsed):0,
+                    (unsigned)((engine.copy_cyc-previous_copy)/240),
+                    (unsigned)((engine.wait_cyc-previous_wait)/240),
+                    (unsigned)(dsp_us-previous_dsp),(unsigned)(image_us-previous_image),
+                    (unsigned)(render-previous_render),(unsigned)(bytes-previous_bytes),
+                    video.relocks-previous_relocks,fpv_tx_drops,
                     (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),(unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
-                reply(msg);status_at=now;report=false;
-                // Restart cleanly after status. video.have_blk=0 re-acquires timing.
-                video.have_blk=0;video.locked=0;video.vlocked=0;video.acq_wait=0;
-                cont_start(&engine,2,capture,words);
+                fpv_message(msg);status_at=now;report=false;
+                previous_blocks=engine.blocks;previous_lost=engine.lost;
+                previous_dsp=dsp_us;previous_image=image_us;
+                previous_copy=engine.copy_cyc;previous_wait=engine.wait_cyc;
+                previous_render=render;previous_bytes=bytes;
+                previous_frames=lcd_frames;previous_lines=lcd_lines;
+                previous_sync=video.l_sync;previous_relocks=video.relocks;previous_stats=now;
             }
         }
         cont_stop(&engine);
         if(dfu)fpv_dfu();
         if(!quit) {
-            unsigned mhz=fpv_channel<FPV_CHANNEL_COUNT?fpv_channels[fpv_channel].mhz:fpv_carrier;
+            unsigned mhz=fpv_custom?fpv_carrier:fpv_channels[fpv_channel].mhz;
             fpv_tune(mhz);
-            char gain[32];snprintf(gain,sizeof(gain),"GAIN MANUAL %u",fpv_gain);gain_command(gain);
+
             vTaskDelay(1);
         }
     }
+    fpv_tx_drain();
     free(capture);free(table);free(out);free(bins);free(runs);
     fpv_lcd_status(fpv_carrier,0,false,false,false);
 }
