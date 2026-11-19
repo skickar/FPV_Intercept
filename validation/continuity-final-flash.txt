@@ -1,0 +1,4 @@
+Chip type:          ESP32-C5HR8 (revision v1.2)
+Wrote 985440 bytes (623967 compressed) at 0x00010000 in 4.6 seconds (1699.5 kbit/s).
+Hash of data verified.
+Hard resetting with a watchdog...

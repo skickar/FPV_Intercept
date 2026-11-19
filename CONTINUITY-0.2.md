@@ -63,6 +63,9 @@ camera frame, since missing source lines are retained from earlier reception.
 - Following power-off of the video source, a fresh eight-second recording shows
   H/V lock cleared, accepted-line count stopped, no synthetic pattern enabled,
   and zero SPI bytes for the cached static no-signal screen. Memory stayed stable.
+- With a custom 5880 MHz frequency selected, CONSOLE -> FWOPT? -> TV returned
+  to standalone reception without a crash or memory loss. The capability reply
+  confirmed waveshare-proto0.2.
 - The final metadata-only rebuild identifies the firmware as 0.2.0 and the
   ESPsoup capability string as waveshare-proto0.2; application behavior is the
   same code used in the live burst.

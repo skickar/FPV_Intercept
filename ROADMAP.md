@@ -124,3 +124,24 @@ Streaming that raw signal to a PC over the existing USB port is not viable.
 The feasibility judgments are engineering assessments based on these sources
 and this prototype's measured limits, not proofs that a future digital receiver
 is impossible. No new digital decoder has been implemented or tested here.
+
+## SD recording assessment
+
+The onboard microSD socket shares SPI with the LCD, so recording competes for
+bus time and CPU. Card write-latency spikes can create capture gaps unless
+writes are isolated behind a bounded queue. The current driver configures SPI
+MISO as unused; SD support also needs the board's GPIO5 MISO, SD SPI/FAT drivers,
+new memory-budget checks and bus-arbitration validation. Recording is not yet
+implemented.
+
+Start with timestamped source grayscale snapshots, not expanded RGB666:
+128 x 240 x 15 = 460,800 bytes/s for NTSC (PAL 128 x 288 x 15 = 552,960 bytes/s).
+The displayed 320 x 240 RGB666 image is 3,456,000 bytes/s at 15 Hz. These are
+raw payload rates excluding filesystem and SPI overhead. Software JPEG or
+video encoding would add CPU cost and needs separate profiling.
+
+Use a fixed-size PSRAM queue, preallocated/chunked files and batched writes.
+When the queue fills, drop recording frames and report the count rather than
+stalling reception. Capture/display take precedence; measure their rates and
+latency with recording off/on before choosing the supported record rate.
+PSRAM buffering absorbs short stalls, not sustained bandwidth overload.
