@@ -131,8 +131,9 @@ The onboard microSD socket shares SPI with the LCD, so recording competes for
 bus time and CPU. Card write-latency spikes can create capture gaps unless
 writes are isolated behind a bounded queue. The current driver configures SPI
 MISO as unused; SD support also needs the board's GPIO5 MISO, SD SPI/FAT drivers,
-new memory-budget checks and bus-arbitration validation. Recording is not yet
-implemented.
+new memory-budget checks and bus-arbitration validation. The initial assessment below is historical; recording is now implemented in
+prototype 0.4.0-dev. See SD-LOGGING.md and SD-VALIDATION.md for actual rates and
+remaining limits.
 
 Start with timestamped source grayscale snapshots, not expanded RGB666:
 128 x 240 x 15 = 460,800 bytes/s for NTSC (PAL 128 x 288 x 15 = 552,960 bytes/s).

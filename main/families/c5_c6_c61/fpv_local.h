@@ -5,6 +5,7 @@
  * Gaps are counted by cont_t; this is NOT sample-gapless reception.
  */
 #include "fpv_lcd.h"
+#include "fpv_sd.h"
 #include "esp_system.h"
 #include "soc/lp_aon_reg.h"
 #include "fpv_channels.h"
@@ -69,7 +70,7 @@ static void fpv_run(void) {
     if(!capture||!table||!out||!bins||!runs) {reply("FPV ERROR decoder allocation\n");free(capture);free(table);free(out);free(bins);free(runs);return;}
     memcpy(table,vf_atan_tab,4096);
     fpv_tune(fpv_custom?fpv_carrier:fpv_channels[fpv_channel].mhz);
-    fpv_message("FPV prototype 0.3 candidate dump20 grayscale128 commands: STATUS FREQ MHz SCAN NEXT PREV NORM 0|1|2 GAIN n HOT 0|1 LCDHZ 1..20 TEST ON|OFF CONSOLE DFU\n");
+    fpv_message("FPV prototype 0.4 SD candidate commands: STATUS SDSTATUS SNAP REC LIVE|LOG|OFF SDVERIFY FREQ MHz SCAN NEXT PREV NORM 0|1|2 GAIN n HOT 0|1 LCDHZ 1..20 TEST ON|OFF CONSOLE DFU\n");
     bool quit=false;
     int64_t status_at=0;
     while(!quit) {
@@ -108,7 +109,10 @@ static void fpv_run(void) {
             } else if(button==2) {fpv_scan=!fpv_scan;if(fpv_scan)fpv_custom=false;retune=true;}
             if(burst_serial_poll_run_line(line,sizeof(line))) {
                 if(!line[0])continue; // Accept the bench portal's CRLF termination.
-                if(!strcmp(line,"DFU")||!strcmp(line,"dfu")) {dfu=true;retune=true;}
+                char sd_reply[448];
+                if(fpv_sd_command(line,sd_reply,sizeof(sd_reply)))fpv_message(sd_reply);
+                else if((!strcmp(line,"DFU")||!strcmp(line,"dfu")||!strcmp(line,"CONSOLE"))&&!fpv_sd_idle())fpv_message("SD ERROR REC OFF and wait for idle before CONSOLE/DFU\n");
+                else if(!strcmp(line,"DFU")||!strcmp(line,"dfu")) {dfu=true;retune=true;}
                 else if(!strcmp(line,"STATUS"))report=true;
                 else if(!strcmp(line,"SCAN")) {fpv_scan=true;fpv_custom=false;retune=true;}
                 else if(!strcmp(line,"STOP")) {fpv_scan=false;}
@@ -157,6 +161,7 @@ static void fpv_run(void) {
                     video.relocks-previous_relocks,fpv_tx_drops,
                     (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),(unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
                 fpv_message(msg);status_at=now;report=false;
+                fpv_sd_command("SDSTATUS",msg,sizeof(msg));fpv_message(msg);
                 previous_blocks=engine.blocks;previous_lost=engine.lost;
                 previous_dsp=dsp_us;previous_image=image_us;
                 previous_disc=video.cyc_disc;previous_sync_cyc=video.cyc_sync;previous_slice=video.cyc_slice;

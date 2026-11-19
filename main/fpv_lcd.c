@@ -8,6 +8,7 @@
 #include "fpv_lcd.h"
 #include <stdbool.h>
 #include "fpv_pixels.h"
+#include "fpv_sd.h"
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
 #include "driver/spi_master.h"
@@ -21,6 +22,9 @@
 
 static esp_lcd_panel_io_handle_t lcd;
 static SemaphoreHandle_t done;
+static SemaphoreHandle_t spi_gate;
+static uint32_t *row_ms;
+static uint8_t *row_flags;
 static uint8_t *gray, *stripe[2];
 #define STRIPE_ROWS 8
 #define STRIPE_BYTES (320 * STRIPE_ROWS * 3)
@@ -66,11 +70,13 @@ static esp_err_t panel_start(void) {
     ESP_RETURN_ON_ERROR(exp_write(dev, 3, level | 1, 2), "fpv", "reset high");
     vTaskDelay(pdMS_TO_TICKS(120));
     ESP_RETURN_ON_ERROR(exp_write(dev, 5, 180, 1), "fpv", "backlight");
-    // De-select the shared SD socket. This prototype never mounts it.
+    // SD must enter SPI mode before any LCD traffic; never formats the card.
     gpio_set_direction(9, GPIO_MODE_OUTPUT); gpio_set_level(9, 1);
-    spi_bus_config_t spi = {.sclk_io_num=6, .mosi_io_num=7, .miso_io_num=-1,
+    gpio_set_direction(8, GPIO_MODE_OUTPUT); gpio_set_level(8, 1);
+    spi_bus_config_t spi = {.sclk_io_num=6, .mosi_io_num=7, .miso_io_num=5,
         .quadwp_io_num=-1, .quadhd_io_num=-1, .max_transfer_sz=320*8*3};
     ESP_RETURN_ON_ERROR(spi_bus_initialize(SPI2_HOST, &spi, SPI_DMA_CH_AUTO), "fpv", "SPI");
+    fpv_sd_init(spi_gate);
     esp_lcd_panel_io_spi_config_t io = {.dc_gpio_num=4, .cs_gpio_num=8, .pclk_hz=40000000,
         .lcd_cmd_bits=8, .lcd_param_bits=8, .spi_mode=0, .trans_queue_depth=2,
         .on_color_trans_done=color_done};
@@ -155,7 +161,9 @@ static void display_task(void *arg) {
         bool live=hl&&vl&&frame_start-last<500000;
         char top[28], bottom[28];
         snprintf(top,sizeof(top),"FPV %u MHZ",mhz);
-        snprintf(bottom,sizeof(bottom),"%s",tp?"TEST PATTERN":sc?"SCANNING":live?(norm==2?"NTSC LIVE":"PAL LIVE"):"NO VIDEO LOCK");
+        int recording=fpv_sd_mode();
+        snprintf(bottom,sizeof(bottom),"%s",tp?(recording?"TEST RECORDING":"TEST PATTERN"):sc?"SCANNING":live?(recording?(norm==2?"NTSC RECORDING":"PAL RECORDING"):(norm==2?"NTSC LIVE":"PAL LIVE")):"NO VIDEO LOCK");
+        xSemaphoreTake(spi_gate,portMAX_DELAY);
         if(strcmp(top,previous_top)) {draw_text_area(0,top,true);strcpy(previous_top,top);}
         if(strcmp(bottom,previous_bottom)) {draw_text_area(280,bottom,live);strcpy(previous_bottom,bottom);}
         if(live||tp||!initialized||previous_live!=live||previous_pattern!=tp) {
@@ -191,6 +199,8 @@ static void display_task(void *arg) {
             portEXIT_CRITICAL(&guard);
             initialized=true;previous_live=live;previous_pattern=tp;
         }
+        xSemaphoreGive(spi_gate); // all LCD DMA completed before SD can use SPI
+        fpv_sd_service(); // copies only; filesystem work belongs to the writer
         // Higher-priority display work blocks on DMA, allowing capture to run.
         // Wait for a frame deadline, not for a tick after every stripe.
         int64_t left=1000000/hz-(esp_timer_get_time()-frame_start);
@@ -200,10 +210,18 @@ static void display_task(void *arg) {
 }
 esp_err_t fpv_lcd_init(void) {
     gray=heap_caps_calloc(FPV_ROWS,FPV_WIDTH,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
+    row_ms=heap_caps_calloc(FPV_ROWS,sizeof(*row_ms),MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
+    row_flags=heap_caps_calloc(FPV_ROWS,1,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
     stripe[0]=heap_caps_malloc(STRIPE_BYTES,MALLOC_CAP_DMA|MALLOC_CAP_INTERNAL);
     stripe[1]=heap_caps_malloc(STRIPE_BYTES,MALLOC_CAP_DMA|MALLOC_CAP_INTERNAL);
     done=xSemaphoreCreateCounting(2,0);
-    if (!gray||!stripe[0]||!stripe[1]||!done) return ESP_ERR_NO_MEM;
+    // No priority inheritance: an LCD waiting for SD must not raise the
+    // polling SD writer above RF capture priority. This binary gate protects
+    // only the bus; the receiver never waits on it. Equal-priority capture and
+    // writer tasks time-slice while card operations are CPU-active.
+    spi_gate=xSemaphoreCreateBinary();
+    if(spi_gate)xSemaphoreGive(spi_gate);
+    if (!gray||!row_ms||!row_flags||!stripe[0]||!stripe[1]||!done||!spi_gate) return ESP_ERR_NO_MEM;
     for (unsigned i=0;i<256;i++) gray_lut[i]=fpv_luma(i)&0xfc;
     ESP_RETURN_ON_ERROR(panel_start(), "fpv", "panel start");
     gpio_config_t buttons={.pin_bit_mask=(1ULL<<2)|(1ULL<<3)|(1ULL<<28),.mode=GPIO_MODE_INPUT,.pull_up_en=1};
@@ -217,6 +235,7 @@ void fpv_lcd_lines(const uint8_t *p,unsigned n,unsigned width) {
         if(row<0)continue;
         portENTER_CRITICAL(&guard);
         memcpy(gray+row*FPV_WIDTH,p+8,width);last_line=esp_timer_get_time();line_count++;
+        row_ms[row]=(uint32_t)(last_line/1000);row_flags[row]=p[2];
         portEXIT_CRITICAL(&guard);
     }
 }
@@ -225,7 +244,7 @@ void fpv_lcd_status(unsigned mhz,unsigned norm,bool hl,bool vl,bool scanning) {
 }
 void fpv_lcd_clear(void) {
     // Clear a row at a time; never hold an interrupt mask over the whole PSRAM frame.
-    for(unsigned r=0;r<FPV_ROWS;r++) {portENTER_CRITICAL(&guard);memset(gray+r*FPV_WIDTH,64,FPV_WIDTH);portEXIT_CRITICAL(&guard);}
+    for(unsigned r=0;r<FPV_ROWS;r++) {portENTER_CRITICAL(&guard);memset(gray+r*FPV_WIDTH,64,FPV_WIDTH);row_ms[r]=0;row_flags[r]=0;portEXIT_CRITICAL(&guard);}
 }
 void fpv_lcd_test(bool enabled) {portENTER_CRITICAL(&guard);test_pattern=enabled;portEXIT_CRITICAL(&guard);}
 uint32_t fpv_lcd_frames(void) {portENTER_CRITICAL(&guard);uint32_t v=frames;portEXIT_CRITICAL(&guard);return v;}
@@ -241,4 +260,29 @@ int fpv_lcd_button(void) {
 void fpv_lcd_refresh(unsigned hz) {portENTER_CRITICAL(&guard);refresh_hz=hz;portEXIT_CRITICAL(&guard);}
 void fpv_lcd_metrics(uint64_t *render_us,uint64_t *bytes) {
     portENTER_CRITICAL(&guard);*render_us=rendered_us;*bytes=transferred_bytes;portEXIT_CRITICAL(&guard);
+}
+bool fpv_lcd_snapshot(fpv_snapshot_t *image) {
+    int64_t now=esp_timer_get_time();
+    portENTER_CRITICAL(&guard);
+    bool pattern=test_pattern,valid=horizontal&&vertical&&now-last_line<500000;
+    image->mhz=frequency;image->norm=pattern?2:standard;
+    portEXIT_CRITICAL(&guard);
+    if(!pattern&&!valid)return false;
+    image->height=image->norm==2?240:288;image->synthetic=pattern;image->timestamp=now;
+    for(unsigned r=0;r<image->height;r++) {
+        uint8_t *dst=image->pixels+r*FPV_WIDTH;
+        if(pattern) {
+            for(unsigned x=0;x<FPV_WIDTH;x++)dst[x]=(uint8_t)((x/16)*36);
+            image->ages[r]=0;image->flags[r]=0x80;
+        } else {
+            portENTER_CRITICAL(&guard);
+            memcpy(dst,gray+r*FPV_WIDTH,FPV_WIDTH);
+            uint32_t stamp=row_ms[r];image->flags[r]=row_flags[r];
+            portEXIT_CRITICAL(&guard);
+            uint32_t current=(uint32_t)(esp_timer_get_time()/1000),age=current-stamp;
+            image->ages[r]=!stamp||age>=65535?65535:(uint16_t)age;
+            for(unsigned x=0;x<FPV_WIDTH;x++)dst[x]=fpv_luma(dst[x]);
+        }
+    }
+    return true;
 }

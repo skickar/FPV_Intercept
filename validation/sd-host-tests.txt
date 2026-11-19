@@ -1,0 +1,7 @@
+PASS discriminator reference, RAM/control and dispatch
+PASS PGM header bounds, metadata and PAL/NTSC dimensions
+...
+----------------------------------------------------------------------
+Ran 3 tests in 28.022s
+
+OK

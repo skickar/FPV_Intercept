@@ -9,4 +9,7 @@ cc -Wall -Wextra -Werror -fsanitize=address,undefined -Imain \
 cc -O2 -fsanitize=address,undefined -Imain \
   tests/prototype/discriminator.c -o "$task_tmp/discriminator"
 "$task_tmp/discriminator"
+cc -Wall -Wextra -Werror -fsanitize=address,undefined -Imain \
+  tests/prototype/pgm.c -o "$task_tmp/pgm"
+"$task_tmp/pgm"
 python3 -m unittest discover -s tests -p test_espsoup_c5.py

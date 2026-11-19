@@ -1,4 +1,8 @@
-# SD recording design — proposed, not implemented
+# SD recording design — initial proposal
+
+Superseded by [SD-LOGGING.md](SD-LOGGING.md): the tested prototype uses a
+10-second sparse interval and a 2 snapshots/s log target, with recording off
+by default. The rates below were initial proposals, not validated capabilities.
 
 The user confirmed an installed card and requires preservation of existing files.
 Do not format, repair, delete or overwrite. Create each recording with exclusive

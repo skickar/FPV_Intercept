@@ -6,6 +6,15 @@
 
 #define FPV_WIDTH 128
 #define FPV_ROWS 288
+typedef struct {
+    uint8_t *pixels;
+    uint16_t ages[FPV_ROWS];
+    uint8_t flags[FPV_ROWS];
+    unsigned height,mhz,norm;
+    bool synthetic;
+    int64_t timestamp;
+} fpv_snapshot_t;
+bool fpv_lcd_snapshot(fpv_snapshot_t *image);
 esp_err_t fpv_lcd_init(void);
 void fpv_lcd_lines(const uint8_t *records, unsigned count, unsigned width);
 void fpv_lcd_status(unsigned mhz, unsigned norm, bool hlock, bool vlock, bool scanning);

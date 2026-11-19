@@ -300,11 +300,17 @@ void app_main(void) {
 }
 
 static void handle_command(char *line) {
+    char sd_reply[448];
+    if(!strcmp(line,"SDGET")) {fpv_sd_export(send_bytes);return;}
+    if(fpv_sd_command(line,sd_reply,sizeof(sd_reply))) {reply(sd_reply);return;}
     // The stock PARLIO loopback drives LCD/button pads on this board.
     if (line[0]=='P' || !strncmp(line,"VCDATA",6) || !strcmp(line,"VFMSRC 1") || !strcmp(line,"STRSRC 1")) {
         reply("ERR PARLIO disabled on Waveshare prototype\n"); return;
     }
-    if (!strcmp(line,"DFU") || !strcmp(line,"dfu")) fpv_dfu();
+    if (!strcmp(line,"DFU") || !strcmp(line,"dfu")) {
+        if(!fpv_sd_idle()) {reply("SD ERROR REC OFF and wait for idle\n");return;}
+        fpv_dfu();
+    }
     if (!strcmp(line,"TV")) { fpv_run(); return; }
 #ifndef CAP_MAX_WORDS
 #define CAP_MAX_WORDS IQ_WORDS   /* C5: BIGCAP limit from c5_opt_caps.h */

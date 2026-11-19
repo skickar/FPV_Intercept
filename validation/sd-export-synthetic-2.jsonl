@@ -1,0 +1,5 @@
+{"event": "command", "command": "CONSOLE", "result": {"ok": true, "written": 9}}
+{"event": "command", "command": "CONSOLE", "result": {"ok": true, "written": 9}}
+{"event": "serial", "monotonic": 782201.382552199, "text": "ERR command"}
+{"event": "capture_finished", "seconds": 1.0}
+{"file": "/home/pi/fpv-c5-prototype/sd-synthetic-2.pgm", "source": "/sdcard/FPVLOG/F0000001.PGM", "bytes": 31793, "width": 128, "height": 240, "crc32": "22fd9749", "verified": true}

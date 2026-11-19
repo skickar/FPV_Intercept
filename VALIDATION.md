@@ -1,6 +1,8 @@
 # Prototype validation — 19 November 2026
 
-**Current development candidate: 0.3.0-dev.** See [CAPTURE-0.3.md](CAPTURE-0.3.md)
+**Current development candidate: 0.4.0-dev.** See [SD-VALIDATION.md](SD-VALIDATION.md)
+for card writes/read-back, synthetic mode timings and the short live snapshot.
+The earlier decoder comparison is retained below. See [CAPTURE-0.3.md](CAPTURE-0.3.md)
 for build, microbenchmarks and a short live A/B comparison. Version 0.2 is the
 prior validated performance baseline: [CONTINUITY-0.2.md](CONTINUITY-0.2.md). The record
 below describes 0.1; its sizes, memory and rates are historical.

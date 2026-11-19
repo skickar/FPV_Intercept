@@ -1,0 +1,7 @@
+{"event": "command", "command": "SDVERIFY", "result": {"ok": true, "written": 10}}
+{"event": "command", "command": "CONSOLE", "result": {"ok": true, "written": 9}}
+{"event": "serial", "monotonic": 782765.150896626, "text": "SD SDVERIFY queued"}
+{"event": "serial", "monotonic": 782765.150966681, "text": "FPV mhz=5880 norm=2 hlock=0 vlock=0 scan=0 test=0 hot=1 sync=0 lines=569394 lcd=2118 duty_permille=812 lost=7481908 dt_us=2000157 hz10=0 lps=0 copy_us=355882 wait_us=1254994 dsp_us=363237 disc_us=249983 sync_us=106505 slice_us=0 image_us=3819 render_us=0 spi_bytes=0 relocks=0 tx_drop=0 internal=29035 psram=8160180", "status": {"mhz": 5880, "norm": 2, "hlock": 0, "vlock": 0, "scan": 0, "test": 0, "hot": 1, "sync": 0, "lines": 569394, "lcd": 2118, "duty_permille": 812, "lost": 7481908, "dt_us": 2000157, "hz10": 0, "lps": 0, "copy_us": 355882, "wait_us": 1254994, "dsp_us": 363237, "disc_us": 249983, "sync_us": 106505, "slice_us": 0, "image_us": 3819, "render_us": 0, "spi_bytes": 0, "relocks": 0, "tx_drop": 0, "internal": 29035, "psram": 8160180}}
+{"event": "serial", "monotonic": 782765.151082718, "text": "SD mounted=1 ready=1 mode=0 queued=0 busy=0 saved=17 drop=0 skipped=0 errors=0 err=0 highwater=1 io_max_us=97448 last_us=723894 bytes=540666 free_kb=57740 verified=1 crc=30f7d2ce file=/sdcard/FPVLOG/F0000041.PGM"}
+{"event": "capture_finished", "seconds": 2.0}
+{"file": "/home/pi/fpv-c5-prototype/sd-camera-1.pgm", "source": "/sdcard/FPVLOG/F0000041.PGM", "bytes": 31978, "width": 128, "height": 240, "crc32": "30f7d2ce", "verified": true}

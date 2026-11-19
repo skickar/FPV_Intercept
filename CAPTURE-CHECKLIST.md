@@ -22,18 +22,20 @@ explicitly requested, bounded video bursts.
 
 - [x] Define live/snapshot/log modes and shared-bus limits in SD-RECORDING.md.
 - [x] Confirm a microSD card is installed; the user requires existing files be preserved.
-- [ ] Inspect its filesystem and available space without formatting or changing existing files.
-- [ ] Add optional SD initialization with GPIO5 MISO and GPIO9 CS; never format automatically.
-- [ ] Initialize the card before LCD traffic, as required by the shared SPI startup sequence.
+- [x] Mount the existing filesystem and inspect free space without formatting or changing existing files.
+- [x] Add optional SD initialization with GPIO5 MISO and GPIO9 CS; never format automatically.
+- [x] Initialize the card before LCD traffic, as required by the shared SPI startup sequence.
 - [ ] Verify no-card, failed mount and read/write error cases leave reception usable.
-- [ ] Implement timestamped native grayscale records and per-row validity/age metadata.
-- [ ] Implement a fixed PSRAM queue, exclusive buffer ownership and drop counters.
-- [ ] Add one low-priority writer and explicit shared-SPI scheduling between LCD updates.
-- [ ] Add explicit start/stop, free-space limit and file recovery after interrupted writes.
-- [ ] Measure card write tail latency with synthetic data and the transmitter off.
-- [ ] Validate snapshot-first recording and replay with synthetic patterns.
+- [x] Implement timestamped native grayscale PGM records and per-row validity/age metadata.
+- [x] Implement a fixed PSRAM queue, exclusive buffer ownership and drop counters.
+- [x] Add one writer at priority 1 and explicit shared-SPI scheduling between LCD updates.
+- [x] Add explicit start/stop and free-space limit; completed files have size/CRC checks.
+- [ ] Qualify interrupted-write/FAT recovery without risking the user's existing data.
+- [x] Measure card write tail latency with synthetic data and the transmitter off.
+- [x] Validate snapshot-first recording and replay with synthetic patterns.
 - [ ] Measure live-only vs sparse snapshots vs log mode with the same live input.
-- [ ] Select supported rates from measurements; document capture/refresh impact and dropped records.
+- [x] Select conservative starting rates from synthetic measurements; document capture/refresh impact and dropped records.
 
-Do not enable SD writes by default before card and contention tests pass. SD
-recording is a planned follow-up, not part of the decoder A/B firmware.
+SD recording is implemented in 0.4.0-dev and remains off by default. Synthetic
+mode tests and one real snapshot passed; see SD-VALIDATION.md. A matched live
+comparison across all modes and visual quality regression tests remain pending.

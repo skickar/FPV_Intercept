@@ -3,19 +3,26 @@
 Standalone grayscale analog FPV receiver for **Waveshare ESP32-C5-LCD-2.73-EN**.
 This is a prototype derived from ESPsoup, not an official upstream release.
 
+Current development build **0.4.0-dev** adds optional SD PGM snapshots, with
+existing files preserved and recording **off by default**. A real NTSC camera
+image was saved and read back with its CRC verified. `SNAP` saves one image;
+`REC LIVE` targets one every 10 seconds, and `REC LOG` targets two per second
+with a 5 Hz preview. Writes still cost capture time; see
+[SD-LOGGING.md](SD-LOGGING.md) and [SD-VALIDATION.md](SD-VALIDATION.md).
+
 Version 0.2 is bench-tested at 5880 MHz NTSC: approximately **15 Hz LCD refresh**
 and **64% capture duty**, up from 5.5 Hz and 40–42% in version 0.1. The user
 confirmed a correctly drawn, noticeably smoother live picture. See
 [CONTINUITY-0.2.md](CONTINUITY-0.2.md) for measurements and limitations.
 
-The next development candidate is 0.3.0-dev: a selectable, bit-identical RAM
-discriminator and finer DSP profiling. A short live A/B burst measured 63.7%
+Version 0.3 added a selectable, bit-identical RAM discriminator and finer DSP
+profiling. A short live A/B burst measured 63.7%
 coverage with the flash control and 64.5% with the RAM candidate, both at
 14.9 Hz LCD refresh with a correct picture. This small exploratory result needs
 more repetitions; see [CAPTURE-0.3.md](CAPTURE-0.3.md). See
 [CAPTURE-CHECKLIST.md](CAPTURE-CHECKLIST.md) and
 [SD-RECORDING.md](SD-RECORDING.md) for the work checklist and proposed recording
-modes. SD recording is not implemented or enabled in this candidate.
+modes. The initial SD proposal is superseded by SD-LOGGING.md.
 
 ## Upstream sources and credit
 
@@ -69,7 +76,8 @@ FPV feasibility assessment.
 
 The normal PARLIO capture outputs are **disabled**: the upstream pin map
 conflicts with this board's LCD and buttons. No free-pad mapping is assumed.
-The SD socket stays deselected and is not mounted; UART0 is disabled.
+The SD card is mounted before LCD traffic, with formatting disabled and new
+files created exclusively. Recording stays off until requested; UART0 is disabled.
 
 ## Controls
 
@@ -88,7 +96,13 @@ USB serial commands, newline terminated:
 | `HOT 0` / `HOT 1` | Original flash / candidate internal-RAM FM discriminator; switches without clearing sync |
 | `LCDHZ 15` | Set target video refresh rate, 1–20 Hz; achieved rate appears as `hz10` |
 | `TEST ON` / `TEST OFF` | Clearly labelled synthetic grayscale bars / received picture |
-| `CONSOLE` | Stop standalone reception and enter the upstream diagnostic console |
+| `SNAP` | Request one SD image from valid video or the labelled test pattern |
+| `REC LIVE` / `REC LOG` | Start sparse / dedicated snapshot recording |
+| `REC OFF` | Stop new recording and drain queued images; restore 15 Hz preview |
+| `SDSTATUS` | Recorder state, counts, errors, I/O timings, free space and last file |
+| `SDVERIFY` | Read back and CRC-check the last completed snapshot while recording is idle |
+| `SDGET` | Export that file from the diagnostic console only |
+| `CONSOLE` | Stop standalone reception and enter the upstream diagnostic console; recorder must be idle |
 | `TV` | Restart standalone reception from the diagnostic console |
 | `DFU` | Stop capture and reboot into the ROM downloader |
 

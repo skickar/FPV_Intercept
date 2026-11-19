@@ -1,0 +1,39 @@
+{
+  "synthetic_baseline_samples": 1,
+  "synthetic_baseline_duty_median": 792,
+  "synthetic_sparse_samples": 5,
+  "synthetic_sparse_duty_weighted_mean": 782.198748900604,
+  "synthetic_log_samples": 3,
+  "synthetic_log_duty_median": 704,
+  "synthetic_log_saved_per_second": 1.9999275666236371,
+  "live_one_shot": [
+    {
+      "duty_permille": 610,
+      "hz10": 144,
+      "lps": 7671,
+      "relocks": 0,
+      "busy": 1
+    },
+    {
+      "duty_permille": 616,
+      "hz10": 149,
+      "lps": 7707,
+      "relocks": 0,
+      "busy": 0
+    },
+    {
+      "duty_permille": 635,
+      "hz10": 149,
+      "lps": 7921,
+      "relocks": 0,
+      "busy": 0
+    }
+  ],
+  "camera_file": "/FPVLOG/F0000041.PGM",
+  "camera_crc32": "30f7d2ce",
+  "camera_host_verified": true,
+  "user_feedback": "Recognizable camera scene looked dark/poor during development; improved after recording and test output were disabled. Cause not isolated by matched images.",
+  "final_first_save_max_io_us": 19432,
+  "final_first_save_total_us": 669291,
+  "notes": "Synthetic and live workloads are different; do not compare their duty numbers as equivalent RF tests. Mode-rate run and camera snapshot precede the filename-scan-only fix; final fix separately passed synthetic write/read-back."
+}
