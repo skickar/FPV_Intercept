@@ -1,0 +1,18 @@
+receiver on /dev/cu.usbmodem11401: 5802 MHz, gain 50, a report every 500 ms
+waiting up to 40 s for a carrier
+gain 50
+one block at full rate: frequency -2.38 to 2.59 MHz around the receiver (1 % and 99 % points), amplitude 142 of 511 -> scope-wave.svg
+64 blocks folded at 64.000 us a line: 1087 lines -> scope-raster.png (sync at the left when the line period is right; blue is lost samples)
+picture fetched: fresh, 0 of 288 rows older than half a second -> picture.png
+
+PASS carrier          present all the time
+PASS level            peak -13.4 dBFS at gain 50, not clipping
+FAIL line lock        locked in 95 % of reports, lost 222 times in 60 s (3.7 a second), 93 % of lines with a measured sync pulse: line starts jump by more than 0.6 us, or sync pulses are missing
+PASS line period      line 63.999 us, -1 ns from PAL (-16 ppm)
+PASS sync width       line sync 4.47 us (4.7 is standard; the decoder takes 3.4 to 6.0)
+PASS line jitter      7 ns between line starts (the receiver alone reads about 30)
+PASS frequency range  sync tip -1965 kHz, blanking -748 kHz (1213 apart, sync at the low end), frequencies -2695 to 3242 kHz around the receiver, 0.0 % at the edge
+FAIL vertical sync    1412 fields taken in 60 s (784 of the first kind, 628 of the second), 1016 passed over: vertical sync keeps arriving at the wrong line count. The field is not 312.5 (PAL) or 262.5 (NTSC) lines long
+FAIL picture levels   black -4 IRE, white 106 IRE, 58.8 % of points below black, 0.1 % clipped white: white folding over to black, or sync level inside the picture
+
+RESULT FAIL

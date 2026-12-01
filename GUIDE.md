@@ -373,6 +373,8 @@ With `MON` on, each change is one line, timed by the board's clock:
 | `EVT t_ms=N HLOCK norm=1 pol=L rf_on_ms=M` | Line lock, M ms after the carrier appeared |
 | `EVT t_ms=N VLOCK hlock_ms=M` | First vertical sync, M ms after line lock |
 | `EVT t_ms=N UNLOCK held_ms=M` | Lock lost after M ms |
+| `EVT t_ms=N VREJECT claimed=L ahead=A since=S` | A vertical sync was passed over. It claimed line L, which is A lines ahead of the receiver's count (modulo 625 or 525), S lines after the last one taken. A of 1 or 2, or of 311 to 314: the sync before it was placed a line late or on the wrong field, which is a broad pulse read as not broad. Many in a row with A stepping: a burst of interference |
+| `EVT t_ms=N VRESYNC line=L ahead=A` | The count was moved, after two syncs running disagreed by the same A |
 | `EVT skipped=K` | More than 24 changes in one period. K were not printed |
 
 A flapping lock looks like this (1 Dec 2026, same source as above):
@@ -490,7 +492,7 @@ are its limits, not a broadcast standard.
 | Picture | 10.5 to 62.5 us after the sync edge (PAL), 9.4 to 62.0 us (NTSC) | That part becomes the 128 samples |
 | Whole swing | Inside 10 MHz: 5 MHz either side of the receiver's own frequency, which is 2 MHz below the `FREQ` number | Beyond that the frequency folds over to the other side. White then reads as blacker than black |
 | Vertical sync | A broad pulse: low for at least 70 % of the time from 2 to 25 us after a line start, or after the half-line | Looked for at both places on every line. At least 100 lines must pass between two |
-| Field length | 312.5 lines (PAL) or 262.5 (NTSC), interlaced; or equal fields of 300 to 320 lines (PAL timing) or 250 to 270 (NTSC timing) | A vertical sync that disagrees with the line count is passed over, unless it disagrees by the same amount twice running. Equal fields that are not interlaced are followed once two vertical syncs of the same field came a whole number of such fields apart, twice with the same length: `prog_lines` then gives the length. That takes a few fields, and until then `vs_reject` counts. A build without `prog_lines` in its `SIG` line never follows them: `vs_reject` counts up and the picture rolls |
+| Field length | 312.5 lines (PAL) or 262.5 (NTSC), interlaced; or equal fields of 300 to 320 lines (PAL timing) or 250 to 270 (NTSC timing) | A vertical sync that disagrees with the line count is passed over, unless it disagrees by the same amount twice running. Equal fields that are not interlaced are followed once two vertical syncs of the same field came a whole number of such fields apart, three times running with the same length: `prog_lines` then gives the length. That takes a few fields, and until then `vs_reject` counts. A build without `prog_lines` in its `SIG` line never follows them: `vs_reject` counts up and the picture rolls |
 | Unbroken signal | Roughly 100 ms for a picture (estimated) | Finding the lines takes a block or more, the first vertical sync up to a field, and the picture a field after that. While searching the decoder tries one block in four |
 | Level | `clip_pm` 0 | A clipped signal has its phase bent. Lower `GAIN` until it reads 0 |
 

@@ -12,7 +12,7 @@
 #include <stdio.h>
 #include <string.h>
 
-enum {FPV_EVT_RF_ON=1,FPV_EVT_RF_OFF=2,FPV_EVT_HLOCK=4,FPV_EVT_VLOCK=8,FPV_EVT_UNLOCK=16};
+enum {FPV_EVT_RF_ON=1,FPV_EVT_RF_OFF=2,FPV_EVT_HLOCK=4,FPV_EVT_VLOCK=8,FPV_EVT_UNLOCK=16,FPV_EVT_VREJECT=32,FPV_EVT_VRESYNC=64};
 enum {
     FPV_PROBE_TAPS=32,   /* samples looked at in every block for carrier presence */
     FPV_PROBE_ON=294,    /* sum of |I|+|Q| over the taps of a carrier at about -40 dBFS */
@@ -160,10 +160,10 @@ static inline unsigned fpv_probe_block(fpv_probe_t *p,const uint32_t *words,unsi
         unsigned given=(s->lineno+2*lines-1-since)%lines+1;   /* the line number that sync set */
         if(given==(s->std==1?313u:266u))p->i.vs_second++;else p->i.vs_first++;
         p->i.fields+=s->vsyncs-p->vs_seen;
-        if(p->vs_bad)p->i.vs_resync++;
+        if(p->vs_bad) {p->i.vs_resync++;events|=FPV_EVT_VRESYNC;}
         p->vs_seen=s->vsyncs;
     }
-    if(s->vs_bad&&(!p->vs_bad||s->vs_off!=p->vs_off))p->i.vs_reject++;
+    if(s->vs_bad&&(!p->vs_bad||s->vs_off!=p->vs_off)) {p->i.vs_reject++;events|=FPV_EVT_VREJECT;}
     p->vs_bad=s->vs_bad!=0;p->vs_off=s->vs_off;
 
     for(unsigned r=0;r<count;r++) {                 /* picture levels: numbered picture lines only */

@@ -640,8 +640,8 @@ static unsigned DM_ATTR vf_lines(vf_t *s, unsigned nb, int64_t t0_16, uint8_t *o
             /* Not interlaced (FPV_Intercept): a sync of the same field as the one before it, one to four fields
              * of 300 to 320 (PAL) or 250 to 270 (NTSC) lines later. Interlaced fields alternate, and two syncs
              * of one field are a whole frame of 625 or 525 lines apart, which no such field length divides. So
-             * this never happens there. Twice with the same field length sets vs_prog, and the line count then
-             * follows that field; a sync of the other field ends it. */
+             * this never happens there. Three times running with the same field length sets vs_prog, and the line
+             * count then follows that field; a sync of the other field ends it. */
             int take = 0;
             if (ln) {
                 const int64_t d = s->line_ctr - s->vs_at;
@@ -651,10 +651,10 @@ static unsigned DM_ATTR vf_lines(vf_t *s, unsigned nb, int64_t t0_16, uint8_t *o
                     const int32_t dd = (int32_t)d - ((int32_t)ln - (int32_t)s->vs_ln), lo = s->std == 1 ? 300 : 250;
                     for (int32_t k = 1; k <= 4 && !f; k++) if (dd % k == 0 && dd / k >= lo && dd / k <= lo + 20) f = dd / k;
                 }
-                if (f) {
-                    if (s->vs_pc && (unsigned)f == s->vs_pf && s->vlocked) { s->vs_prog = (unsigned)f; take = 1; }
-                    s->vs_pc = 1; s->vs_pf = (unsigned)f;
-                } else if (s->vs_ln && !same) { s->vs_pc = 0; s->vs_prog = 0; }
+                if (f) {                                 /* three times running with the same length: a misread sync does not do it */
+                    s->vs_pc = (unsigned)f == s->vs_pf ? s->vs_pc + 1 : 1; s->vs_pf = (unsigned)f;
+                    if (s->vs_pc >= 3 && s->vlocked) { s->vs_prog = (unsigned)f; take = 1; }
+                } else { if (s->vs_ln && !same) s->vs_prog = 0; s->vs_pc = 0; }
                 s->vs_at = s->line_ctr; s->vs_ln = ln;
             }
             /* locked: a vertical sync that contradicts the line count must repeat (same offset) before it is taken */

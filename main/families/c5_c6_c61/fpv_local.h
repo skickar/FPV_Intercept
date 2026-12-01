@@ -140,7 +140,7 @@ static fpv_probe_t fpv_probe;
 static bool fpv_mon,fpv_sig_once,fpv_sig_now;
 static unsigned fpv_mon_ms=1000,fpv_evt_count,fpv_evt_skip;
 static void fpv_events(unsigned events,int64_t now,const vf_t *video) {
-    for(unsigned bit=1;bit<=FPV_EVT_UNLOCK;bit<<=1) {
+    for(unsigned bit=1;bit<=FPV_EVT_VRESYNC;bit<<=1) {
         if(!(events&bit))continue;
         if(fpv_evt_count>=24) {fpv_evt_skip++;continue;}     /* a flapping lock must not flood the queue */
         fpv_evt_count++;
@@ -150,7 +150,10 @@ static void fpv_events(unsigned events,int64_t now,const vf_t *video) {
         else if(bit==FPV_EVT_HLOCK)snprintf(msg,sizeof(msg),"EVT t_ms=%u HLOCK norm=%d pol=%c rf_on_ms=%u\n",at,video->std,video->pol>0?'H':'L',
             fpv_probe.on?(unsigned)((now-fpv_probe.edge_us)/1000):0);
         else if(bit==FPV_EVT_VLOCK)snprintf(msg,sizeof(msg),"EVT t_ms=%u VLOCK hlock_ms=%u\n",at,(unsigned)((now-fpv_probe.lock_us)/1000));
-        else snprintf(msg,sizeof(msg),"EVT t_ms=%u UNLOCK held_ms=%u\n",at,(unsigned)fpv_probe.last_held_ms);
+        else if(bit==FPV_EVT_UNLOCK)snprintf(msg,sizeof(msg),"EVT t_ms=%u UNLOCK held_ms=%u\n",at,(unsigned)fpv_probe.last_held_ms);
+        /* A vertical sync passed over: the line it claims, how far that is ahead of the count, lines since the last one taken. */
+        else if(bit==FPV_EVT_VREJECT)snprintf(msg,sizeof(msg),"EVT t_ms=%u VREJECT claimed=%u ahead=%u since=%u\n",at,video->vs_ln,video->vs_off,video->since_vs);
+        else snprintf(msg,sizeof(msg),"EVT t_ms=%u VRESYNC line=%u ahead=%u\n",at,video->lineno,video->vs_off);
         fpv_message(msg);
     }
 }

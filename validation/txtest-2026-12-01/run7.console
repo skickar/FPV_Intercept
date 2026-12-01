@@ -1,0 +1,507 @@
+receiver on /dev/cu.usbmodem11401: 5862 MHz, gain 50, a report every 500 ms
+waiting up to 40 s for a carrier
+    EVT t_ms=6224 RF_ON off_ms=4243
+    EVT t_ms=6226 HLOCK norm=1 pol=L rf_on_ms=1
+    EVT t_ms=6245 VLOCK hlock_ms=18
+gain 50
+    8.0 s  peak -23.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.004 us  sync 4.47 us  jitter 10 ns  tip -1968 blank -710 kHz  f -2226..2851 kHz edge 0.0%  fields 14 (8+6) rejected 0  black -4 white 111 IRE under 0%
+    8.5 s  peak -24.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 10 ns  tip -1970 blank -677 kHz  f -2226..2851 kHz edge 0.0%  fields 15 (9+6) rejected 0  black -4 white 108 IRE under 0%
+    9.0 s  peak -24.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.997 us  sync 4.48 us  jitter 10 ns  tip -1970 blank -670 kHz  f -2226..2851 kHz edge 0.0%  fields 16 (10+6) rejected 0  black -4 white 111 IRE under 0%
+    9.5 s  peak -24.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.48 us  jitter 10 ns  tip -1968 blank -688 kHz  f -2226..2929 kHz edge 0.0%  fields 17 (8+9) rejected 0  black -4 white 111 IRE under 0%
+   10.0 s  peak -24.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1972 blank -709 kHz  f -2148..2929 kHz edge 0.0%  fields 15 (8+7) rejected 0  black -4 white 111 IRE under 0%
+   10.5 s  peak -24.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1971 blank -738 kHz  f -2226..2851 kHz edge 0.0%  fields 17 (9+8) rejected 0  black -4 white 111 IRE under 0%
+   11.0 s  peak -23.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 8 ns  tip -1966 blank -732 kHz  f -2226..2929 kHz edge 0.0%  fields 15 (10+5) rejected 0  black -4 white 111 IRE under 0%
+   11.5 s  peak -24.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.48 us  jitter 8 ns  tip -1968 blank -732 kHz  f -2226..2851 kHz edge 0.0%  fields 14 (7+7) rejected 0  black -4 white 111 IRE under 0%
+   12.0 s  peak -24.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 9 ns  tip -1967 blank -734 kHz  f -2226..2851 kHz edge 0.0%  fields 16 (8+8) rejected 0  black -4 white 111 IRE under 0%
+   12.5 s  peak -24.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  96%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 9 ns  tip -1965 blank -749 kHz  f -2226..2851 kHz edge 0.0%  fields 18 (10+8) rejected 0  black -4 white 111 IRE under 0%
+   13.0 s  peak -24.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.48 us  jitter 9 ns  tip -1966 blank -748 kHz  f -2226..2851 kHz edge 0.0%  fields 16 (9+7) rejected 0  black -4 white 111 IRE under 0%
+   13.5 s  peak -23.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 9 ns  tip -1970 blank -756 kHz  f -2226..2773 kHz edge 0.0%  fields 15 (9+6) rejected 0  black -4 white 111 IRE under 0%
+   14.0 s  peak -23.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 8 ns  tip -1966 blank -742 kHz  f -2226..2773 kHz edge 0.0%  fields 17 (9+8) rejected 0  black -4 white 108 IRE under 0%
+   14.5 s  peak -23.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 9 ns  tip -1970 blank -750 kHz  f -2226..2851 kHz edge 0.0%  fields 18 (8+10) rejected 0  black -4 white 108 IRE under 0%
+   15.0 s  peak -23.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 9 ns  tip -1968 blank -748 kHz  f -2226..2851 kHz edge 0.0%  fields 15 (9+6) rejected 0  black -4 white 111 IRE under 0%
+   15.5 s  peak -23.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 9 ns  tip -1965 blank -748 kHz  f -2226..2851 kHz edge 0.0%  fields 16 (10+6) rejected 0  black -4 white 111 IRE under 0%
+   16.0 s  peak -23.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.48 us  jitter 10 ns  tip -1965 blank -743 kHz  f -2226..2929 kHz edge 0.0%  fields 14 (9+5) rejected 0  black -4 white 111 IRE under 0%
+   16.5 s  peak -23.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.48 us  jitter 9 ns  tip -1970 blank -753 kHz  f -2226..2773 kHz edge 0.0%  fields 14 (8+6) rejected 0  black -4 white 108 IRE under 0%
+   17.0 s  peak -21.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  95%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 9 ns  tip -1967 blank -747 kHz  f -2304..2851 kHz edge 0.0%  fields 9 (7+2) rejected 0  black -4 white 108 IRE under 0%
+   17.5 s  peak -21.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  95%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 85 ns  tip -1961 blank -740 kHz  f -2304..2851 kHz edge 0.0%  fields 19 (9+10) rejected 0  black -4 white 108 IRE under 0%
+   18.0 s  peak -20.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  96%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 9 ns  tip -1965 blank -747 kHz  f -2382..2695 kHz edge 0.0%  fields 16 (11+5) rejected 0  black -4 white 108 IRE under 0%
+    EVT t_ms=18339 UNLOCK held_ms=12113
+    EVT t_ms=18348 HLOCK norm=2 pol=L rf_on_ms=12123
+    EVT t_ms=18352 UNLOCK held_ms=4
+    EVT t_ms=18355 HLOCK norm=1 pol=L rf_on_ms=12131
+    EVT t_ms=18385 VLOCK hlock_ms=29
+   18.5 s  peak -19.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  86%  locks 2 lost 2  line 63.999 us  sync 4.47 us  jitter 100 ns  tip -1961 blank -745 kHz  f -2382..3476 kHz edge 0.0%  fields 14 (9+5) rejected 0  black -6 white 108 IRE under 0%
+    EVT t_ms=18813 UNLOCK held_ms=457
+    EVT t_ms=18834 HLOCK norm=1 pol=L rf_on_ms=12609
+    EVT t_ms=18845 VLOCK hlock_ms=10
+   19.0 s  peak -18.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  86%  locks 1 lost 1  line 64.000 us  sync 4.46 us  jitter 8 ns  tip -1966 blank -739 kHz  f -2304..3242 kHz edge 0.0%  fields 18 (9+9) rejected 0  black -4 white 114 IRE under 0%
+    EVT t_ms=19343 UNLOCK held_ms=509
+    EVT t_ms=19345 HLOCK norm=1 pol=L rf_on_ms=13120
+    EVT t_ms=19385 VLOCK hlock_ms=40
+   19.5 s  peak -17.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  89%  locks 1 lost 1  line 63.999 us  sync 4.45 us  jitter 7 ns  tip -1966 blank -750 kHz  f -2304..2929 kHz edge 0.0%  fields 14 (8+6) rejected 0  black -4 white 111 IRE under 0%
+    EVT t_ms=19725 UNLOCK held_ms=379
+    EVT t_ms=19761 HLOCK norm=1 pol=L rf_on_ms=13536
+    EVT t_ms=19765 VLOCK hlock_ms=3
+   20.0 s  peak -16.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  82%  locks 1 lost 1  line 63.998 us  sync 4.47 us  jitter 9 ns  tip -1965 blank -742 kHz  f -2539..3476 kHz edge 0.0%  fields 13 (7+6) rejected 0  black -6 white 116 IRE under 0%
+    EVT t_ms=20045 VREJECT claimed=3 ahead=313 since=1256
+    EVT t_ms=20085 VRESYNC line=319 ahead=313
+    EVT t_ms=20305 VREJECT claimed=313 ahead=311 since=317
+    EVT t_ms=20345 VRESYNC line=9 ahead=311
+   20.5 s  peak -19.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  89%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 77 ns  tip -1967 blank -760 kHz  f -2773..2929 kHz edge 0.0%  fields 9 (5+4) rejected 2  black -6 white 106 IRE under 0%
+    EVT t_ms=20705 VREJECT claimed=313 ahead=311 since=316
+    EVT t_ms=20725 VRESYNC line=319 ahead=311
+    EVT t_ms=20745 VREJECT claimed=3 ahead=1 since=316
+    EVT t_ms=20765 VRESYNC line=317 ahead=1
+    EVT t_ms=20865 VREJECT claimed=313 ahead=312 since=624
+    EVT t_ms=20905 VRESYNC line=10 ahead=312
+   21.0 s  peak -19.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  94%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 42 ns  tip -1967 blank -753 kHz  f -2617..2539 kHz edge 0.0%  fields 13 (9+4) rejected 3  black -6 white 106 IRE under 0%
+    EVT t_ms=21446 VREJECT claimed=3 ahead=298 since=1579
+    EVT t_ms=21448 RF_OFF on_ms=15223
+    EVT t_ms=21451 RF_ON off_ms=2
+    EVT t_ms=21461 UNLOCK held_ms=1699
+    EVT t_ms=21462 HLOCK norm=1 pol=L rf_on_ms=11
+   21.5 s  peak -20.8 dBFS  clip   0%  carrier  99%  H   PAL sync  84%  locks 1 lost 1  line 64.001 us  sync 4.46 us  jitter 81 ns  tip -1964 blank -750 kHz  f -2695..3945 kHz edge 0.0%  fields 10 (6+4) rejected 1  black -12 white 127 IRE under 1%
+    EVT t_ms=21565 VLOCK hlock_ms=102
+    EVT t_ms=21585 VREJECT claimed=3 ahead=312 since=316
+    EVT t_ms=21685 VRESYNC line=319 ahead=312
+    EVT t_ms=21794 RF_OFF on_ms=343
+    EVT t_ms=21796 RF_ON off_ms=1
+   22.0 s  peak -19.3 dBFS  clip   0%  carrier  99%  H+V PAL sync  94%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 26 ns  tip -1955 blank -750 kHz  f -2695..2617 kHz edge 0.0%  fields 12 (6+6) rejected 1  black -6 white 106 IRE under 0%
+   22.5 s  peak -18.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.48 us  jitter 7 ns  tip -1971 blank -762 kHz  f -2460..2539 kHz edge 0.0%  fields 16 (8+8) rejected 0  black -4 white 106 IRE under 0%
+    EVT t_ms=22705 VREJECT claimed=313 ahead=311 since=316
+    EVT t_ms=22725 VRESYNC line=315 ahead=311
+   23.0 s  peak -15.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  96%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 47 ns  tip -1965 blank -750 kHz  f -2460..2617 kHz edge 0.0%  fields 12 (7+5) rejected 1  black -4 white 108 IRE under 0%
+   23.5 s  peak -15.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  96%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 7 ns  tip -1964 blank -747 kHz  f -2382..2539 kHz edge 0.0%  fields 13 (6+7) rejected 0  black -4 white 106 IRE under 0%
+   24.0 s  peak -16.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 8 ns  tip -1967 blank -753 kHz  f -2382..2539 kHz edge 0.0%  fields 13 (6+7) rejected 0  black -4 white 106 IRE under 0%
+   24.5 s  peak -15.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 7 ns  tip -1960 blank -751 kHz  f -2460..2539 kHz edge 0.0%  fields 14 (6+8) rejected 0  black -4 white 106 IRE under 0%
+    EVT t_ms=24570 UNLOCK held_ms=3107
+    EVT t_ms=24573 HLOCK norm=1 pol=L rf_on_ms=2777
+    EVT t_ms=24625 VLOCK hlock_ms=51
+    EVT t_ms=24825 VREJECT claimed=313 ahead=312 since=315
+    EVT t_ms=24905 VRESYNC line=3 ahead=312
+   25.0 s  peak -14.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  92%  locks 1 lost 1  line 63.999 us  sync 4.46 us  jitter 51 ns  tip -1970 blank -755 kHz  f -2460..2773 kHz edge 0.0%  fields 11 (8+3) rejected 1  black -4 white 106 IRE under 0%
+    EVT t_ms=25105 VREJECT claimed=313 ahead=312 since=318
+    EVT t_ms=25159 UNLOCK held_ms=585
+    EVT t_ms=25160 HLOCK norm=1 pol=L rf_on_ms=3364
+    EVT t_ms=25180 UNLOCK held_ms=20
+    EVT t_ms=25184 HLOCK norm=1 pol=L rf_on_ms=3388
+    EVT t_ms=25225 VLOCK hlock_ms=40
+    EVT t_ms=25285 VREJECT claimed=1 ahead=312 since=630
+    EVT t_ms=25345 VRESYNC line=3 ahead=312
+   25.5 s  peak -13.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  90%  locks 2 lost 2  line 64.001 us  sync 4.45 us  jitter 87 ns  tip -1943 blank -729 kHz  f -2695..2695 kHz edge 0.0%  fields 11 (6+5) rejected 2  black -6 white 106 IRE under 0%
+    EVT t_ms=25506 VREJECT claimed=313 ahead=311 since=317
+    EVT t_ms=25545 VRESYNC line=6 ahead=311
+    EVT t_ms=25620 UNLOCK held_ms=435
+    EVT t_ms=25621 HLOCK norm=1 pol=L rf_on_ms=3825
+    EVT t_ms=25625 VLOCK hlock_ms=3
+    EVT t_ms=25776 UNLOCK held_ms=154
+    EVT t_ms=25778 HLOCK norm=1 pol=L rf_on_ms=3981
+    EVT t_ms=25785 VLOCK hlock_ms=7
+   26.0 s  peak -17.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  84%  locks 2 lost 2  line 64.000 us  sync 4.46 us  jitter 85 ns  tip -1967 blank -755 kHz  f -2382..3085 kHz edge 0.0%  fields 14 (10+4) rejected 1  black -4 white 108 IRE under 0%
+    EVT t_ms=26262 RF_OFF on_ms=4466
+    EVT t_ms=26264 RF_ON off_ms=1
+    EVT t_ms=26265 VREJECT claimed=313 ahead=313 since=626
+    EVT t_ms=26265 VREJECT claimed=313 ahead=302 since=637
+    EVT t_ms=26288 UNLOCK held_ms=510
+    EVT t_ms=26291 HLOCK norm=1 pol=L rf_on_ms=27
+    EVT t_ms=26305 VLOCK hlock_ms=13
+    EVT t_ms=26342 UNLOCK held_ms=50
+    EVT t_ms=26346 HLOCK norm=1 pol=L rf_on_ms=81
+    EVT t_ms=26425 VLOCK hlock_ms=79
+   26.5 s  peak -18.2 dBFS  clip   0%  carrier  99%  H+V PAL sync  90%  locks 2 lost 2  line 64.000 us  sync 4.47 us  jitter 46 ns  tip -1964 blank -753 kHz  f -2460..2929 kHz edge 0.0%  fields 10 (5+5) rejected 2  black -6 white 108 IRE under 0%
+   27.0 s  peak -17.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  93%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1965 blank -767 kHz  f -2539..2695 kHz edge 0.0%  fields 12 (6+6) rejected 0  black -4 white 108 IRE under 0%
+    EVT t_ms=27029 UNLOCK held_ms=683
+    EVT t_ms=27031 HLOCK norm=1 pol=L rf_on_ms=766
+    EVT t_ms=27045 VLOCK hlock_ms=14
+   27.5 s  peak -18.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  87%  locks 1 lost 1  line 63.999 us  sync 4.45 us  jitter 98 ns  tip -1966 blank -762 kHz  f -2382..3554 kHz edge 0.0%  fields 18 (10+8) rejected 0  black -9 white 116 IRE under 0%
+    EVT t_ms=27705 VREJECT claimed=313 ahead=311 since=320
+    EVT t_ms=27745 VRESYNC line=9 ahead=311
+    EVT t_ms=27865 VREJECT claimed=1 ahead=624 since=316
+    EVT t_ms=27880 UNLOCK held_ms=849
+    EVT t_ms=27881 HLOCK norm=1 pol=L rf_on_ms=1617
+    EVT t_ms=27885 VLOCK hlock_ms=3
+    EVT t_ms=27925 VREJECT claimed=3 ahead=313 since=633
+   28.0 s  peak -19.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  89%  locks 1 lost 1  line 63.999 us  sync 4.46 us  jitter 67 ns  tip -1960 blank -744 kHz  f -2539..2695 kHz edge 0.0%  fields 8 (3+5) rejected 3  black -6 white 108 IRE under 0%
+    EVT t_ms=28045 VRESYNC line=315 ahead=313
+   28.5 s  peak -15.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  92%  locks 0 lost 0  line 63.999 us  sync 4.44 us  jitter 95 ns  tip -1950 blank -738 kHz  f -2539..2539 kHz edge 0.0%  fields 15 (7+8) rejected 0  black -4 white 106 IRE under 0%
+    EVT t_ms=28605 VREJECT claimed=3 ahead=314 since=942
+    EVT t_ms=28625 VRESYNC line=3 ahead=314
+   29.0 s  peak -16.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 7 ns  tip -1971 blank -764 kHz  f -2382..2617 kHz edge 0.0%  fields 13 (9+4) rejected 1  black -4 white 106 IRE under 0%
+    EVT t_ms=29285 VREJECT claimed=3 ahead=314 since=314
+    EVT t_ms=29305 VRESYNC line=5 ahead=314
+    EVT t_ms=29320 UNLOCK held_ms=1438
+    EVT t_ms=29327 HLOCK norm=1 pol=L rf_on_ms=3062
+    EVT t_ms=29425 VLOCK hlock_ms=98
+   29.5 s  peak -17.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  89%  locks 1 lost 1  line 64.000 us  sync 4.46 us  jitter 75 ns  tip -1960 blank -754 kHz  f -2773..2773 kHz edge 0.0%  fields 15 (8+7) rejected 1  black -9 white 106 IRE under 0%
+    EVT t_ms=29785 VREJECT claimed=313 ahead=311 since=316
+    EVT t_ms=29805 VRESYNC line=320 ahead=311
+    EVT t_ms=29864 UNLOCK held_ms=536
+    EVT t_ms=29865 HLOCK norm=1 pol=L rf_on_ms=3601
+    EVT t_ms=29885 VLOCK hlock_ms=19
+    EVT t_ms=29905 VREJECT claimed=3 ahead=313 since=321
+    EVT t_ms=29945 VRESYNC line=4 ahead=313
+   30.0 s  peak -17.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  80%  locks 1 lost 1  line 64.028 us  sync 4.44 us  jitter 106 ns  tip -1966 blank -733 kHz  f -2460..3007 kHz edge 0.0%  fields 15 (9+6) rejected 2  black -6 white 108 IRE under 0%
+    EVT t_ms=30004 UNLOCK held_ms=138
+    EVT t_ms=30008 HLOCK norm=1 pol=L rf_on_ms=3744
+    EVT t_ms=30025 VLOCK hlock_ms=16
+    EVT t_ms=30067 UNLOCK held_ms=58
+    EVT t_ms=30069 HLOCK norm=1 pol=L rf_on_ms=3804
+    EVT t_ms=30085 VLOCK hlock_ms=15
+    EVT t_ms=30177 UNLOCK held_ms=108
+    EVT t_ms=30194 HLOCK norm=1 pol=L rf_on_ms=3930
+    EVT t_ms=30205 VLOCK hlock_ms=10
+   30.5 s  peak -16.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  79%  locks 3 lost 3  line 64.000 us  sync 4.47 us  jitter 11 ns  tip -1968 blank -762 kHz  f -2539..3554 kHz edge 0.1%  fields 16 (9+7) rejected 0  black -6 white 127 IRE under 0%
+    EVT t_ms=30925 VREJECT claimed=313 ahead=623 since=632
+    EVT t_ms=30945 VRESYNC line=5 ahead=623
+   31.0 s  peak -15.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  95%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 53 ns  tip -1954 blank -739 kHz  f -2460..2695 kHz edge 0.0%  fields 16 (8+8) rejected 1  black -4 white 108 IRE under 0%
+    EVT t_ms=31186 UNLOCK held_ms=992
+    EVT t_ms=31188 HLOCK norm=1 pol=L rf_on_ms=4924
+    EVT t_ms=31205 VLOCK hlock_ms=16
+   31.5 s  peak -16.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  86%  locks 1 lost 1  line 64.000 us  sync 4.46 us  jitter 57 ns  tip -1965 blank -754 kHz  f -2382..2851 kHz edge 0.0%  fields 16 (8+8) rejected 0  black -4 white 114 IRE under 0%
+    EVT t_ms=31678 UNLOCK held_ms=489
+    EVT t_ms=31679 HLOCK norm=1 pol=L rf_on_ms=5415
+    EVT t_ms=31705 VLOCK hlock_ms=25
+    EVT t_ms=31725 UNLOCK held_ms=45
+    EVT t_ms=31726 HLOCK norm=1 pol=L rf_on_ms=5462
+    EVT t_ms=31745 VLOCK hlock_ms=18
+   32.0 s  peak -16.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  91%  locks 2 lost 2  line 64.000 us  sync 4.46 us  jitter 64 ns  tip -1965 blank -750 kHz  f -2382..2695 kHz edge 0.0%  fields 10 (8+2) rejected 0  black -4 white 108 IRE under 0%
+   32.5 s  peak -16.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  96%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 8 ns  tip -1966 blank -766 kHz  f -2382..2695 kHz edge 0.0%  fields 13 (8+5) rejected 0  black -4 white 108 IRE under 0%
+    EVT t_ms=32546 UNLOCK held_ms=820
+    EVT t_ms=32548 HLOCK norm=2 pol=H rf_on_ms=6283
+    EVT t_ms=32553 UNLOCK held_ms=4
+    EVT t_ms=32554 HLOCK norm=1 pol=L rf_on_ms=6289
+    EVT t_ms=32565 VLOCK hlock_ms=10
+    EVT t_ms=32765 VREJECT claimed=3 ahead=313 since=314
+    EVT t_ms=32805 VRESYNC line=319 ahead=313
+   33.0 s  peak -16.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  90%  locks 2 lost 2  line 63.999 us  sync 4.46 us  jitter 67 ns  tip -1976 blank -778 kHz  f -2460..2617 kHz edge 0.0%  fields 13 (10+3) rejected 1  black -4 white 108 IRE under 0%
+    EVT t_ms=33125 VREJECT claimed=313 ahead=623 since=318
+    EVT t_ms=33185 VRESYNC line=9 ahead=623
+   33.5 s  peak -17.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  88%  locks 0 lost 0  line 64.000 us  sync 4.45 us  jitter 67 ns  tip -1961 blank -756 kHz  f -2460..2695 kHz edge 0.0%  fields 13 (7+6) rejected 1  black -4 white 108 IRE under 0%
+    EVT t_ms=33701 UNLOCK held_ms=1147
+    EVT t_ms=33703 HLOCK norm=1 pol=L rf_on_ms=7439
+    EVT t_ms=33705 VLOCK hlock_ms=1
+    EVT t_ms=33776 UNLOCK held_ms=73
+    EVT t_ms=33799 HLOCK norm=1 pol=L rf_on_ms=7534
+    EVT t_ms=33805 VLOCK hlock_ms=5
+   34.0 s  peak -18.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  88%  locks 2 lost 2  line 63.998 us  sync 4.46 us  jitter 100 ns  tip -1968 blank -770 kHz  f -2382..2929 kHz edge 0.0%  fields 16 (9+7) rejected 0  black -4 white 108 IRE under 0%
+   34.5 s  peak -15.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  88%  locks 0 lost 0  line 63.998 us  sync 4.45 us  jitter 30 ns  tip -1959 blank -748 kHz  f -2460..3242 kHz edge 0.0%  fields 14 (8+6) rejected 0  black -4 white 111 IRE under 0%
+    EVT t_ms=34910 UNLOCK held_ms=1110
+    EVT t_ms=34911 HLOCK norm=1 pol=L rf_on_ms=8647
+    EVT t_ms=34945 VLOCK hlock_ms=33
+   35.0 s  peak -19.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  91%  locks 1 lost 1  line 64.001 us  sync 4.47 us  jitter 29 ns  tip -1967 blank -764 kHz  f -2460..3164 kHz edge 0.0%  fields 11 (6+5) rejected 0  black -9 white 111 IRE under 0%
+    EVT t_ms=35040 UNLOCK held_ms=128
+    EVT t_ms=35041 HLOCK norm=1 pol=L rf_on_ms=8777
+    EVT t_ms=35136 UNLOCK held_ms=94
+    EVT t_ms=35137 HLOCK norm=1 pol=L rf_on_ms=8872
+    EVT t_ms=35165 VLOCK hlock_ms=27
+    EVT t_ms=35179 UNLOCK held_ms=42
+    EVT t_ms=35180 HLOCK norm=1 pol=L rf_on_ms=8916
+    EVT t_ms=35185 VLOCK hlock_ms=4
+    EVT t_ms=35196 UNLOCK held_ms=15
+    EVT t_ms=35200 HLOCK norm=1 pol=L rf_on_ms=8935
+    EVT t_ms=35265 VLOCK hlock_ms=64
+    EVT t_ms=35405 VREJECT claimed=1 ahead=312 since=1567
+    EVT t_ms=35425 VRESYNC line=5 ahead=312
+   35.5 s  peak -16.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  78%  locks 4 lost 4  line 63.999 us  sync 4.39 us  jitter 139 ns  tip -1975 blank -762 kHz  f -2695..2929 kHz edge 0.0%  fields 7 (4+3) rejected 1  black -6 white 108 IRE under 0%
+    EVT t_ms=35530 UNLOCK held_ms=329
+    EVT t_ms=35543 HLOCK norm=1 pol=L rf_on_ms=9279
+    EVT t_ms=35545 VLOCK hlock_ms=1
+    EVT t_ms=35565 VREJECT claimed=3 ahead=313 since=315
+    EVT t_ms=35645 VRESYNC line=318 ahead=313
+    EVT t_ms=35685 VREJECT claimed=3 ahead=314 since=628
+    EVT t_ms=35705 VRESYNC line=8 ahead=314
+    EVT t_ms=35805 VREJECT claimed=3 ahead=314 since=315
+    EVT t_ms=35825 VRESYNC line=5 ahead=314
+    EVT t_ms=35925 VREJECT claimed=3 ahead=313 since=317
+    EVT t_ms=35945 VRESYNC line=8 ahead=313
+    EVT t_ms=35965 VREJECT claimed=3 ahead=313 since=316
+   36.0 s  peak -17.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  90%  locks 1 lost 1  line 64.000 us  sync 4.46 us  jitter 15 ns  tip -1976 blank -709 kHz  f -2773..3007 kHz edge 0.0%  fields 11 (7+4) rejected 5  black -6 white 108 IRE under 0%
+    EVT t_ms=36065 VRESYNC line=3 ahead=313
+    EVT t_ms=36125 VREJECT claimed=1 ahead=312 since=315
+    EVT t_ms=36125 VREJECT claimed=3 ahead=304 since=325
+    EVT t_ms=36126 VREJECT claimed=313 ahead=603 since=339
+    EVT t_ms=36127 VREJECT claimed=3 ahead=283 since=347
+    EVT t_ms=36128 VREJECT claimed=3 ahead=270 since=364
+    EVT t_ms=36145 VRESYNC line=5 ahead=270
+    EVT t_ms=36245 VREJECT claimed=3 ahead=314 since=315
+    EVT t_ms=36279 UNLOCK held_ms=735
+    EVT t_ms=36290 HLOCK norm=1 pol=L rf_on_ms=10025
+    EVT t_ms=36365 VLOCK hlock_ms=75
+    EVT t_ms=36385 VREJECT claimed=3 ahead=2 since=320
+    EVT t_ms=36390 UNLOCK held_ms=100
+    EVT t_ms=36391 HLOCK norm=1 pol=L rf_on_ms=10126
+    EVT t_ms=36425 VLOCK hlock_ms=33
+   36.5 s  peak -16.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  91%  locks 2 lost 2  line 63.998 us  sync 4.45 us  jitter 82 ns  tip -1943 blank -708 kHz  f -3007..2617 kHz edge 0.0%  fields 10 (8+2) rejected 7  black -6 white 111 IRE under 0%
+    EVT t_ms=36605 VREJECT claimed=313 ahead=623 since=318
+    EVT t_ms=36625 VRESYNC line=8 ahead=623
+   37.0 s  peak -19.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  96%  locks 0 lost 0  line 63.997 us  sync 4.47 us  jitter 34 ns  tip -1975 blank -717 kHz  f -2617..2539 kHz edge 0.0%  fields 15 (9+6) rejected 1  black -4 white 106 IRE under 0%
+    EVT t_ms=37051 UNLOCK held_ms=660
+    EVT t_ms=37074 HLOCK norm=1 pol=L rf_on_ms=10810
+    EVT t_ms=37125 VLOCK hlock_ms=50
+    EVT t_ms=37185 VREJECT claimed=3 ahead=3 since=939
+    EVT t_ms=37225 VREJECT claimed=3 ahead=1 since=1569
+    EVT t_ms=37265 VRESYNC line=9 ahead=1
+    EVT t_ms=37445 VREJECT claimed=3 ahead=314 since=944
+    EVT t_ms=37465 VRESYNC line=8 ahead=314
+   37.5 s  peak -18.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  86%  locks 1 lost 1  line 63.995 us  sync 4.45 us  jitter 132 ns  tip -1956 blank -656 kHz  f -2773..2695 kHz edge 0.0%  fields 8 (4+4) rejected 3  black -6 white 106 IRE under 0%
+    EVT t_ms=37801 UNLOCK held_ms=726
+    EVT t_ms=37814 HLOCK norm=1 pol=L rf_on_ms=11550
+    EVT t_ms=37825 VLOCK hlock_ms=10
+    EVT t_ms=37925 VREJECT claimed=1 ahead=312 since=1566
+    EVT t_ms=37976 UNLOCK held_ms=161
+    EVT t_ms=37980 HLOCK norm=1 pol=L rf_on_ms=11715
+    EVT t_ms=37989 UNLOCK held_ms=9
+    EVT t_ms=37991 HLOCK norm=1 pol=L rf_on_ms=11726
+   38.0 s  peak -19.2 dBFS  clip   0%  carrier 100%  H   PAL sync  88%  locks 3 lost 3  line 64.000 us  sync 4.46 us  jitter 104 ns  tip -1960 blank -686 kHz  f -3085..2929 kHz edge 0.0%  fields 10 (8+2) rejected 1  black -12 white 106 IRE under 1%
+    EVT t_ms=38025 VLOCK hlock_ms=33
+    EVT t_ms=38094 UNLOCK held_ms=103
+    EVT t_ms=38100 HLOCK norm=1 pol=L rf_on_ms=11835
+    EVT t_ms=38145 VLOCK hlock_ms=44
+    EVT t_ms=38146 UNLOCK held_ms=45
+    EVT t_ms=38156 HLOCK norm=1 pol=L rf_on_ms=11891
+    EVT t_ms=38225 VLOCK hlock_ms=69
+    EVT t_ms=38265 VREJECT claimed=1 ahead=621 since=630
+    EVT t_ms=38325 VRESYNC line=318 ahead=621
+    EVT t_ms=38372 UNLOCK held_ms=216
+    EVT t_ms=38376 HLOCK norm=1 pol=L rf_on_ms=12111
+    EVT t_ms=38425 VLOCK hlock_ms=48
+    EVT t_ms=38476 UNLOCK held_ms=100
+    EVT t_ms=38482 HLOCK norm=1 pol=L rf_on_ms=12217
+    EVT t_ms=38485 VLOCK hlock_ms=2
+   38.5 s  peak -17.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  84%  locks 4 lost 4  line 63.999 us  sync 4.45 us  jitter 77 ns  tip -1962 blank -705 kHz  f -3085..3164 kHz edge 0.0%  fields 8 (5+3) rejected 1  black -17 white 108 IRE under 1%
+    EVT t_ms=38545 VREJECT claimed=3 ahead=312 since=943
+    EVT t_ms=38585 VRESYNC line=5 ahead=312
+    EVT t_ms=38625 VREJECT claimed=313 ahead=311 since=628
+    EVT t_ms=38725 VRESYNC line=316 ahead=311
+    EVT t_ms=38925 VREJECT claimed=3 ahead=313 since=630
+    EVT t_ms=38945 VRESYNC line=2 ahead=313
+   39.0 s  peak -20.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  90%  locks 0 lost 0  line 64.000 us  sync 4.45 us  jitter 107 ns  tip -1964 blank -695 kHz  f -3007..2773 kHz edge 0.0%  fields 7 (3+4) rejected 3  black -9 white 103 IRE under 0%
+    EVT t_ms=39065 VREJECT claimed=313 ahead=312 since=316
+    EVT t_ms=39085 VRESYNC line=320 ahead=312
+    EVT t_ms=39177 UNLOCK held_ms=695
+    EVT t_ms=39179 HLOCK norm=1 pol=L rf_on_ms=12914
+    EVT t_ms=39185 VLOCK hlock_ms=6
+    EVT t_ms=39221 UNLOCK held_ms=42
+    EVT t_ms=39223 HLOCK norm=1 pol=L rf_on_ms=12958
+    EVT t_ms=39225 VLOCK hlock_ms=2
+    EVT t_ms=39297 UNLOCK held_ms=74
+    EVT t_ms=39327 HLOCK norm=2 pol=H rf_on_ms=13063
+    EVT t_ms=39332 UNLOCK held_ms=5
+    EVT t_ms=39345 HLOCK norm=1 pol=L rf_on_ms=13081
+    EVT t_ms=39388 VLOCK hlock_ms=42
+    EVT t_ms=39403 VREJECT claimed=3 ahead=349 since=281
+    EVT t_ms=39407 VREJECT claimed=3 ahead=329 since=297
+    EVT t_ms=39422 UNLOCK held_ms=76
+    EVT t_ms=39424 HLOCK norm=1 pol=L rf_on_ms=13159
+    EVT t_ms=39425 VLOCK hlock_ms=1
+    EVT t_ms=39508 UNLOCK held_ms=84
+   39.5 s  peak -19.2 dBFS  clip   0%  carrier 100%  no lock  locks 5 lost 6  f -3554..3320 kHz edge 0.1%  black -20 white 127 IRE under 1%
+    EVT t_ms=39522 HLOCK norm=1 pol=L rf_on_ms=13257
+    EVT t_ms=39524 VLOCK hlock_ms=2
+    EVT t_ms=39565 VREJECT claimed=3 ahead=313 since=632
+    EVT t_ms=39585 VRESYNC line=8 ahead=313
+    EVT t_ms=39649 UNLOCK held_ms=127
+    EVT t_ms=39667 HLOCK norm=2 pol=H rf_on_ms=13403
+    EVT t_ms=39673 UNLOCK held_ms=5
+    EVT t_ms=39679 HLOCK norm=1 pol=L rf_on_ms=13415
+    EVT t_ms=39685 VLOCK hlock_ms=5
+    EVT t_ms=39705 VREJECT claimed=313 ahead=311 since=318
+    EVT t_ms=39728 VREJECT claimed=3 ahead=314 since=632
+    EVT t_ms=39765 VREJECT claimed=313 ahead=612 since=1265
+    EVT t_ms=39766 VREJECT claimed=313 ahead=604 since=1273
+    EVT t_ms=39784 VREJECT claimed=313 ahead=313 since=1566
+    EVT t_ms=39785 VREJECT claimed=3 ahead=618 since=1574
+    EVT t_ms=39803 VREJECT claimed=313 ahead=30 since=1848
+    EVT t_ms=39804 VREJECT claimed=313 ahead=17 since=1860
+    EVT t_ms=39805 VREJECT claimed=313 ahead=2 since=1876
+    EVT t_ms=39805 VREJECT claimed=3 ahead=302 since=1890
+    EVT t_ms=39807 VREJECT claimed=313 ahead=592 since=1910
+    EVT t_ms=39807 VREJECT claimed=313 ahead=584 since=1918
+    EVT t_ms=39808 VREJECT claimed=313 ahead=573 since=1929
+    EVT t_ms=39819 VREJECT claimed=313 ahead=415 since=2092
+    EVT t_ms=39819 VREJECT claimed=313 ahead=401 since=2101
+   40.0 s  peak -21.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  60%  locks 5 lost 4  line 64.000 us  sync 4.44 us  jitter 144 ns  tip -1979 blank -737 kHz  f -3867..3242 kHz edge 0.1%  fields 5 (2+3) rejected 16  black -41 white 106 IRE under 7%
+    EVT skipped=6
+    EVT t_ms=40065 VREJECT claimed=313 ahead=311 since=944
+    EVT t_ms=40085 VREJECT claimed=313 ahead=623 since=1254
+    EVT t_ms=40105 VRESYNC line=9 ahead=623
+    EVT t_ms=40125 VREJECT claimed=3 ahead=317 since=311
+    EVT t_ms=40125 VREJECT claimed=3 ahead=306 since=321
+    EVT t_ms=40145 VREJECT claimed=313 ahead=313 since=623
+    EVT t_ms=40146 VREJECT claimed=3 ahead=620 since=635
+    EVT t_ms=40166 UNLOCK held_ms=177
+    EVT t_ms=40168 HLOCK norm=2 pol=H rf_on_ms=13903
+    EVT t_ms=40172 UNLOCK held_ms=4
+    EVT t_ms=40173 HLOCK norm=1 pol=L rf_on_ms=13908
+    EVT t_ms=40228 UNLOCK held_ms=54
+    EVT t_ms=40236 HLOCK norm=1 pol=L rf_on_ms=13971
+    EVT t_ms=40249 UNLOCK held_ms=13
+    EVT t_ms=40274 HLOCK norm=1 pol=L rf_on_ms=14009
+    EVT t_ms=40285 VLOCK hlock_ms=10
+    EVT t_ms=40304 VREJECT claimed=3 ahead=5 since=312
+    EVT t_ms=40305 VRESYNC line=9 ahead=5
+    EVT t_ms=40345 VREJECT claimed=313 ahead=311 since=319
+    EVT t_ms=40365 VRESYNC line=318 ahead=311
+    EVT t_ms=40398 UNLOCK held_ms=124
+    EVT t_ms=40400 HLOCK norm=1 pol=L rf_on_ms=14136
+    EVT t_ms=40405 VLOCK hlock_ms=4
+    EVT t_ms=40425 VREJECT claimed=3 ahead=10 since=307
+   40.5 s  peak -20.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  79%  locks 6 lost 6  line 63.999 us  sync 4.44 us  jitter 153 ns  tip -1968 blank -756 kHz  f -3164..3085 kHz edge 0.0%  fields 8 (3+5) rejected 9  black -20 white 108 IRE under 1%
+    EVT skipped=3
+    EVT t_ms=40564 VREJECT claimed=1 ahead=312 since=1253
+    EVT t_ms=40592 UNLOCK held_ms=125
+    EVT t_ms=40610 HLOCK norm=1 pol=L rf_on_ms=14346
+    EVT t_ms=40625 VLOCK hlock_ms=14
+    EVT t_ms=40825 VREJECT claimed=3 ahead=1 since=320
+    EVT t_ms=40905 VRESYNC line=3 ahead=1
+   41.0 s  peak -23.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  89%  locks 1 lost 1  line 64.007 us  sync 4.44 us  jitter 141 ns  tip -2056 blank -717 kHz  f -2617..3867 kHz edge 0.0%  fields 11 (5+6) rejected 2  black -6 white 127 IRE under 0%
+    EVT t_ms=41026 VREJECT claimed=313 ahead=292 since=335
+    EVT t_ms=41054 UNLOCK held_ms=443
+    EVT t_ms=41068 HLOCK norm=1 pol=L rf_on_ms=14803
+    EVT t_ms=41084 VLOCK hlock_ms=16
+    EVT t_ms=41242 UNLOCK held_ms=174
+    EVT t_ms=41278 HLOCK norm=1 pol=L rf_on_ms=15013
+    EVT t_ms=41305 VLOCK hlock_ms=26
+    EVT t_ms=41339 UNLOCK held_ms=60
+    EVT t_ms=41349 HLOCK norm=1 pol=L rf_on_ms=15085
+    EVT t_ms=41365 VLOCK hlock_ms=15
+    EVT t_ms=41445 VREJECT claimed=3 ahead=313 since=317
+    EVT t_ms=41465 VRESYNC line=4 ahead=313
+   41.5 s  peak -13.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  85%  locks 3 lost 3  line 64.000 us  sync 4.47 us  jitter 11 ns  tip -1958 blank -744 kHz  f -3085..2851 kHz edge 0.0%  fields 14 (7+7) rejected 2  black -17 white 106 IRE under 1%
+    EVT t_ms=41865 VREJECT claimed=313 ahead=311 since=318
+    EVT t_ms=41885 VRESYNC line=316 ahead=311
+   42.0 s  peak -13.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 6 ns  tip -1966 blank -739 kHz  f -2539..2460 kHz edge 0.0%  fields 17 (7+10) rejected 1  black -4 white 103 IRE under 0%
+    EVT t_ms=42145 VREJECT claimed=3 ahead=1 since=630
+    EVT t_ms=42225 VREJECT claimed=313 ahead=311 since=1881
+    EVT t_ms=42265 VREJECT claimed=313 ahead=312 since=2501
+    EVT t_ms=42325 VREJECT claimed=3 ahead=313 since=3441
+    EVT t_ms=42405 VRESYNC line=319 ahead=313
+   42.5 s  peak -14.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 6 ns  tip -1950 blank -728 kHz  f -2539..2539 kHz edge 0.0%  fields 6 (4+2) rejected 4  black -4 white 103 IRE under 0%
+    EVT t_ms=42865 VREJECT claimed=313 ahead=312 since=1251
+    EVT t_ms=42905 VRESYNC line=317 ahead=312
+    EVT t_ms=43005 VREJECT claimed=3 ahead=313 since=314
+   43.0 s  peak -17.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1971 blank -766 kHz  f -2695..2460 kHz edge 0.0%  fields 10 (8+2) rejected 2  black -4 white 103 IRE under 0%
+    EVT t_ms=43025 VRESYNC line=3 ahead=313
+    EVT t_ms=43085 VREJECT claimed=3 ahead=314 since=314
+    EVT t_ms=43104 VREJECT claimed=3 ahead=2 since=625
+    EVT t_ms=43165 VRESYNC line=316 ahead=2
+    EVT t_ms=43185 VREJECT claimed=313 ahead=311 since=317
+    EVT t_ms=43245 VRESYNC line=319 ahead=311
+    EVT t_ms=43285 VREJECT claimed=3 ahead=314 since=627
+    EVT t_ms=43365 VRESYNC line=317 ahead=314
+    EVT t_ms=43504 VREJECT claimed=3 ahead=2 since=315
+   43.5 s  peak -16.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 9 ns  tip -1971 blank -764 kHz  f -2695..2460 kHz edge 0.0%  fields 8 (3+5) rejected 5  black -4 white 103 IRE under 0%
+    EVT t_ms=43545 VRESYNC line=6 ahead=2
+    EVT t_ms=43565 VREJECT claimed=313 ahead=623 since=319
+    EVT t_ms=43585 VRESYNC line=8 ahead=623
+    EVT t_ms=43645 VREJECT claimed=3 ahead=313 since=630
+    EVT t_ms=43665 VRESYNC line=10 ahead=313
+   44.0 s  peak -17.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 7 ns  tip -1948 blank -729 kHz  f -2617..2539 kHz edge 0.0%  fields 15 (8+7) rejected 2  black -4 white 103 IRE under 0%
+    EVT t_ms=44045 VREJECT claimed=3 ahead=313 since=629
+    EVT t_ms=44085 VREJECT claimed=3 ahead=314 since=1253
+    EVT t_ms=44145 VRESYNC line=9 ahead=314
+    EVT t_ms=44405 VREJECT claimed=3 ahead=313 since=320
+    EVT t_ms=44425 VRESYNC line=8 ahead=313
+    EVT t_ms=44466 VREJECT claimed=1 ahead=620 since=627
+   44.5 s  peak -16.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 8 ns  tip -1956 blank -740 kHz  f -2617..2460 kHz edge 0.0%  fields 12 (7+5) rejected 4  not interlaced, 311 lines  black -4 white 103 IRE under 0%
+    EVT t_ms=44525 VREJECT claimed=313 ahead=303 since=1568
+    EVT t_ms=44545 VREJECT claimed=313 ahead=614 since=1881
+    EVT t_ms=44565 VREJECT claimed=313 ahead=303 since=2190
+    EVT t_ms=44664 VRESYNC line=4 ahead=303
+   45.0 s  peak -16.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.48 us  jitter 7 ns  tip -1970 blank -759 kHz  f -2539..2539 kHz edge 0.0%  fields 14 (7+7) rejected 3  black -4 white 106 IRE under 0%
+    EVT t_ms=45185 VREJECT claimed=3 ahead=1 since=316
+    EVT t_ms=45205 VRESYNC line=316 ahead=1
+    EVT t_ms=45305 VREJECT claimed=3 ahead=1 since=627
+    EVT t_ms=45345 VREJECT claimed=313 ahead=311 since=1257
+    EVT t_ms=45365 VRESYNC line=320 ahead=311
+    EVT t_ms=45405 VREJECT claimed=3 ahead=313 since=316
+    EVT t_ms=45445 VREJECT claimed=313 ahead=623 since=944
+    EVT t_ms=45465 VRESYNC line=6 ahead=623
+   45.5 s  peak -16.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 9 ns  tip -1977 blank -771 kHz  f -2539..2460 kHz edge 0.0%  fields 10 (5+5) rejected 5  black -4 white 106 IRE under 0%
+    EVT t_ms=45625 VREJECT claimed=313 ahead=311 since=628
+    EVT t_ms=45645 VRESYNC line=319 ahead=311
+    EVT t_ms=45685 VREJECT claimed=3 ahead=313 since=319
+    EVT t_ms=45705 VRESYNC line=6 ahead=313
+    EVT t_ms=45745 VREJECT claimed=3 ahead=620 since=631
+    EVT t_ms=45784 VREJECT claimed=313 ahead=303 since=1254
+    EVT t_ms=45806 VREJECT claimed=313 ahead=617 since=1565
+    EVT t_ms=45825 VRESYNC line=8 ahead=617
+   46.0 s  peak -16.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.46 us  jitter 7 ns  tip -1970 blank -745 kHz  f -2617..2539 kHz edge 0.0%  fields 13 (6+7) rejected 5  black -4 white 106 IRE under 0%
+    EVT t_ms=46045 VREJECT claimed=3 ahead=313 since=634
+    EVT t_ms=46065 VRESYNC line=5 ahead=1
+    EVT t_ms=46245 VREJECT claimed=313 ahead=623 since=319
+    EVT t_ms=46265 VRESYNC line=3 ahead=623
+   46.5 s  peak -16.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 7 ns  tip -1971 blank -769 kHz  f -2617..2460 kHz edge 0.0%  fields 14 (9+5) rejected 2  black -4 white 106 IRE under 0%
+    EVT t_ms=46645 VREJECT claimed=3 ahead=314 since=314
+    EVT t_ms=46664 VRESYNC line=3 ahead=314
+   47.0 s  peak -17.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 6 ns  tip -1962 blank -750 kHz  f -2695..2460 kHz edge 0.0%  fields 12 (8+4) rejected 1  black -4 white 103 IRE under 0%
+    EVT t_ms=47105 VREJECT claimed=3 ahead=2 since=3127
+    EVT t_ms=47125 VRESYNC line=318 ahead=2
+    EVT t_ms=47205 VREJECT claimed=313 ahead=623 since=945
+    EVT t_ms=47225 VRESYNC line=10 ahead=623
+   47.5 s  peak -15.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  96%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 6 ns  tip -1971 blank -769 kHz  f -2539..2460 kHz edge 0.0%  fields 11 (7+4) rejected 2  black -4 white 106 IRE under 0%
+    EVT t_ms=47925 VREJECT claimed=313 ahead=623 since=321
+    EVT t_ms=47945 VRESYNC line=6 ahead=623
+   48.0 s  peak -14.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 6 ns  tip -1966 blank -758 kHz  f -2460..2539 kHz edge 0.0%  fields 13 (6+7) rejected 1  black -4 white 106 IRE under 0%
+    EVT t_ms=48486 VREJECT claimed=3 ahead=314 since=319
+    EVT t_ms=48505 VRESYNC line=7 ahead=1
+   48.5 s  peak -13.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 6 ns  tip -1964 blank -753 kHz  f -2460..2539 kHz edge 0.0%  fields 17 (12+5) rejected 1  black -4 white 106 IRE under 0%
+   49.0 s  peak -11.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 5 ns  tip -1964 blank -762 kHz  f -2460..2539 kHz edge 0.0%  fields 17 (9+8) rejected 0  black -4 white 103 IRE under 0%
+   49.5 s  peak -11.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  95%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 56 ns  tip -1951 blank -748 kHz  f -2304..2695 kHz edge 0.0%  fields 12 (7+5) rejected 0  black -4 white 106 IRE under 0%
+    EVT t_ms=49614 UNLOCK held_ms=8264
+    EVT t_ms=49625 HLOCK norm=1 pol=L rf_on_ms=23361
+    EVT t_ms=49644 VLOCK hlock_ms=19
+    EVT t_ms=49725 VREJECT claimed=313 ahead=624 since=1257
+    EVT t_ms=49745 VRESYNC line=8 ahead=1
+   50.0 s  peak -11.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  93%  locks 1 lost 1  line 63.999 us  sync 4.47 us  jitter 6 ns  tip -1958 blank -743 kHz  f -2539..2851 kHz edge 0.0%  fields 14 (6+8) rejected 1  black -4 white 106 IRE under 0%
+    EVT t_ms=50036 UNLOCK held_ms=410
+    EVT t_ms=50037 HLOCK norm=1 pol=H rf_on_ms=23773
+    EVT t_ms=50043 UNLOCK held_ms=5
+    EVT t_ms=50046 HLOCK norm=1 pol=H rf_on_ms=23782
+    EVT t_ms=50049 VLOCK hlock_ms=2
+    EVT t_ms=50057 VREJECT claimed=313 ahead=514 since=113
+    EVT t_ms=50058 VREJECT claimed=313 ahead=485 since=143
+    EVT t_ms=50059 VREJECT claimed=313 ahead=471 since=156
+    EVT t_ms=50065 VREJECT claimed=3 ahead=65 since=254
+    EVT t_ms=50066 VREJECT claimed=3 ahead=55 since=263
+    EVT t_ms=50075 VREJECT claimed=313 ahead=228 since=402
+    EVT t_ms=50076 VREJECT claimed=313 ahead=215 since=412
+    EVT t_ms=50076 VREJECT claimed=313 ahead=205 since=424
+    EVT t_ms=50085 VREJECT claimed=3 ahead=381 since=565
+    EVT t_ms=50092 VREJECT claimed=313 ahead=583 since=669
+    EVT t_ms=50094 VREJECT claimed=313 ahead=573 since=679
+    EVT t_ms=50095 VREJECT claimed=313 ahead=546 since=706
+    EVT t_ms=50095 VREJECT claimed=313 ahead=532 since=720
+    EVT t_ms=50096 VREJECT claimed=313 ahead=518 since=734
+    EVT t_ms=50100 UNLOCK held_ms=53
+    EVT t_ms=50102 HLOCK norm=1 pol=L rf_on_ms=23837
+    EVT t_ms=50125 VLOCK hlock_ms=22
+    EVT t_ms=50245 VREJECT claimed=3 ahead=314 since=315
+    EVT t_ms=50260 UNLOCK held_ms=158
+   50.5 s  peak -14.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  79%  locks 4 lost 4  line 63.999 us  sync 4.46 us  jitter 54 ns  tip -1966 blank -750 kHz  f -2382..3789 kHz edge 0.0%  fields 18 (10+8) rejected 15  black -41 white 127 IRE under 6%
+    EVT skipped=2
+    EVT t_ms=50625 VREJECT claimed=3 ahead=2 since=626
+    EVT t_ms=50665 VRESYNC line=5 ahead=2
+    EVT t_ms=50684 VREJECT claimed=313 ahead=623 since=315
+    EVT t_ms=50705 VRESYNC line=8 ahead=623
+    EVT t_ms=50706 RF_OFF on_ms=24442
+    EVT t_ms=50711 UNLOCK held_ms=448
+   51.0 s  peak -14.6 dBFS  clip   0%  carrier  35%  no lock  locks 0 lost 1  f -2226..2695 kHz edge 0.0%  black -4 white 106 IRE under 0%
+   51.5 s  peak -44.0 dBFS  clip   0%  carrier   0%  no lock  locks 0 lost 0  f -1445..1601 kHz edge 0.0%
+   52.0 s  peak -44.4 dBFS  clip   0%  carrier   0%  no lock  locks 0 lost 0  f -1757..1992 kHz edge 0.0%
+   52.5 s  peak -44.0 dBFS  clip   0%  carrier   0%  no lock  locks 0 lost 0  f -1289..1210 kHz edge 0.0%
+one block at full rate: frequency -1.51 to 1.62 MHz around the receiver (1 % and 99 % points), amplitude 3 of 511 -> scope-wave.svg
+64 blocks folded at 64.000 us a line: 776 lines -> scope-raster.png (sync at the left when the line period is right; blue is lost samples)
+no picture fetched: the decoder did not hold vertical lock at the end
+
+WARN carrier          present 100 % of the time in 86 of 90 reports, 3 starts: the transmitter drops out
+PASS level            peak -17.7 dBFS at gain 50, not clipping
+FAIL line lock        locked in 98 % of reports, lost 68 times in 43 s (1.6 a second), 95 % of lines with a measured sync pulse: line starts jump by more than 0.6 us, or sync pulses are missing
+PASS line period      line 63.999 us, -1 ns from PAL (-16 ppm)
+PASS sync width       line sync 4.47 us (4.7 is standard; the decoder takes 3.4 to 6.0)
+PASS line jitter      10 ns between line starts (the receiver alone reads about 30)
+PASS frequency range  sync tip -1966 kHz, blanking -748 kHz (1215 apart, sync at the low end), frequencies -3867 to 3945 kHz around the receiver, 0.1 % at the edge
+FAIL vertical sync    1124 fields taken in 43 s (633 of the first kind, 491 of the second), 129 passed over: vertical sync keeps arriving at the wrong line count. The field is not 312.5 (PAL) or 262.5 (NTSC) lines long
+FAIL picture levels   black -4 IRE, white 108 IRE, 7.0 % of points below black, 2.3 % clipped white: white folding over to black, or sync level inside the picture
+
+RESULT FAIL

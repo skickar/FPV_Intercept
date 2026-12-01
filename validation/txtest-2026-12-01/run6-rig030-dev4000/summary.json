@@ -1,0 +1,58 @@
+{
+ "port": "/dev/cu.usbmodem11401",
+ "mhz": 5802,
+ "gain": 50,
+ "reports": 90,
+ "files": {
+  "picture": "picture.png"
+ },
+ "picture_valid": true,
+ "checks": [
+  {
+   "result": "PASS",
+   "check": "carrier",
+   "text": "present all the time"
+  },
+  {
+   "result": "PASS",
+   "check": "level",
+   "text": "peak -12.5 dBFS at gain 50, not clipping"
+  },
+  {
+   "result": "FAIL",
+   "check": "line lock",
+   "text": "locked in 98 % of reports, lost 54 times in 45 s (1.2 a second), 97 % of lines with a measured sync pulse: line starts jump by more than 0.6 us, or sync pulses are missing"
+  },
+  {
+   "result": "PASS",
+   "check": "line period",
+   "text": "line 63.999 us, -1 ns from PAL (-16 ppm)"
+  },
+  {
+   "result": "PASS",
+   "check": "sync width",
+   "text": "line sync 4.47 us (4.7 is standard; the decoder takes 3.4 to 6.0)"
+  },
+  {
+   "result": "PASS",
+   "check": "line jitter",
+   "text": "5 ns between line starts (the receiver alone reads about 30)"
+  },
+  {
+   "result": "PASS",
+   "check": "frequency range",
+   "text": "sync tip -1967 kHz, blanking -748 kHz (1218 apart, sync at the low end), frequencies -2460 to 3710 kHz around the receiver, 0.2 % at the edge"
+  },
+  {
+   "result": "PASS",
+   "check": "vertical sync",
+   "text": "1360 fields taken in 45 s (759 of the first kind, 601 of the second), 17 passed over"
+  },
+  {
+   "result": "PASS",
+   "check": "picture levels",
+   "text": "black -4 IRE, white 108 IRE, 0.6 % of points below black, 0.4 % clipped white"
+  }
+ ],
+ "result": "FAIL"
+}
