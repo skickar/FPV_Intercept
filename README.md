@@ -1,7 +1,33 @@
 # FPV_Intercept
 
-Standalone grayscale analog FPV receiver for **Waveshare ESP32-C5-LCD-2.73-EN**.
+Standalone grayscale analog FPV receiver for **Waveshare ESP32-C5-LCD-2.73-EN**
+and **Waveshare ESP32-C5-Touch-LCD-2.8**.
 This is a prototype derived from ESPsoup, not an official upstream release.
+
+[GUIDE.md](GUIDE.md) says how to flash and use the Touch-LCD-2.8 build, and how
+to use it as the sensor for testing a video source.
+
+## Boards
+
+Both boards carry the same ESP32-C5-WROOM-1-N32R8 module (32 MB flash, 8 MB
+PSRAM) and run the same receiver and decoder. `main/fpv_board.h` holds the
+differences; a build option selects the board.
+
+| | ESP32-C5-LCD-2.73 | ESP32-C5-Touch-LCD-2.8 |
+|---|---|---|
+| Build defaults | `sdkconfig.defaults.waveshare` | add `sdkconfig.defaults.touch28` |
+| Panel | 320 x 320 | ST7789, 240 x 320 glass used as 320 x 240 landscape |
+| Picture | 320 x 240 between two text bands | 320 x 240 full screen, or 320 x 208 between two status bars |
+| Controls | LEFT, RIGHT and BOOT buttons | touch (CST3530) and the BOOT button |
+| I2C SDA / SCL | GPIO27 / GPIO26 | GPIO0 / GPIO1 |
+| LCD DC / CS | GPIO4 / GPIO8 | GPIO9 / GPIO10 |
+| SPI SCLK / MOSI / MISO | GPIO6 / GPIO7 / GPIO5 | GPIO6 / GPIO7 / GPIO8 |
+| SD CS | GPIO9 | GPIO23 |
+| LCD reset, backlight | CH32V003 EXIO0, PWM register | CH32V003 EXIO1, PWM register |
+| Touch reset / interrupt | none | CH32V003 EXIO0 / GPIO5 |
+
+On the Touch-LCD-2.8 the speaker amplifier (EXIO3) is held off. The audio
+codec, IMU, RTC and humidity sensor are not used.
 
 A dark-picture regression is under investigation. See
 [REGRESSION-STUDY.md](REGRESSION-STUDY.md) for per-board firmware assignments,
@@ -52,6 +78,12 @@ modes. The initial SD proposal is superseded by SD-LOGGING.md.
   [official C5VRX website](https://twotoz.github.io/C5VRX/) for the original
   project and its Discord invite. This is not an official C5VRX release.
   See `THIRD_PARTY-C5VRX-LICENSE` (GPL-3.0-only).
+- ESP32-C5-Touch-LCD-2.8 connections, CH32V003 pin purposes and the CST3530
+  touch report layout:
+  [Waveshare ESP32-C5-Touch-LCD-2.8](https://github.com/waveshareteam/ESP32-C5-Touch-LCD-2.8),
+  commit `0196dcb7e601d6faa1c33785a71f6b0c35b532e6` (Apache-2.0). The ST7789
+  start-up, landscape layout, touch task and zone gestures are new code, not
+  the vendor BSP or its LVGL adapter.
 - `babyape-vtx.json` is the user-supplied Betaflight channel table from
   [DarwinFPV's hosted file](https://cdn.shopify.com/s/files/1/0585/5841/5023/files/200mW.json?v=1692603923).
   It contains 43 nonzero entries / 36 distinct frequencies. Zero entries are
@@ -94,6 +126,15 @@ toggle scanning. Long presses never also trigger the short action. Recording
 starts off at boot; the periodic interval defaults to 10 seconds. Button presses
 are debounced; simultaneous-button chords are ignored.
 
+On the **Touch-LCD-2.8** the screen's left and right thirds stand in for the
+LEFT and RIGHT buttons, with the same tap and hold meanings; BOOT is unchanged.
+The middle third is new: tap it to hide or show the two status bars (a live
+picture then uses all 240 rows), hold it for about 1.3 seconds to turn the
+picture half a turn. The turn is stored and survives a restart. Without a
+picture the bars always show and the empty picture area lists these gestures.
+The top bar reads frequency and RF level; the bottom bar reads the video state
+and the card state, or the latest notice for three seconds.
+
 USB serial commands, newline terminated:
 
 | Command | Action |
@@ -117,6 +158,12 @@ USB serial commands, newline terminated:
 | `CONSOLE` | Stop standalone reception and enter the upstream diagnostic console; recorder must be idle |
 | `TV` | Restart standalone reception from the diagnostic console |
 | `DFU` | Stop capture and reboot into the ROM downloader |
+| `BOARD` | Board name and whether the IO expander answered; on the Touch-LCD-2.8 also touch state, last contact and interrupt counts |
+| `FLIP` / `BARS` | Touch-LCD-2.8 only: turn the picture half a turn (stored) / hide or show the status bars |
+| `GRAB` | Send the picture store over USB: a line `GRAB width height MHz norm valid synthetic stale_rows bytes crc32`, then that many raw 8-bit pixels. `valid` is 0 when the rows are not a locked, fresh picture. `tools/fpv_scan.py` reads it |
+| `SIG` | One signal report line: carrier presence and bursts, level and clipping, lock, line period, sync width and jitter, sync-tip and blanking frequency, frequency range, vertical sync counts, picture levels. With `MON` off it gathers for half a second first. Fields are listed in [GUIDE.md](GUIDE.md#the-sig-line) |
+| `MON ON` / `MON 500` / `MON OFF` | A `SIG` line every period (100 to 10000 ms, 1000 at power-up) and an `EVT` line at each change of carrier or lock: `RF_ON`, `RF_OFF`, `HLOCK`, `VLOCK`, `UNLOCK` |
+| `SCOPE [n] [NOW\|RF\|LOCK]` / `SCOPE OFF` | Send what the decoder was given: a header line, then for one block its 8192 raw samples and 2048 frequency bins, or for 2 to 64 blocks the bins of each led by the count of samples lost before it. `RF` waits for a carrier, `LOCK` for line lock, `SCOPE OFF` stops waiting. Layout in [GUIDE.md](GUIDE.md#scope-the-raw-signal) |
 
 `lcd` counts completed video-viewport transfers, including the synthetic test.
 It is not decoded video-frame FPS or glass-to-glass FPS. `hz10` is achieved
@@ -145,6 +192,45 @@ After installing its C5 tools and exporting that SDK, run from this directory:
 idf.py -B build -DIDF_TARGET=esp32c5 \
   '-DSDKCONFIG_DEFAULTS=sdkconfig.defaults.esp32c5;sdkconfig.defaults.waveshare' build
 ```
+
+For the Touch-LCD-2.8 add its defaults and keep a separate build directory:
+
+```sh
+idf.py -B build-touch28 -DIDF_TARGET=esp32c5 -DSDKCONFIG=build-touch28/sdkconfig \
+  '-DSDKCONFIG_DEFAULTS=sdkconfig.defaults.esp32c5;sdkconfig.defaults.waveshare;sdkconfig.defaults.touch28' build
+```
+
+The receiver also compiles with ESP-IDF v5.5.1 (same command, build directory
+`build-touch28-idf551`). That is a test build only: the radio code is validated
+on the pinned commit. A v5.5.1 build was run on two Touch-LCD-2.8 boards:
+
+- 29 November 2026, first board, no video transmitter on the air: capture ran,
+  the level rose from the -57 dBFS floor to -29 dBFS on an occupied Wi-Fi
+  channel (5745 MHz) and stayed at the floor on empty frequencies.
+- 30 November 2026, second board, one PAL transmitter nearby: horizontal and
+  vertical lock on every table channel from 5760 to 5790 MHz at -1 to -16 dBFS,
+  none elsewhere. Pictures fetched with `GRAB` show the camera scene and its
+  OSD. On 5780 MHz the picture is steadiest but white OSD text comes out
+  black at every gain from 50 down to 10; on 5785 MHz the text is white and
+  more lines tear. The cause is not established. Records and pictures are in
+  `validation/touch28-unit2-2026-11-30/`.
+
+Not checked on these boards: the picture on the screen itself, touch contacts,
+the SD card, and the pinned-SDK build.
+
+`tools/fpv_scan.py PORT` steps the receiver through the channel table over USB
+and prints level and lock for each channel; `--watch 600` lets the board scan
+and fetches pictures at the first video lock; `--test` fetches the test bars.
+
+`tools/fpv_txtest.py PORT --freq 5800` tests a video source against the
+receiver. It tunes, turns `MON` on, prints each `SIG` and `EVT` line for
+`--seconds`, fetches `SCOPE` captures and the picture, and writes a report
+with a PASS, WARN or FAIL line for carrier, level, line lock, line period,
+sync width, frequency range, vertical sync, picture levels and picture.
+`SIG`, `MON` and `SCOPE` were added on 1 December 2026, built with ESP-IDF
+v5.5.1 and run on one Touch-LCD-2.8. They take capture time only while in
+use. `tests/prototype/probe.c` checks the measurements on synthetic PAL and
+NTSC. See [GUIDE.md](GUIDE.md).
 
 Use the generated `flash_args.json` for exact offsets. Initial flashing uses
 the bench's server-side esptool and native `usb-reset`, verified for this

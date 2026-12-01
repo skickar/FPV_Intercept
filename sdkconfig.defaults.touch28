@@ -1,0 +1,4 @@
+# Waveshare ESP32-C5-Touch-LCD-2.8. Apply after sdkconfig.defaults.esp32c5 and
+# sdkconfig.defaults.waveshare: same ESP32-C5-WROOM-1-N32R8 module (32 MB flash,
+# 8 MB PSRAM), different display, pins and controls.
+CONFIG_FPV_BOARD_TOUCH_LCD_2_8=y

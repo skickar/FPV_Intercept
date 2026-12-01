@@ -1,3 +1,22 @@
+menu "FPV receiver board"
+
+    choice FPV_BOARD
+        prompt "Waveshare board"
+        default FPV_BOARD_LCD_2_73
+        help
+            Selects the display, pins and controls. Both boards carry the
+            same ESP32-C5-WROOM-1-N32R8 module.
+
+        config FPV_BOARD_LCD_2_73
+            bool "ESP32-C5-LCD-2.73 (320 x 320, three buttons)"
+
+        config FPV_BOARD_TOUCH_LCD_2_8
+            bool "ESP32-C5-Touch-LCD-2.8 (ST7789 240 x 320, CST3530 touch, BOOT button)"
+
+    endchoice
+
+endmenu
+
 menu "ESP-SDR transport"
 
     config ESP_SDR_UART_ENABLED

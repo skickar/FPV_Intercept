@@ -1,0 +1,716 @@
+receiver on /dev/cu.usbmodem11401: 5802 MHz, gain 50, a report every 500 ms
+    EVT t_ms=1963 RF_ON off_ms=7
+    EVT t_ms=1965 RF_OFF on_ms=1
+    EVT t_ms=2066 RF_ON off_ms=101
+    EVT t_ms=2067 RF_OFF on_ms=0
+    EVT t_ms=2168 RF_ON off_ms=101
+    EVT t_ms=2170 RF_OFF on_ms=1
+    EVT t_ms=2236 RF_ON off_ms=66
+    EVT t_ms=2237 RF_OFF on_ms=1
+    EVT t_ms=2271 RF_ON off_ms=33
+    EVT t_ms=2272 RF_OFF on_ms=0
+    EVT t_ms=2373 RF_ON off_ms=101
+    EVT t_ms=2375 RF_OFF on_ms=1
+waiting up to 20 s for a carrier
+    EVT t_ms=2476 RF_ON off_ms=101
+    EVT t_ms=2476 RF_OFF on_ms=0
+    EVT t_ms=2483 RF_ON off_ms=6
+    EVT t_ms=2483 RF_OFF on_ms=0
+    EVT t_ms=2578 RF_ON off_ms=94
+    EVT t_ms=2578 RF_OFF on_ms=0
+    EVT t_ms=2627 RF_ON off_ms=49
+    EVT t_ms=2629 RF_OFF on_ms=1
+    EVT t_ms=2629 RF_ON off_ms=0
+    EVT t_ms=2630 RF_OFF on_ms=0
+    EVT t_ms=2630 RF_ON off_ms=0
+    EVT t_ms=2631 RF_OFF on_ms=1
+    EVT t_ms=2632 RF_ON off_ms=0
+    EVT t_ms=2632 RF_OFF on_ms=0
+    EVT t_ms=2681 RF_ON off_ms=48
+    EVT t_ms=2681 RF_OFF on_ms=0
+    EVT t_ms=2733 RF_ON off_ms=52
+    EVT t_ms=2737 RF_OFF on_ms=3
+    EVT t_ms=2737 RF_ON off_ms=0
+    EVT t_ms=2738 RF_OFF on_ms=0
+    EVT t_ms=2740 RF_ON off_ms=1
+    EVT t_ms=2742 RF_OFF on_ms=2
+    EVT t_ms=2742 RF_ON off_ms=0
+    EVT t_ms=2745 RF_OFF on_ms=2
+    EVT skipped=10
+    EVT t_ms=2987 RF_ON off_ms=73
+    EVT t_ms=2988 RF_OFF on_ms=1
+    EVT t_ms=3091 RF_ON off_ms=102
+    EVT t_ms=3091 RF_OFF on_ms=0
+    EVT t_ms=3192 RF_ON off_ms=101
+    EVT t_ms=3193 RF_OFF on_ms=0
+    EVT t_ms=3214 RF_ON off_ms=21
+    EVT t_ms=3215 RF_OFF on_ms=0
+    EVT t_ms=3217 RF_ON off_ms=1
+    EVT t_ms=3217 RF_OFF on_ms=0
+    EVT t_ms=3218 RF_ON off_ms=0
+    EVT t_ms=3219 RF_OFF on_ms=1
+    EVT t_ms=3295 RF_ON off_ms=76
+    EVT t_ms=3296 RF_OFF on_ms=0
+    EVT t_ms=3397 RF_ON off_ms=101
+    EVT t_ms=3398 RF_OFF on_ms=0
+    EVT t_ms=3499 RF_ON off_ms=101
+    EVT t_ms=3501 RF_OFF on_ms=1
+    EVT t_ms=3602 RF_ON off_ms=101
+    EVT t_ms=3602 RF_OFF on_ms=0
+    EVT t_ms=3704 RF_ON off_ms=101
+    EVT t_ms=3705 RF_OFF on_ms=1
+    EVT t_ms=3807 RF_ON off_ms=101
+    EVT t_ms=3807 RF_OFF on_ms=0
+    EVT t_ms=3898 RF_ON off_ms=90
+    EVT t_ms=3898 RF_OFF on_ms=0
+    EVT t_ms=3910 RF_ON off_ms=11
+    EVT t_ms=3910 RF_OFF on_ms=0
+    EVT t_ms=3919 RF_ON off_ms=8
+    EVT t_ms=3919 RF_OFF on_ms=0
+    EVT t_ms=4012 RF_ON off_ms=92
+    EVT t_ms=4012 RF_OFF on_ms=0
+    EVT t_ms=4114 RF_ON off_ms=101
+    EVT t_ms=4115 RF_OFF on_ms=1
+    EVT t_ms=4216 RF_ON off_ms=101
+    EVT t_ms=4217 RF_OFF on_ms=0
+    EVT t_ms=4320 RF_ON off_ms=102
+    EVT t_ms=4320 RF_OFF on_ms=0
+    EVT t_ms=4395 RF_ON off_ms=75
+    EVT t_ms=4398 RF_OFF on_ms=3
+    EVT t_ms=4421 RF_ON off_ms=22
+    EVT t_ms=4422 RF_OFF on_ms=1
+    EVT t_ms=4523 RF_ON off_ms=101
+    EVT t_ms=4524 RF_OFF on_ms=0
+    EVT t_ms=4626 RF_ON off_ms=102
+    EVT t_ms=4627 RF_OFF on_ms=0
+    EVT t_ms=4687 RF_ON off_ms=60
+    EVT t_ms=4688 RF_OFF on_ms=1
+    EVT t_ms=4728 RF_ON off_ms=40
+    EVT t_ms=4729 RF_OFF on_ms=0
+    EVT t_ms=4730 RF_ON off_ms=0
+    EVT t_ms=4793 HLOCK norm=1 pol=H rf_on_ms=62
+    EVT t_ms=4797 UNLOCK held_ms=4
+    EVT t_ms=4832 HLOCK norm=1 pol=H rf_on_ms=102
+    EVT t_ms=4836 UNLOCK held_ms=4
+    EVT t_ms=4852 HLOCK norm=1 pol=H rf_on_ms=122
+    EVT t_ms=4857 UNLOCK held_ms=4
+    EVT t_ms=4872 HLOCK norm=1 pol=H rf_on_ms=142
+    EVT t_ms=4877 UNLOCK held_ms=4
+    EVT t_ms=4893 HLOCK norm=1 pol=H rf_on_ms=162
+    EVT t_ms=4910 VLOCK hlock_ms=16
+    EVT t_ms=4915 UNLOCK held_ms=22
+    EVT t_ms=4934 HLOCK norm=2 pol=L rf_on_ms=203
+    EVT t_ms=4938 UNLOCK held_ms=4
+    EVT t_ms=4952 HLOCK norm=1 pol=H rf_on_ms=222
+    EVT t_ms=4956 UNLOCK held_ms=3
+    EVT t_ms=4964 HLOCK norm=1 pol=L rf_on_ms=234
+    EVT t_ms=4968 UNLOCK held_ms=4
+    EVT t_ms=4992 HLOCK norm=1 pol=H rf_on_ms=262
+    EVT t_ms=4996 UNLOCK held_ms=3
+    EVT t_ms=5004 HLOCK norm=1 pol=L rf_on_ms=273
+    EVT t_ms=5008 UNLOCK held_ms=4
+    EVT t_ms=5013 HLOCK norm=1 pol=H rf_on_ms=283
+    EVT t_ms=5031 VLOCK hlock_ms=17
+    EVT t_ms=5035 UNLOCK held_ms=22
+    EVT t_ms=5093 HLOCK norm=1 pol=H rf_on_ms=363
+    EVT t_ms=5110 VLOCK hlock_ms=16
+    EVT t_ms=5117 UNLOCK held_ms=23
+    EVT t_ms=5194 HLOCK norm=2 pol=L rf_on_ms=464
+    EVT t_ms=5199 UNLOCK held_ms=4
+    EVT t_ms=5212 HLOCK norm=1 pol=H rf_on_ms=482
+    EVT t_ms=5217 UNLOCK held_ms=4
+    EVT t_ms=5233 HLOCK norm=1 pol=H rf_on_ms=503
+    EVT t_ms=5250 VLOCK hlock_ms=17
+    EVT t_ms=5256 UNLOCK held_ms=22
+    EVT t_ms=5293 HLOCK norm=1 pol=H rf_on_ms=562
+    EVT t_ms=5296 UNLOCK held_ms=3
+    EVT t_ms=5314 HLOCK norm=2 pol=L rf_on_ms=584
+    EVT t_ms=5319 UNLOCK held_ms=4
+    EVT t_ms=5332 HLOCK norm=1 pol=H rf_on_ms=602
+    EVT skipped=10
+    EVT t_ms=5493 HLOCK norm=1 pol=H rf_on_ms=763
+    EVT t_ms=5512 VLOCK hlock_ms=18
+    EVT t_ms=5515 UNLOCK held_ms=22
+    EVT t_ms=5533 HLOCK norm=1 pol=H rf_on_ms=803
+    EVT t_ms=5550 VLOCK hlock_ms=17
+    EVT t_ms=5556 UNLOCK held_ms=22
+    EVT t_ms=5593 HLOCK norm=1 pol=H rf_on_ms=863
+    EVT t_ms=5612 VLOCK hlock_ms=18
+    EVT t_ms=5636 UNLOCK held_ms=42
+    EVT t_ms=5654 HLOCK norm=1 pol=L rf_on_ms=924
+    EVT t_ms=5661 UNLOCK held_ms=7
+    EVT t_ms=5673 HLOCK norm=1 pol=H rf_on_ms=943
+    EVT t_ms=5677 UNLOCK held_ms=4
+    EVT t_ms=5704 HLOCK norm=1 pol=L rf_on_ms=974
+    EVT t_ms=5705 VLOCK hlock_ms=0
+    EVT t_ms=5710 UNLOCK held_ms=5
+    EVT t_ms=5713 HLOCK norm=1 pol=H rf_on_ms=983
+    EVT t_ms=5718 UNLOCK held_ms=5
+    EVT t_ms=5735 HLOCK norm=2 pol=L rf_on_ms=1004
+    EVT t_ms=5739 UNLOCK held_ms=4
+    EVT t_ms=5773 HLOCK norm=1 pol=H rf_on_ms=1043
+    EVT t_ms=5778 UNLOCK held_ms=4
+    EVT t_ms=5813 HLOCK norm=1 pol=H rf_on_ms=1083
+    EVT t_ms=5818 UNLOCK held_ms=4
+gain 50
+    EVT skipped=12
+    EVT t_ms=5994 HLOCK norm=1 pol=H rf_on_ms=1263
+    EVT t_ms=6011 VLOCK hlock_ms=17
+    EVT t_ms=6016 UNLOCK held_ms=22
+    EVT t_ms=6035 HLOCK norm=2 pol=L rf_on_ms=1304
+    EVT t_ms=6039 UNLOCK held_ms=4
+    EVT t_ms=6045 HLOCK norm=1 pol=L rf_on_ms=1314
+    EVT t_ms=6045 VLOCK hlock_ms=0
+    EVT t_ms=6050 UNLOCK held_ms=5
+    EVT t_ms=6053 HLOCK norm=1 pol=H rf_on_ms=1323
+    EVT t_ms=6058 UNLOCK held_ms=4
+    EVT t_ms=6074 HLOCK norm=1 pol=H rf_on_ms=1343
+    EVT t_ms=6077 UNLOCK held_ms=3
+    EVT t_ms=6093 HLOCK norm=1 pol=H rf_on_ms=1363
+    EVT t_ms=6097 UNLOCK held_ms=4
+    EVT t_ms=6113 HLOCK norm=1 pol=H rf_on_ms=1383
+    EVT t_ms=6118 UNLOCK held_ms=4
+    EVT t_ms=6134 HLOCK norm=1 pol=H rf_on_ms=1403
+    EVT t_ms=6137 UNLOCK held_ms=3
+    EVT t_ms=6145 HLOCK norm=1 pol=L rf_on_ms=1414
+    EVT t_ms=6150 UNLOCK held_ms=5
+    EVT t_ms=6155 HLOCK norm=2 pol=L rf_on_ms=1424
+    EVT t_ms=6160 UNLOCK held_ms=5
+    EVT t_ms=6174 HLOCK norm=1 pol=H rf_on_ms=1444
+    EVT t_ms=6192 VLOCK hlock_ms=18
+    6.5 s  peak  -6.8 dBFS  clip   0%  carrier 100%  no lock  locks 19 lost 19  f -3632..3867 kHz edge 0.0%  black -41 white 103 IRE under 33%
+    EVT skipped=22
+    EVT t_ms=6475 HLOCK norm=2 pol=L rf_on_ms=1745
+    EVT t_ms=6480 UNLOCK held_ms=4
+    EVT t_ms=6494 HLOCK norm=1 pol=H rf_on_ms=1763
+    EVT t_ms=6497 UNLOCK held_ms=3
+    EVT t_ms=6515 HLOCK norm=2 pol=L rf_on_ms=1785
+    EVT t_ms=6520 UNLOCK held_ms=4
+    EVT t_ms=6534 HLOCK norm=1 pol=H rf_on_ms=1803
+    EVT t_ms=6552 VLOCK hlock_ms=18
+    EVT t_ms=6557 UNLOCK held_ms=22
+    EVT t_ms=6594 HLOCK norm=1 pol=H rf_on_ms=1864
+    EVT t_ms=6611 VLOCK hlock_ms=17
+    EVT t_ms=6617 UNLOCK held_ms=22
+    EVT t_ms=6635 HLOCK norm=2 pol=L rf_on_ms=1905
+    EVT t_ms=6640 UNLOCK held_ms=4
+    EVT t_ms=6654 HLOCK norm=1 pol=H rf_on_ms=1924
+    EVT t_ms=6659 UNLOCK held_ms=4
+    EVT t_ms=6674 HLOCK norm=1 pol=H rf_on_ms=1944
+    EVT t_ms=6679 UNLOCK held_ms=4
+    EVT t_ms=6714 HLOCK norm=1 pol=H rf_on_ms=1984
+    EVT t_ms=6719 UNLOCK held_ms=5
+    EVT t_ms=6735 HLOCK norm=2 pol=L rf_on_ms=2005
+    EVT t_ms=6740 UNLOCK held_ms=4
+    EVT t_ms=6745 HLOCK norm=1 pol=L rf_on_ms=2015
+    EVT t_ms=6753 UNLOCK held_ms=7
+    7.0 s  peak  -6.5 dBFS  clip   0%  carrier 100%  no lock  locks 16 lost 16  f -3632..3789 kHz edge 0.0%  black -41 white 103 IRE under 38%
+    EVT skipped=12
+    EVT t_ms=6977 HLOCK norm=2 pol=L rf_on_ms=2247
+    EVT t_ms=6982 UNLOCK held_ms=4
+    EVT t_ms=6995 HLOCK norm=1 pol=H rf_on_ms=2265
+    EVT t_ms=7000 UNLOCK held_ms=4
+    EVT t_ms=7015 HLOCK norm=1 pol=H rf_on_ms=2285
+    EVT t_ms=7023 UNLOCK held_ms=7
+    EVT t_ms=7056 HLOCK norm=1 pol=H rf_on_ms=2326
+    EVT t_ms=7075 VLOCK hlock_ms=18
+    EVT t_ms=7078 UNLOCK held_ms=22
+    EVT t_ms=7116 HLOCK norm=1 pol=H rf_on_ms=2386
+    EVT t_ms=7134 VLOCK hlock_ms=18
+    EVT t_ms=7138 UNLOCK held_ms=22
+    EVT t_ms=7176 HLOCK norm=1 pol=H rf_on_ms=2446
+    EVT t_ms=7194 VLOCK hlock_ms=17
+    EVT t_ms=7198 UNLOCK held_ms=22
+    EVT t_ms=7258 HLOCK norm=2 pol=L rf_on_ms=2527
+    EVT t_ms=7263 UNLOCK held_ms=5
+    EVT t_ms=7337 HLOCK norm=2 pol=L rf_on_ms=2607
+    EVT t_ms=7342 UNLOCK held_ms=4
+    EVT t_ms=7347 HLOCK norm=1 pol=L rf_on_ms=2617
+    EVT t_ms=7348 VLOCK hlock_ms=0
+    EVT t_ms=7356 UNLOCK held_ms=8
+    EVT t_ms=7378 HLOCK norm=2 pol=L rf_on_ms=2647
+    EVT t_ms=7383 UNLOCK held_ms=5
+    7.5 s  peak  -6.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  48%  locks 13 lost 12  line 64.020 us  sync 4.49 us  jitter 20 ns  tip -3157 blank -401 kHz  f -3632..3789 kHz edge 0.0%  fields 6 (5+1) rejected 0  black -41 white 100 IRE under 24%
+    EVT skipped=7
+    EVT t_ms=7461 UNLOCK held_ms=34
+    EVT t_ms=7476 HLOCK norm=1 pol=H rf_on_ms=2746
+    EVT t_ms=7494 VLOCK hlock_ms=18
+    EVT t_ms=7500 UNLOCK held_ms=23
+    EVT t_ms=7537 HLOCK norm=1 pol=L rf_on_ms=2807
+    EVT t_ms=7549 UNLOCK held_ms=11
+    EVT t_ms=7579 HLOCK norm=1 pol=H rf_on_ms=2849
+    EVT t_ms=7594 UNLOCK held_ms=15
+    EVT t_ms=7597 HLOCK norm=2 pol=L rf_on_ms=2867
+    EVT t_ms=7602 UNLOCK held_ms=4
+    EVT t_ms=7607 HLOCK norm=1 pol=L rf_on_ms=2877
+    EVT t_ms=7608 VLOCK hlock_ms=1
+    EVT t_ms=7611 UNLOCK held_ms=3
+    EVT t_ms=7616 HLOCK norm=1 pol=H rf_on_ms=2886
+    EVT t_ms=7620 UNLOCK held_ms=4
+    EVT t_ms=7636 HLOCK norm=1 pol=H rf_on_ms=2906
+    EVT t_ms=7641 UNLOCK held_ms=4
+    EVT t_ms=7656 HLOCK norm=1 pol=H rf_on_ms=2926
+    EVT t_ms=7661 UNLOCK held_ms=4
+    EVT t_ms=7716 HLOCK norm=1 pol=H rf_on_ms=2986
+    EVT t_ms=7721 UNLOCK held_ms=4
+    EVT t_ms=7756 HLOCK norm=1 pol=H rf_on_ms=3026
+    EVT t_ms=7761 UNLOCK held_ms=4
+    EVT t_ms=7796 HLOCK norm=1 pol=H rf_on_ms=3066
+    8.0 s  peak  -6.9 dBFS  clip   0%  carrier 100%  H   PAL sync  23%  locks 20 lost 20  line 64.000 us  sync 4.57 us  jitter 20 ns  tip 3054 blank 1413 kHz  f -3632..3789 kHz edge 0.0%  fields 3 (3+0) rejected 1  black -41 white 103 IRE under 26%
+    EVT skipped=19
+    EVT t_ms=7961 UNLOCK held_ms=4
+    EVT t_ms=7978 HLOCK norm=1 pol=L rf_on_ms=3247
+    EVT t_ms=7993 UNLOCK held_ms=15
+    EVT t_ms=7998 HLOCK norm=2 pol=L rf_on_ms=3267
+    EVT t_ms=8003 UNLOCK held_ms=5
+    EVT t_ms=8017 HLOCK norm=1 pol=H rf_on_ms=3286
+    EVT t_ms=8035 VLOCK hlock_ms=18
+    EVT t_ms=8039 UNLOCK held_ms=22
+    EVT t_ms=8088 HLOCK norm=1 pol=L rf_on_ms=3358
+    EVT t_ms=8088 VLOCK hlock_ms=0
+    EVT t_ms=8093 UNLOCK held_ms=5
+    EVT t_ms=8096 HLOCK norm=1 pol=H rf_on_ms=3366
+    EVT t_ms=8101 UNLOCK held_ms=4
+    EVT t_ms=8116 HLOCK norm=1 pol=H rf_on_ms=3386
+    EVT t_ms=8120 UNLOCK held_ms=4
+    EVT t_ms=8128 HLOCK norm=1 pol=L rf_on_ms=3397
+    EVT t_ms=8128 VLOCK hlock_ms=0
+    EVT t_ms=8133 UNLOCK held_ms=5
+    EVT t_ms=8177 HLOCK norm=1 pol=H rf_on_ms=3447
+    EVT t_ms=8198 VLOCK hlock_ms=21
+    EVT t_ms=8199 UNLOCK held_ms=22
+    EVT t_ms=8257 HLOCK norm=1 pol=H rf_on_ms=3527
+    EVT t_ms=8276 VLOCK hlock_ms=18
+    EVT t_ms=8279 UNLOCK held_ms=22
+    8.5 s  peak  -6.8 dBFS  clip   0%  carrier 100%  no lock  locks 15 lost 16  f -3632..3867 kHz edge 0.0%  black -41 white 100 IRE under 31%
+    EVT skipped=14
+    EVT t_ms=8477 HLOCK norm=1 pol=H rf_on_ms=3747
+    EVT t_ms=8496 VLOCK hlock_ms=18
+    EVT t_ms=8500 UNLOCK held_ms=22
+    EVT t_ms=8537 HLOCK norm=1 pol=H rf_on_ms=3807
+    EVT t_ms=8541 UNLOCK held_ms=4
+    EVT t_ms=8557 HLOCK norm=1 pol=H rf_on_ms=3827
+    EVT t_ms=8562 UNLOCK held_ms=4
+    EVT t_ms=8597 HLOCK norm=1 pol=H rf_on_ms=3867
+    EVT t_ms=8601 UNLOCK held_ms=4
+    EVT t_ms=8617 HLOCK norm=1 pol=H rf_on_ms=3887
+    EVT t_ms=8621 UNLOCK held_ms=4
+    EVT t_ms=8637 HLOCK norm=1 pol=H rf_on_ms=3907
+    EVT t_ms=8641 UNLOCK held_ms=4
+    EVT t_ms=8657 HLOCK norm=1 pol=H rf_on_ms=3927
+    EVT t_ms=8662 UNLOCK held_ms=4
+    EVT t_ms=8697 HLOCK norm=1 pol=H rf_on_ms=3967
+    EVT t_ms=8702 UNLOCK held_ms=4
+    EVT t_ms=8738 HLOCK norm=1 pol=H rf_on_ms=4007
+    EVT t_ms=8741 UNLOCK held_ms=3
+    EVT t_ms=8779 HLOCK norm=1 pol=H rf_on_ms=4048
+    EVT t_ms=8783 UNLOCK held_ms=4
+    EVT t_ms=8799 HLOCK norm=1 pol=H rf_on_ms=4068
+    EVT t_ms=8816 VLOCK hlock_ms=17
+    EVT t_ms=8821 UNLOCK held_ms=22
+    9.0 s  peak  -6.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  54%  locks 15 lost 14  line 63.996 us  sync 4.46 us  jitter 26 ns  tip 3049 blank 1240 kHz  f -3632..3867 kHz edge 0.0%  fields 5 (5+0) rejected 0  black -41 white 103 IRE under 38%
+    EVT skipped=10
+    EVT t_ms=8962 UNLOCK held_ms=22
+    EVT t_ms=9019 HLOCK norm=1 pol=H rf_on_ms=4288
+    EVT t_ms=9022 UNLOCK held_ms=3
+    EVT t_ms=9039 HLOCK norm=1 pol=H rf_on_ms=4308
+    EVT t_ms=9043 UNLOCK held_ms=4
+    EVT t_ms=9058 HLOCK norm=1 pol=H rf_on_ms=4328
+    EVT t_ms=9062 UNLOCK held_ms=3
+    EVT t_ms=9070 HLOCK norm=1 pol=L rf_on_ms=4339
+    EVT t_ms=9074 UNLOCK held_ms=4
+    EVT t_ms=9099 HLOCK norm=1 pol=H rf_on_ms=4368
+    EVT t_ms=9102 UNLOCK held_ms=3
+    EVT t_ms=9110 HLOCK norm=1 pol=L rf_on_ms=4379
+    EVT t_ms=9115 UNLOCK held_ms=5
+    EVT t_ms=9120 HLOCK norm=2 pol=L rf_on_ms=4390
+    EVT t_ms=9124 UNLOCK held_ms=4
+    EVT t_ms=9199 HLOCK norm=1 pol=H rf_on_ms=4468
+    EVT t_ms=9202 UNLOCK held_ms=3
+    EVT t_ms=9210 HLOCK norm=1 pol=L rf_on_ms=4480
+    EVT t_ms=9211 VLOCK hlock_ms=0
+    EVT t_ms=9216 UNLOCK held_ms=5
+    EVT t_ms=9219 HLOCK norm=1 pol=H rf_on_ms=4488
+    EVT t_ms=9223 UNLOCK held_ms=4
+    EVT t_ms=9239 HLOCK norm=1 pol=H rf_on_ms=4509
+    EVT t_ms=9258 VLOCK hlock_ms=18
+    9.5 s  peak  -7.0 dBFS  clip   0%  carrier 100%  no lock  locks 14 lost 15  f -3632..3867 kHz edge 0.0%  black -41 white 103 IRE under 42%
+    EVT skipped=10
+    EVT t_ms=9499 HLOCK norm=1 pol=H rf_on_ms=4769
+    EVT t_ms=9503 UNLOCK held_ms=4
+    EVT t_ms=9519 HLOCK norm=1 pol=H rf_on_ms=4789
+    EVT t_ms=9523 UNLOCK held_ms=4
+    EVT t_ms=9539 HLOCK norm=1 pol=H rf_on_ms=4809
+    EVT t_ms=9543 UNLOCK held_ms=4
+    EVT t_ms=9579 HLOCK norm=1 pol=H rf_on_ms=4849
+    EVT t_ms=9584 UNLOCK held_ms=4
+    EVT t_ms=9619 HLOCK norm=1 pol=H rf_on_ms=4889
+    EVT t_ms=9623 UNLOCK held_ms=4
+    EVT t_ms=9639 HLOCK norm=1 pol=H rf_on_ms=4909
+    EVT t_ms=9643 UNLOCK held_ms=4
+    EVT t_ms=9660 HLOCK norm=1 pol=H rf_on_ms=4929
+    EVT t_ms=9664 UNLOCK held_ms=4
+    EVT t_ms=9699 HLOCK norm=1 pol=H rf_on_ms=4969
+    EVT t_ms=9703 UNLOCK held_ms=3
+    EVT t_ms=9719 HLOCK norm=1 pol=H rf_on_ms=4989
+    EVT t_ms=9724 UNLOCK held_ms=4
+    EVT t_ms=9759 HLOCK norm=1 pol=H rf_on_ms=5029
+    EVT t_ms=9763 UNLOCK held_ms=4
+    EVT t_ms=9780 HLOCK norm=1 pol=H rf_on_ms=5049
+    EVT t_ms=9798 VLOCK hlock_ms=18
+    EVT t_ms=9802 UNLOCK held_ms=22
+    EVT t_ms=9840 HLOCK norm=1 pol=H rf_on_ms=5109
+   10.0 s  peak  -7.0 dBFS  clip   0%  carrier 100%  H   NTSC sync  27%  locks 18 lost 17  line 63.556 us  sync 4.49 us  jitter 18 ns  tip -3287 blank -1787 kHz  f -3632..3867 kHz edge 0.0%  fields 1 (1+0) rejected 0  black -41 white 100 IRE under 52%
+    EVT skipped=12
+    EVT t_ms=9966 UNLOCK held_ms=5
+    EVT t_ms=9981 HLOCK norm=1 pol=L rf_on_ms=5250
+    EVT t_ms=9994 UNLOCK held_ms=13
+    EVT t_ms=10000 HLOCK norm=1 pol=H rf_on_ms=5269
+    EVT t_ms=10004 UNLOCK held_ms=4
+    EVT t_ms=10040 HLOCK norm=1 pol=H rf_on_ms=5309
+    EVT t_ms=10043 UNLOCK held_ms=3
+    EVT t_ms=10059 HLOCK norm=1 pol=H rf_on_ms=5329
+    EVT t_ms=10063 UNLOCK held_ms=4
+    EVT t_ms=10071 HLOCK norm=1 pol=L rf_on_ms=5340
+    EVT t_ms=10071 VLOCK hlock_ms=0
+    EVT t_ms=10076 UNLOCK held_ms=5
+    EVT t_ms=10079 HLOCK norm=1 pol=H rf_on_ms=5349
+    EVT t_ms=10084 UNLOCK held_ms=4
+    EVT t_ms=10141 HLOCK norm=2 pol=L rf_on_ms=5411
+    EVT t_ms=10147 UNLOCK held_ms=5
+    EVT t_ms=10183 HLOCK norm=1 pol=H rf_on_ms=5453
+    EVT t_ms=10202 VLOCK hlock_ms=19
+    EVT t_ms=10207 UNLOCK held_ms=23
+    EVT t_ms=10260 HLOCK norm=1 pol=H rf_on_ms=5530
+    EVT t_ms=10279 VLOCK hlock_ms=18
+    EVT t_ms=10283 UNLOCK held_ms=22
+    EVT t_ms=10331 HLOCK norm=1 pol=L rf_on_ms=5601
+    EVT t_ms=10332 VLOCK hlock_ms=0
+   10.5 s  peak  -6.9 dBFS  clip   0%  carrier 100%  no lock  locks 12 lost 13  f -3632..3789 kHz edge 0.0%  black -41 white 103 IRE under 33%
+    EVT skipped=7
+    EVT t_ms=10500 HLOCK norm=1 pol=H rf_on_ms=5770
+    EVT t_ms=10504 UNLOCK held_ms=4
+    EVT t_ms=10540 HLOCK norm=1 pol=H rf_on_ms=5810
+    EVT t_ms=10544 UNLOCK held_ms=4
+    EVT t_ms=10560 HLOCK norm=1 pol=H rf_on_ms=5830
+    EVT t_ms=10564 UNLOCK held_ms=4
+    EVT t_ms=10580 HLOCK norm=1 pol=H rf_on_ms=5850
+    EVT t_ms=10585 UNLOCK held_ms=4
+    EVT t_ms=10620 HLOCK norm=1 pol=H rf_on_ms=5890
+    EVT t_ms=10624 UNLOCK held_ms=4
+    EVT t_ms=10640 HLOCK norm=1 pol=H rf_on_ms=5910
+    EVT t_ms=10644 UNLOCK held_ms=4
+    EVT t_ms=10661 HLOCK norm=1 pol=H rf_on_ms=5930
+    EVT t_ms=10664 UNLOCK held_ms=3
+    EVT t_ms=10680 HLOCK norm=1 pol=H rf_on_ms=5950
+    EVT t_ms=10684 UNLOCK held_ms=4
+    EVT t_ms=10700 HLOCK norm=1 pol=H rf_on_ms=5970
+    EVT t_ms=10705 UNLOCK held_ms=4
+    EVT t_ms=10740 HLOCK norm=1 pol=H rf_on_ms=6010
+    EVT t_ms=10745 UNLOCK held_ms=4
+    EVT t_ms=10763 HLOCK norm=2 pol=L rf_on_ms=6032
+    EVT t_ms=10767 UNLOCK held_ms=4
+    EVT t_ms=10773 HLOCK norm=1 pol=L rf_on_ms=6042
+    EVT t_ms=10774 VLOCK hlock_ms=1
+   11.0 s  peak  -6.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  36%  locks 19 lost 18  line 64.001 us  sync 4.47 us  jitter 19 ns  tip 3032 blank 1263 kHz  f -3632..3789 kHz edge 0.0%  fields 5 (5+0) rejected 0  black -41 white 100 IRE under 23%
+    EVT skipped=18
+    EVT t_ms=10965 UNLOCK held_ms=23
+    EVT t_ms=10973 HLOCK norm=1 pol=L rf_on_ms=6242
+    EVT t_ms=10977 UNLOCK held_ms=4
+    EVT t_ms=11002 HLOCK norm=1 pol=H rf_on_ms=6271
+    EVT t_ms=11020 VLOCK hlock_ms=18
+    EVT t_ms=11024 UNLOCK held_ms=22
+    EVT t_ms=11062 HLOCK norm=1 pol=H rf_on_ms=6332
+    EVT t_ms=11080 VLOCK hlock_ms=18
+    EVT t_ms=11084 UNLOCK held_ms=22
+    EVT t_ms=11123 HLOCK norm=1 pol=L rf_on_ms=6393
+    EVT t_ms=11130 UNLOCK held_ms=7
+    EVT t_ms=11242 HLOCK norm=1 pol=H rf_on_ms=6512
+    EVT t_ms=11260 VLOCK hlock_ms=17
+    EVT t_ms=11265 UNLOCK held_ms=22
+    EVT t_ms=11283 HLOCK norm=2 pol=L rf_on_ms=6553
+    EVT t_ms=11288 UNLOCK held_ms=4
+    EVT t_ms=11293 HLOCK norm=1 pol=L rf_on_ms=6563
+    EVT t_ms=11294 VLOCK hlock_ms=1
+    EVT t_ms=11298 UNLOCK held_ms=5
+    EVT t_ms=11323 HLOCK norm=1 pol=L rf_on_ms=6593
+    EVT t_ms=11330 UNLOCK held_ms=7
+    EVT t_ms=11342 HLOCK norm=1 pol=H rf_on_ms=6611
+    EVT t_ms=11360 VLOCK hlock_ms=17
+    EVT t_ms=11364 UNLOCK held_ms=22
+   11.5 s  peak  -6.8 dBFS  clip   0%  carrier 100%  H   PAL sync  66%  locks 11 lost 11  line 64.001 us  sync 4.43 us  jitter 21 ns  tip 3249 blank 1412 kHz  f -3632..3789 kHz edge 0.0%  fields 6 (6+0) rejected 5  black -41 white 103 IRE under 44%
+    EVT skipped=4
+    EVT t_ms=11468 UNLOCK held_ms=6
+    EVT t_ms=11483 HLOCK norm=1 pol=L rf_on_ms=6753
+    EVT t_ms=11490 UNLOCK held_ms=6
+    EVT t_ms=11493 HLOCK norm=1 pol=L rf_on_ms=6763
+    EVT t_ms=11499 UNLOCK held_ms=5
+    EVT t_ms=11502 HLOCK norm=1 pol=H rf_on_ms=6771
+    EVT t_ms=11510 UNLOCK held_ms=7
+    EVT t_ms=11513 HLOCK norm=1 pol=L rf_on_ms=6783
+    EVT t_ms=11524 UNLOCK held_ms=11
+    EVT t_ms=11564 HLOCK norm=2 pol=L rf_on_ms=6833
+    EVT t_ms=11568 UNLOCK held_ms=4
+    EVT t_ms=11573 HLOCK norm=1 pol=L rf_on_ms=6843
+    EVT t_ms=11574 VLOCK hlock_ms=1
+    EVT t_ms=11579 UNLOCK held_ms=5
+    EVT t_ms=11582 HLOCK norm=1 pol=H rf_on_ms=6852
+    EVT t_ms=11587 UNLOCK held_ms=4
+    EVT t_ms=11622 HLOCK norm=1 pol=H rf_on_ms=6892
+    EVT t_ms=11626 UNLOCK held_ms=4
+    EVT t_ms=11642 HLOCK norm=1 pol=H rf_on_ms=6912
+    EVT t_ms=11646 UNLOCK held_ms=4
+    EVT t_ms=11663 HLOCK norm=1 pol=H rf_on_ms=6932
+    EVT t_ms=11666 UNLOCK held_ms=3
+    EVT t_ms=11682 HLOCK norm=1 pol=H rf_on_ms=6952
+    EVT t_ms=11686 UNLOCK held_ms=3
+   12.0 s  peak  -6.9 dBFS  clip   0%  carrier 100%  H   PAL sync  23%  locks 23 lost 23  line 64.000 us  sync 4.62 us  jitter 21 ns  tip 3269 blank 1413 kHz  f -3632..3789 kHz edge 0.0%  fields 3 (3+0) rejected 0  black -41 white 97 IRE under 27%
+    EVT skipped=25
+    EVT t_ms=11979 VLOCK hlock_ms=16
+    EVT t_ms=11986 UNLOCK held_ms=22
+    EVT t_ms=12024 HLOCK norm=2 pol=L rf_on_ms=7294
+    EVT t_ms=12029 UNLOCK held_ms=4
+    EVT t_ms=12043 HLOCK norm=1 pol=H rf_on_ms=7312
+    EVT t_ms=12060 VLOCK hlock_ms=17
+    EVT t_ms=12065 UNLOCK held_ms=22
+    EVT t_ms=12103 HLOCK norm=1 pol=H rf_on_ms=7373
+    EVT t_ms=12120 VLOCK hlock_ms=17
+    EVT t_ms=12125 UNLOCK held_ms=22
+    EVT t_ms=12183 HLOCK norm=1 pol=H rf_on_ms=7453
+    EVT t_ms=12202 VLOCK hlock_ms=18
+    EVT t_ms=12205 UNLOCK held_ms=22
+    EVT t_ms=12263 HLOCK norm=1 pol=H rf_on_ms=7533
+    EVT t_ms=12282 VLOCK hlock_ms=18
+    EVT t_ms=12286 UNLOCK held_ms=22
+    EVT t_ms=12323 HLOCK norm=1 pol=H rf_on_ms=7593
+    EVT t_ms=12342 VLOCK hlock_ms=18
+    EVT t_ms=12345 UNLOCK held_ms=22
+    EVT t_ms=12374 HLOCK norm=1 pol=L rf_on_ms=7644
+    EVT t_ms=12377 VLOCK hlock_ms=2
+    EVT t_ms=12383 UNLOCK held_ms=8
+    EVT t_ms=12423 HLOCK norm=1 pol=H rf_on_ms=7693
+    EVT t_ms=12441 VLOCK hlock_ms=17
+   12.5 s  peak  -7.1 dBFS  clip   0%  carrier 100%  H   PAL sync  75%  locks 9 lost 9  line 64.000 us  sync 4.51 us  jitter 11 ns  tip 3394 blank 1423 kHz  f -3632..3789 kHz edge 0.0%  fields 8 (8+0) rejected 0  black -41 white 103 IRE under 42%
+    EVT skipped=2
+    EVT t_ms=12482 VLOCK hlock_ms=16
+    EVT t_ms=12485 UNLOCK held_ms=18
+    EVT t_ms=12494 HLOCK norm=1 pol=L rf_on_ms=7764
+    EVT t_ms=12495 VLOCK hlock_ms=0
+    EVT t_ms=12499 UNLOCK held_ms=4
+    EVT t_ms=12504 HLOCK norm=2 pol=L rf_on_ms=7774
+    EVT t_ms=12510 UNLOCK held_ms=5
+    EVT t_ms=12565 HLOCK norm=2 pol=L rf_on_ms=7834
+    EVT t_ms=12569 UNLOCK held_ms=4
+    EVT t_ms=12584 HLOCK norm=1 pol=L rf_on_ms=7854
+    EVT t_ms=12595 VLOCK hlock_ms=10
+    EVT t_ms=12615 UNLOCK held_ms=30
+    EVT t_ms=12625 HLOCK norm=2 pol=L rf_on_ms=7894
+    EVT t_ms=12629 UNLOCK held_ms=4
+    EVT t_ms=12644 HLOCK norm=1 pol=H rf_on_ms=7914
+    EVT t_ms=12650 UNLOCK held_ms=5
+    EVT t_ms=12683 HLOCK norm=1 pol=H rf_on_ms=7953
+    EVT t_ms=12689 UNLOCK held_ms=5
+    EVT t_ms=12694 HLOCK norm=1 pol=L rf_on_ms=7964
+    EVT t_ms=12700 UNLOCK held_ms=5
+    EVT t_ms=12703 HLOCK norm=1 pol=H rf_on_ms=7973
+    EVT t_ms=12708 UNLOCK held_ms=4
+    EVT t_ms=12776 HLOCK norm=1 pol=L rf_on_ms=8045
+    EVT t_ms=12777 VLOCK hlock_ms=1
+   13.0 s  peak  -6.5 dBFS  clip   0%  carrier 100%  no lock  locks 16 lost 17  f -3632..3789 kHz edge 0.0%  black -41 white 100 IRE under 24%
+    EVT skipped=15
+    EVT t_ms=12985 HLOCK norm=1 pol=H rf_on_ms=8255
+    EVT t_ms=13002 VLOCK hlock_ms=17
+    EVT t_ms=13007 UNLOCK held_ms=22
+    EVT t_ms=13036 HLOCK norm=1 pol=L rf_on_ms=8306
+    EVT t_ms=13036 VLOCK hlock_ms=0
+    EVT t_ms=13041 UNLOCK held_ms=5
+    EVT t_ms=13046 HLOCK norm=1 pol=H rf_on_ms=8316
+    EVT t_ms=13052 UNLOCK held_ms=5
+    EVT t_ms=13085 HLOCK norm=1 pol=H rf_on_ms=8354
+    EVT t_ms=13090 UNLOCK held_ms=4
+    EVT t_ms=13156 HLOCK norm=1 pol=L rf_on_ms=8425
+    EVT t_ms=13162 UNLOCK held_ms=5
+    EVT t_ms=13165 HLOCK norm=1 pol=H rf_on_ms=8434
+    EVT t_ms=13183 VLOCK hlock_ms=17
+    EVT t_ms=13188 UNLOCK held_ms=22
+    EVT t_ms=13225 HLOCK norm=1 pol=H rf_on_ms=8495
+    EVT t_ms=13242 VLOCK hlock_ms=16
+    EVT t_ms=13248 UNLOCK held_ms=22
+    EVT t_ms=13285 HLOCK norm=1 pol=H rf_on_ms=8555
+    EVT t_ms=13302 VLOCK hlock_ms=17
+    EVT t_ms=13308 UNLOCK held_ms=22
+    EVT t_ms=13325 HLOCK norm=1 pol=H rf_on_ms=8594
+    EVT t_ms=13329 UNLOCK held_ms=4
+    EVT t_ms=13427 HLOCK norm=2 pol=L rf_on_ms=8696
+   13.5 s  peak  -6.8 dBFS  clip   0%  carrier 100%  H   PAL sync  60%  locks 12 lost 11  line 63.999 us  sync 4.48 us  jitter 17 ns  tip 3298 blank 1347 kHz  f -3632..3789 kHz edge 0.0%  fields 5 (5+0) rejected 0  black -41 white 103 IRE under 38%
+    EVT skipped=4
+    EVT t_ms=13470 UNLOCK held_ms=4
+    EVT t_ms=13505 HLOCK norm=1 pol=H rf_on_ms=8774
+    EVT t_ms=13510 UNLOCK held_ms=4
+    EVT t_ms=13525 HLOCK norm=1 pol=H rf_on_ms=8795
+    EVT t_ms=13529 UNLOCK held_ms=4
+    EVT t_ms=13545 HLOCK norm=1 pol=H rf_on_ms=8815
+    EVT t_ms=13549 UNLOCK held_ms=4
+    EVT t_ms=13565 HLOCK norm=1 pol=H rf_on_ms=8835
+    EVT t_ms=13569 UNLOCK held_ms=4
+    EVT t_ms=13585 HLOCK norm=1 pol=H rf_on_ms=8855
+    EVT t_ms=13589 UNLOCK held_ms=4
+    EVT t_ms=13605 HLOCK norm=1 pol=H rf_on_ms=8875
+    EVT t_ms=13606 VLOCK hlock_ms=0
+    EVT t_ms=13610 UNLOCK held_ms=4
+    EVT t_ms=13625 HLOCK norm=1 pol=H rf_on_ms=8895
+    EVT t_ms=13629 UNLOCK held_ms=4
+    EVT t_ms=13645 HLOCK norm=1 pol=H rf_on_ms=8915
+    EVT t_ms=13650 UNLOCK held_ms=4
+    EVT t_ms=13666 HLOCK norm=1 pol=H rf_on_ms=8935
+    EVT t_ms=13669 UNLOCK held_ms=3
+    EVT t_ms=13685 HLOCK norm=1 pol=H rf_on_ms=8955
+    EVT t_ms=13689 UNLOCK held_ms=4
+    EVT t_ms=13705 HLOCK norm=1 pol=H rf_on_ms=8975
+    EVT t_ms=13709 UNLOCK held_ms=4
+   14.0 s  peak  -6.6 dBFS  clip   0%  carrier 100%  H   PAL sync  24%  locks 23 lost 23  line 64.000 us  sync 4.49 us  jitter 25 ns  tip 3188 blank 1461 kHz  f -3632..3789 kHz edge 0.0%  fields 4 (3+1) rejected 0  black -41 white 119 IRE under 29%
+    EVT skipped=26
+    EVT t_ms=13970 UNLOCK held_ms=4
+    EVT t_ms=13986 HLOCK norm=1 pol=H rf_on_ms=9255
+    EVT t_ms=14003 VLOCK hlock_ms=17
+    EVT t_ms=14008 UNLOCK held_ms=22
+    EVT t_ms=14037 HLOCK norm=1 pol=L rf_on_ms=9306
+    EVT t_ms=14037 VLOCK hlock_ms=0
+    EVT t_ms=14042 UNLOCK held_ms=5
+    EVT t_ms=14045 HLOCK norm=1 pol=H rf_on_ms=9315
+    EVT t_ms=14050 UNLOCK held_ms=4
+    EVT t_ms=14057 HLOCK norm=1 pol=L rf_on_ms=9326
+    EVT t_ms=14058 VLOCK hlock_ms=1
+    EVT t_ms=14062 UNLOCK held_ms=5
+    EVT t_ms=14067 HLOCK norm=2 pol=L rf_on_ms=9337
+    EVT t_ms=14071 UNLOCK held_ms=4
+    EVT t_ms=14077 HLOCK norm=1 pol=L rf_on_ms=9346
+    EVT t_ms=14082 UNLOCK held_ms=5
+    EVT t_ms=14137 HLOCK norm=1 pol=L rf_on_ms=9407
+    EVT t_ms=14138 VLOCK hlock_ms=0
+    EVT t_ms=14142 UNLOCK held_ms=5
+    EVT t_ms=14186 HLOCK norm=1 pol=H rf_on_ms=9456
+    EVT t_ms=14203 VLOCK hlock_ms=17
+    EVT t_ms=14209 UNLOCK held_ms=22
+    EVT t_ms=14246 HLOCK norm=1 pol=H rf_on_ms=9516
+    EVT t_ms=14263 VLOCK hlock_ms=17
+   14.5 s  peak  -6.2 dBFS  clip   0%  carrier 100%  H   PAL sync  58%  locks 15 lost 15  line 63.998 us  sync 4.51 us  jitter 18 ns  tip 3208 blank 1352 kHz  f -3632..3789 kHz edge 0.0%  fields 8 (8+0) rejected 10  black -41 white 103 IRE under 34%
+    EVT skipped=14
+    EVT t_ms=14471 UNLOCK held_ms=5
+    EVT t_ms=14488 HLOCK norm=2 pol=L rf_on_ms=9757
+    EVT t_ms=14492 UNLOCK held_ms=4
+    EVT t_ms=14497 HLOCK norm=1 pol=L rf_on_ms=9767
+    EVT t_ms=14499 VLOCK hlock_ms=1
+    EVT t_ms=14501 UNLOCK held_ms=4
+    EVT t_ms=14506 HLOCK norm=1 pol=H rf_on_ms=9776
+    EVT t_ms=14510 UNLOCK held_ms=4
+    EVT t_ms=14526 HLOCK norm=1 pol=H rf_on_ms=9796
+    EVT t_ms=14530 UNLOCK held_ms=3
+    EVT t_ms=14546 HLOCK norm=1 pol=H rf_on_ms=9816
+    EVT t_ms=14550 UNLOCK held_ms=4
+    EVT t_ms=14566 HLOCK norm=1 pol=H rf_on_ms=9836
+    EVT t_ms=14571 UNLOCK held_ms=4
+    EVT t_ms=14586 HLOCK norm=1 pol=H rf_on_ms=9856
+    EVT t_ms=14591 UNLOCK held_ms=4
+    EVT t_ms=14606 HLOCK norm=1 pol=H rf_on_ms=9876
+    EVT t_ms=14611 UNLOCK held_ms=4
+    EVT t_ms=14626 HLOCK norm=1 pol=H rf_on_ms=9896
+    EVT t_ms=14630 UNLOCK held_ms=4
+    EVT t_ms=14646 HLOCK norm=1 pol=H rf_on_ms=9916
+    EVT t_ms=14650 UNLOCK held_ms=3
+    EVT t_ms=14666 HLOCK norm=1 pol=H rf_on_ms=9936
+    EVT t_ms=14670 UNLOCK held_ms=4
+   15.0 s  peak  -6.8 dBFS  clip   0%  carrier 100%  no lock  locks 18 lost 19  f -3632..3789 kHz edge 0.0%  black -41 white 103 IRE under 39%
+    EVT skipped=17
+    EVT t_ms=14989 HLOCK norm=1 pol=H rf_on_ms=10259
+    EVT t_ms=14995 UNLOCK held_ms=5
+    EVT t_ms=14999 HLOCK norm=1 pol=L rf_on_ms=10268
+    EVT t_ms=15018 VLOCK hlock_ms=19
+    EVT t_ms=15022 UNLOCK held_ms=23
+    EVT t_ms=15048 HLOCK norm=1 pol=H rf_on_ms=10318
+    EVT t_ms=15066 VLOCK hlock_ms=17
+    EVT t_ms=15070 UNLOCK held_ms=22
+    EVT t_ms=15108 HLOCK norm=1 pol=H rf_on_ms=10378
+    EVT t_ms=15127 VLOCK hlock_ms=18
+    EVT t_ms=15130 UNLOCK held_ms=22
+    EVT t_ms=15168 HLOCK norm=1 pol=H rf_on_ms=10438
+    EVT t_ms=15188 VLOCK hlock_ms=20
+    EVT t_ms=15190 UNLOCK held_ms=22
+    EVT t_ms=15219 HLOCK norm=1 pol=L rf_on_ms=10489
+    EVT t_ms=15220 VLOCK hlock_ms=0
+    EVT t_ms=15225 UNLOCK held_ms=5
+    EVT t_ms=15228 HLOCK norm=1 pol=H rf_on_ms=10497
+    EVT t_ms=15245 VLOCK hlock_ms=17
+    EVT t_ms=15251 UNLOCK held_ms=22
+    EVT t_ms=15288 HLOCK norm=1 pol=H rf_on_ms=10558
+    EVT t_ms=15290 VLOCK hlock_ms=1
+    EVT t_ms=15311 UNLOCK held_ms=22
+    EVT t_ms=15329 HLOCK norm=2 pol=L rf_on_ms=10599
+   15.5 s  peak  -6.8 dBFS  clip   0%  carrier 100%  no lock  locks 12 lost 12  f -3632..3789 kHz edge 0.0%  black -41 white 103 IRE under 36%
+    EVT skipped=7
+    EVT t_ms=15468 HLOCK norm=1 pol=H rf_on_ms=10738
+    EVT t_ms=15472 UNLOCK held_ms=4
+    EVT t_ms=15508 HLOCK norm=1 pol=H rf_on_ms=10777
+    EVT t_ms=15512 UNLOCK held_ms=4
+    EVT t_ms=15528 HLOCK norm=1 pol=H rf_on_ms=10798
+    EVT t_ms=15533 UNLOCK held_ms=4
+    EVT t_ms=15548 HLOCK norm=1 pol=H rf_on_ms=10818
+    EVT t_ms=15553 UNLOCK held_ms=4
+    EVT t_ms=15568 HLOCK norm=1 pol=H rf_on_ms=10838
+    EVT t_ms=15572 UNLOCK held_ms=4
+    EVT t_ms=15588 HLOCK norm=1 pol=H rf_on_ms=10858
+    EVT t_ms=15592 UNLOCK held_ms=4
+    EVT t_ms=15608 HLOCK norm=1 pol=H rf_on_ms=10878
+    EVT t_ms=15612 UNLOCK held_ms=4
+    EVT t_ms=15628 HLOCK norm=1 pol=H rf_on_ms=10898
+    EVT t_ms=15632 UNLOCK held_ms=4
+    EVT t_ms=15648 HLOCK norm=1 pol=H rf_on_ms=10918
+    EVT t_ms=15652 UNLOCK held_ms=4
+    EVT t_ms=15668 HLOCK norm=1 pol=H rf_on_ms=10938
+    EVT t_ms=15673 UNLOCK held_ms=4
+    EVT t_ms=15688 HLOCK norm=1 pol=H rf_on_ms=10958
+    EVT t_ms=15692 UNLOCK held_ms=4
+    EVT t_ms=15708 HLOCK norm=1 pol=H rf_on_ms=10978
+    EVT t_ms=15713 UNLOCK held_ms=4
+   16.0 s  peak  -6.1 dBFS  clip   0%  carrier 100%  no lock  locks 24 lost 24  f -3632..3789 kHz edge 0.0%  black -41 white 103 IRE under 27%
+    EVT skipped=29
+    EVT t_ms=15990 HLOCK norm=2 pol=L rf_on_ms=11260
+    EVT t_ms=15998 UNLOCK held_ms=7
+    EVT t_ms=16012 HLOCK norm=1 pol=H rf_on_ms=11282
+    EVT t_ms=16027 VLOCK hlock_ms=15
+    EVT t_ms=16036 UNLOCK held_ms=23
+    EVT t_ms=16050 HLOCK norm=2 pol=L rf_on_ms=11320
+    EVT t_ms=16055 UNLOCK held_ms=4
+    EVT t_ms=16169 HLOCK norm=1 pol=H rf_on_ms=11439
+    EVT t_ms=16186 VLOCK hlock_ms=16
+    EVT t_ms=16192 UNLOCK held_ms=22
+    EVT t_ms=16229 HLOCK norm=1 pol=H rf_on_ms=11499
+    EVT t_ms=16246 VLOCK hlock_ms=16
+    EVT t_ms=16252 UNLOCK held_ms=22
+    EVT t_ms=16289 HLOCK norm=1 pol=H rf_on_ms=11559
+    EVT t_ms=16306 VLOCK hlock_ms=17
+    EVT t_ms=16312 UNLOCK held_ms=22
+    EVT t_ms=16349 HLOCK norm=1 pol=H rf_on_ms=11619
+    EVT t_ms=16366 VLOCK hlock_ms=17
+    EVT t_ms=16372 UNLOCK held_ms=22
+    EVT t_ms=16409 HLOCK norm=1 pol=H rf_on_ms=11679
+    EVT t_ms=16414 UNLOCK held_ms=4
+    EVT t_ms=16449 HLOCK norm=1 pol=H rf_on_ms=11719
+    EVT t_ms=16454 UNLOCK held_ms=4
+   16.5 s  peak  -6.1 dBFS  clip   0%  carrier 100%  no lock  locks 9 lost 9  f -3632..3789 kHz edge 0.0%  black -41 white 103 IRE under 41%
+one block at full rate: frequency -3.66 to 3.75 MHz around the receiver (1 % and 99 % points), amplitude 272 of 511 -> scope-wave.svg
+64 blocks folded at 64.008 us a line: 824 lines -> scope-raster.png (sync at the left when the line period is right; blue is lost samples)
+no picture fetched: the decoder did not hold vertical lock at the end
+
+PASS carrier          present all the time
+PASS level            peak -6.8 dBFS at gain 50, not clipping
+FAIL line lock        locked in 52 % of reports, lost 333 times in 11 s (31.7 a second), 48 % of lines with a measured sync pulse: line starts jump by more than 0.6 us, or sync pulses are missing
+PASS line period      line 64.000 us, +0 ns from PAL (+0 ppm)
+PASS sync width       line sync 4.49 us (4.7 is standard; the decoder takes 3.4 to 6.0)
+PASS line jitter      20 ns between line starts (the receiver alone reads about 30)
+WARN pulses           57 % of the pulses below sync level are neither line sync, equalising nor broad: picture reaching sync level, or a folded frequency
+PASS frequency range  sync tip 3188 kHz, blanking 1352 kHz (1837 apart, sync at the high end), frequencies -3632 to 3867 kHz around the receiver, 0.0 % at the edge
+FAIL vertical sync    54 fields taken in 11 s (52 of the first kind, 2 of the second), 16 passed over: vertical sync keeps arriving at the wrong line count. The field is not 312.5 (PAL) or 262.5 (NTSC) lines long
+FAIL picture levels   black -41 IRE, white 100 IRE, 38.5 % of points below black, 0.0 % clipped white: white folding over to black, or sync level inside the picture
+
+RESULT FAIL

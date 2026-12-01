@@ -4,6 +4,7 @@
  * Card busy times remain hardware-dependent and are measured, not assumed. */
 #include "fpv_sd.h"
 #include "fpv_lcd.h"
+#include "fpv_board.h"
 #include "fpv_pgm.h"
 #include "driver/sdspi_host.h"
 #include "esp_vfs_fat.h"
@@ -172,7 +173,7 @@ void fpv_sd_init(SemaphoreHandle_t shared_spi) {
     state.seconds=10;
     sdmmc_host_t host=SDSPI_HOST_DEFAULT();host.slot=SPI2_HOST;host.max_freq_khz=10000;
     sdspi_device_config_t device=SDSPI_DEVICE_CONFIG_DEFAULT();
-    device.host_id=SPI2_HOST;device.gpio_cs=9;
+    device.host_id=SPI2_HOST;device.gpio_cs=FPV_PIN_SD_CS;
     esp_vfs_fat_sdmmc_mount_config_t mount={.format_if_mount_failed=false,.max_files=2};
     sdmmc_card_t *card=NULL;
     esp_err_t error=esp_vfs_fat_sdspi_mount(ROOT,&host,&device,&mount,&card);

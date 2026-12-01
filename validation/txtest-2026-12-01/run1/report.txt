@@ -1,0 +1,19 @@
+receiver on /dev/cu.usbmodem11401: 5800 MHz, gain 50, a report every 500 ms
+waiting up to 120 s for a carrier
+gain 50
+one block at full rate: frequency -1.66 to 5.89 MHz around the receiver (1 % and 99 % points), amplitude 307 of 511 -> scope-wave.svg
+64 blocks folded at 64.000 us a line: 944 lines -> scope-raster.png (sync at the left when the line period is right; blue is lost samples)
+picture fetched: fresh, 0 of 288 rows older than half a second -> picture.png
+
+WARN carrier          present 100 % of the time in 30 of 40 reports, 66 starts: the transmitter drops out
+PASS level            peak -5.2 dBFS at gain 50, not clipping
+FAIL line lock        locked in 40 % of reports, lost 217 times in 15 s (14.5 a second), 50 % of lines with a measured sync pulse: line starts jump by more than 0.6 us, or sync pulses are missing
+PASS line period      line 63.994 us, -6 ns from PAL (-94 ppm)
+PASS sync width       line sync 4.66 us (4.7 is standard; the decoder takes 3.4 to 6.0)
+WARN line jitter      191 ns between line starts (the receiver alone reads about 30)
+WARN pulses           49 % of the pulses below sync level are neither line sync, equalising nor broad: picture reaching sync level, or a folded frequency
+FAIL frequency range  sync tip -2023 kHz, blanking 2999 kHz (5261 apart, sync at the low end), frequencies -4570 to 4023 kHz around the receiver, 1.2 % at the edge: the swing does not fit in the 10 MHz the decoder can tell apart. Whole swing is about 17536 kHz; lower the deviation, or move FREQ by +0 MHz
+FAIL vertical sync    77 fields taken in 15 s (19 of the first kind, 58 of the second), 501 passed over: vertical sync keeps arriving at the wrong line count. The field is not 312.5 (PAL) or 262.5 (NTSC) lines long
+FAIL picture levels   black -41 IRE, white 127 IRE, 66.2 % of points below black, 6.9 % clipped white: white folding over to black, or sync level inside the picture
+
+RESULT FAIL

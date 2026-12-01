@@ -15,5 +15,11 @@ cc -Wall -Wextra -Werror -fsanitize=address,undefined -Imain \
 cc -Wall -Wextra -Werror -fsanitize=address,undefined -Imain \
   tests/prototype/controls_level.c -lm -o "$task_tmp/controls_level"
 "$task_tmp/controls_level"
+cc -Wall -Wextra -Werror -fsanitize=address,undefined -Imain \
+  tests/prototype/touch.c -o "$task_tmp/touch"
+"$task_tmp/touch"
+cc -O2 -Wall -Wextra -Werror -Wno-unused-function -fsanitize=address,undefined -Imain \
+  tests/prototype/probe.c -lm -o "$task_tmp/probe"
+"$task_tmp/probe" | tail -n 1
 python3 -m unittest discover -s tests -p test_espsoup_c5.py
 python3 -m unittest discover -s tests -p test_regression_tools.py

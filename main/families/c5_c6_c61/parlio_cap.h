@@ -28,6 +28,7 @@
  * PARLIO path (VFMSRC 0, STRSRC 0, no PCAP/PRUN/PDIAG) on a board that has anything connected to those pins.
  */
 #pragma once
+#include "esp_idf_version.h"
 #include "driver/parlio_rx.h"
 #include "driver/gpio.h"
 #include "esp_private/gpio.h"
@@ -157,10 +158,13 @@ static esp_err_t pc_open(uint32_t clk, unsigned size) {
     memset(r, 0, sizeof(*r));
     r->clk = clk;
     parlio_rx_unit_config_t cfg = {
-        .trans_queue_depth = 2, .max_recv_size = size, .dma_burst_size = 32, .data_width = 8,
+        .trans_queue_depth = 2, .max_recv_size = size, .data_width = 8,
         .clk_src = PARLIO_CLK_SRC_PLL_F240M, .exp_clk_freq_hz = clk,
         .clk_in_gpio_num = -1, .clk_out_gpio_num = -1, .valid_gpio_num = -1,
     };
+#if ESP_IDF_VERSION_MAJOR >= 6
+    cfg.dma_burst_size = 32;   /* ESP-IDF 5.x has no such field; the pinned 6.2 does */
+#endif
     for (unsigned k = 0; k < 8; k++) cfg.data_gpio_nums[k] = pc_pins[k];
     esp_err_t e = parlio_new_rx_unit(&cfg, &r->unit);
     if (e) return e;

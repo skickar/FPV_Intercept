@@ -54,7 +54,11 @@ elseif(IDF_TARGET STREQUAL "esp32c5" OR IDF_TARGET STREQUAL "esp32c6" OR IDF_TAR
     if(IDF_TARGET STREQUAL "esp32c5")
         # ESPsoup extensions: on-chip temperature sensor, PARLIO RX + GPIO for the
         # gap-free capture path, GDMA (async memcpy) for the gap diagnostics.
-        list(APPEND dependencies esp_driver_tsens esp_driver_parlio esp_driver_gpio esp_driver_dma)
+        list(APPEND dependencies esp_driver_tsens esp_driver_parlio esp_driver_gpio)
+        # ESP-IDF 5.x keeps GDMA inside esp_hw_support; the pinned 6.2 has its own component.
+        if(EXISTS "$ENV{IDF_PATH}/components/esp_driver_dma")
+            list(APPEND dependencies esp_driver_dma)
+        endif()
         option(C5_GAP_PROBE "Build C5 dump-bank gap diagnostics (never package)" OFF)
         list(APPEND probes C5_GAP_PROBE)
     endif()

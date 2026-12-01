@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only
- * Active-low GPIO2/3/28 keys. One action per gesture; held keys never repeat. */
+ * Active-low keys: GPIO2/3/28 on the LCD-2.73, or touch left/right plus GPIO28
+ * on the Touch-LCD-2.8. One action per gesture; held keys never repeat. */
 #pragma once
 #include <stdbool.h>
 #include <stdint.h>
