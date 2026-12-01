@@ -212,12 +212,16 @@ static int vf_run_in(const int16_t *v, unsigned nb, int pol, int32_t t4, int32_t
     return 0;
 }
 
-/* Broad (vertical sync) pulse starting at bin b: >= 70 % of the bins 2..25 us later at sync
- * level (sampled every 3rd bin; a normal or equalising pulse covers < 25 %).  -1: not in block. */
+/* Broad (vertical sync) pulse starting at bin b: >= 70 % of the bins 2..25 us later at sync level
+ * (a normal or equalising pulse covers < 25 %).  -1: not in block.
+ * FPV_Intercept: every third bin is taken with its two neighbours, [1 2 1], as the run finders do, so that
+ * every bin counts once.  Taking single bins three apart read a real broad pulse as 0 % when the source's
+ * frequency rippled with a period of three bins (a sample-and-hold transmitter's copy, 1 Dec 2026). */
 static int vf_broad(const int16_t *v, unsigned nb, int pol, int32_t thr, int32_t b) {
-    if (b + 10 < 0 || b + 125 >= (int32_t)nb) return -1;
+    if (b + 10 < 1 || b + 125 >= (int32_t)nb) return -1;
     unsigned n = 0, k = 0;
-    for (int32_t q = b + 10; q < b + 125; q += 3, k++) n += pol * v[q] < thr;
+    const int32_t t4 = 4 * thr;
+    for (int32_t q = b + 10; q < b + 125; q += 3, k++) n += pol * (v[q - 1] + 2 * v[q] + v[q + 1]) < t4;
     return n * 10 >= k * 7;
 }
 
