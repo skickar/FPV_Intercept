@@ -16,8 +16,17 @@ The receiver with the test commands is the board with USB serial number
 
 ```sh
 ~/.espressif/python_env/idf5.5_py3.15_env/bin/python tools/fpv_txtest.py \
-  /dev/cu.usbmodem11401 --freq 5800 --seconds 20 --wait-rf 30 --out /tmp/txtest
+  /dev/cu.usbmodem11401 --freq 5802 --seconds 20 --wait-rf 30 --out /tmp/txtest
 ```
+
+- **For the Anubis test rig give its frequency plus 2**: `--freq 5802` for a rig
+  on 5800 MHz. The rig's swing is centred on its own frequency and the
+  receiver listens 2 MHz below the number given; on 5800 the top of the swing
+  folds over (measured 1 Dec 2026). For a camera transmitter give its channel
+  frequency.
+- What the rig's video measured on 1 Dec 2026, and what has to change in it:
+  `tests/acceptance/video-receiver/README.md` in RetiaLLC/Anubis, and the
+  reports in `validation/txtest-2026-12-01/`.
 
 - Start the transmitter after the tool says it is waiting, or have it on
   already. `--freq` is the video carrier in MHz.
