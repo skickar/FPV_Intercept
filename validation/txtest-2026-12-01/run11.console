@@ -1,0 +1,298 @@
+receiver on /dev/cu.usbmodem11401: 5802 MHz, gain 50, a report every 500 ms
+    EVT t_ms=1911131 RF_ON off_ms=7
+    EVT t_ms=1911133 RF_OFF on_ms=1
+    EVT t_ms=1911216 RF_ON off_ms=82
+    EVT t_ms=1911222 RF_OFF on_ms=6
+    EVT t_ms=1911234 RF_ON off_ms=12
+    EVT t_ms=1911235 RF_OFF on_ms=0
+    EVT t_ms=1911337 RF_ON off_ms=101
+    EVT t_ms=1911338 RF_OFF on_ms=0
+    EVT t_ms=1911439 RF_ON off_ms=101
+    EVT t_ms=1911440 RF_OFF on_ms=1
+    EVT t_ms=1911541 RF_ON off_ms=100
+    EVT t_ms=1911542 RF_OFF on_ms=1
+waiting up to 40 s for a carrier
+    EVT t_ms=1911644 RF_ON off_ms=101
+    EVT t_ms=1911645 RF_OFF on_ms=1
+    EVT t_ms=1911746 RF_ON off_ms=101
+    EVT t_ms=1911747 RF_OFF on_ms=0
+    EVT t_ms=1911849 RF_ON off_ms=101
+    EVT t_ms=1911850 RF_OFF on_ms=1
+    EVT t_ms=1911951 RF_ON off_ms=100
+    EVT t_ms=1911952 RF_OFF on_ms=1
+    EVT t_ms=1912054 RF_ON off_ms=101
+    EVT t_ms=1912054 RF_OFF on_ms=0
+    EVT t_ms=1912156 RF_ON off_ms=101
+    EVT t_ms=1912156 RF_OFF on_ms=0
+    EVT t_ms=1912258 RF_ON off_ms=101
+    EVT t_ms=1912259 RF_OFF on_ms=1
+    EVT t_ms=1912360 RF_ON off_ms=101
+    EVT t_ms=1912362 RF_OFF on_ms=1
+    EVT t_ms=1912428 RF_ON off_ms=65
+    EVT t_ms=1912429 RF_OFF on_ms=1
+    EVT t_ms=1912453 RF_ON off_ms=24
+    EVT t_ms=1912455 RF_OFF on_ms=1
+    EVT t_ms=1912463 RF_ON off_ms=8
+    EVT t_ms=1912463 RF_OFF on_ms=0
+    EVT t_ms=1912566 RF_ON off_ms=102
+    EVT t_ms=1912566 RF_OFF on_ms=0
+    EVT t_ms=1912618 RF_ON off_ms=52
+    EVT t_ms=1912623 RF_OFF on_ms=4
+    EVT t_ms=1912667 RF_ON off_ms=44
+    EVT t_ms=1912669 RF_OFF on_ms=1
+    EVT t_ms=1912770 RF_ON off_ms=101
+    EVT t_ms=1912771 RF_OFF on_ms=0
+    EVT t_ms=1912872 RF_ON off_ms=101
+    EVT t_ms=1912874 RF_OFF on_ms=1
+    EVT t_ms=1912975 RF_ON off_ms=101
+    EVT t_ms=1912976 RF_OFF on_ms=0
+    EVT t_ms=1913078 RF_ON off_ms=101
+    EVT t_ms=1913078 RF_OFF on_ms=0
+    EVT t_ms=1913180 RF_ON off_ms=101
+    EVT t_ms=1913181 RF_OFF on_ms=1
+    EVT t_ms=1913282 RF_ON off_ms=100
+    EVT t_ms=1913283 RF_OFF on_ms=1
+    EVT t_ms=1913384 RF_ON off_ms=101
+    EVT t_ms=1913385 RF_OFF on_ms=0
+    EVT t_ms=1913487 RF_ON off_ms=101
+    EVT t_ms=1913488 RF_OFF on_ms=0
+    EVT t_ms=1913589 RF_ON off_ms=101
+    EVT t_ms=1913590 RF_OFF on_ms=1
+    EVT t_ms=1913692 RF_ON off_ms=101
+    EVT t_ms=1913693 RF_OFF on_ms=0
+    EVT t_ms=1913794 RF_ON off_ms=101
+    EVT t_ms=1913795 RF_OFF on_ms=1
+    EVT t_ms=1913896 RF_ON off_ms=101
+    EVT t_ms=1913897 RF_OFF on_ms=0
+    EVT t_ms=1913999 RF_ON off_ms=102
+    EVT t_ms=1914000 RF_OFF on_ms=0
+    EVT t_ms=1914102 RF_ON off_ms=101
+    EVT t_ms=1914102 RF_OFF on_ms=0
+    EVT t_ms=1914204 RF_ON off_ms=101
+    EVT t_ms=1914204 RF_OFF on_ms=0
+    EVT t_ms=1914227 RF_ON off_ms=23
+    EVT t_ms=1914229 HLOCK norm=1 pol=L rf_on_ms=1
+    EVT t_ms=1914248 VLOCK hlock_ms=18
+    EVT t_ms=1916168 RF_ON off_ms=0
+    EVT t_ms=1916168 HLOCK norm=1 pol=L rf_on_ms=0
+    EVT t_ms=1916188 VLOCK hlock_ms=20
+gain 42 (stepped down from 50: the carrier was within 6 dB of full scale, or clipping)
+ 1918.7 s  peak -14.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 6 ns  tip -1960 blank -747 kHz  f -2460..2382 kHz edge 0.0%  fields 16 (7+9) rejected 0  black -4 white 103 IRE under 0%
+ 1919.2 s  peak -14.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.993 us  sync 4.46 us  jitter 7 ns  tip -1961 blank -688 kHz  f -2539..2382 kHz edge 0.0%  fields 12 (6+6) rejected 0  black -4 white 103 IRE under 0%
+ 1919.7 s  peak -14.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 7 ns  tip -1954 blank -705 kHz  f -2539..2382 kHz edge 0.0%  fields 12 (10+2) rejected 0  black -4 white 103 IRE under 0%
+ 1920.2 s  peak -14.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.46 us  jitter 7 ns  tip -1959 blank -716 kHz  f -2539..2382 kHz edge 0.0%  fields 15 (7+8) rejected 0  black -4 white 103 IRE under 0%
+ 1920.7 s  peak -14.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 5 ns  tip -1975 blank -728 kHz  f -2539..2382 kHz edge 0.0%  fields 13 (9+4) rejected 0  black -4 white 103 IRE under 0%
+ 1921.2 s  peak -14.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.996 us  sync 4.47 us  jitter 7 ns  tip -1975 blank -710 kHz  f -2539..2382 kHz edge 0.0%  fields 16 (9+7) rejected 0  black -4 white 103 IRE under 0%
+ 1921.7 s  peak -14.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.002 us  sync 4.47 us  jitter 6 ns  tip -1967 blank -714 kHz  f -2539..2382 kHz edge 0.0%  fields 14 (9+5) rejected 0  black -4 white 103 IRE under 0%
+ 1922.2 s  peak -14.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 6 ns  tip -1968 blank -722 kHz  f -2539..2382 kHz edge 0.0%  fields 15 (10+5) rejected 0  black -4 white 103 IRE under 0%
+ 1922.7 s  peak -14.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 5 ns  tip -1975 blank -742 kHz  f -2539..2382 kHz edge 0.0%  fields 15 (11+4) rejected 0  black -4 white 103 IRE under 0%
+ 1923.2 s  peak -14.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 6 ns  tip -1959 blank -717 kHz  f -2539..2382 kHz edge 0.0%  fields 15 (8+7) rejected 0  black -4 white 103 IRE under 0%
+ 1923.7 s  peak -14.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 6 ns  tip -1967 blank -737 kHz  f -2539..2382 kHz edge 0.0%  fields 12 (8+4) rejected 0  black -4 white 103 IRE under 0%
+ 1924.2 s  peak -14.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1970 blank -738 kHz  f -2539..2382 kHz edge 0.0%  fields 14 (7+7) rejected 0  black -4 white 103 IRE under 0%
+ 1924.7 s  peak -14.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1962 blank -739 kHz  f -2539..2382 kHz edge 0.0%  fields 17 (10+7) rejected 0  black -4 white 103 IRE under 0%
+ 1925.2 s  peak -15.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 6 ns  tip -1970 blank -745 kHz  f -2539..2382 kHz edge 0.0%  fields 11 (5+6) rejected 0  black -4 white 103 IRE under 0%
+ 1925.7 s  peak -14.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 7 ns  tip -1961 blank -740 kHz  f -2539..2382 kHz edge 0.0%  fields 13 (8+5) rejected 0  black -4 white 103 IRE under 0%
+ 1926.2 s  peak -15.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1961 blank -737 kHz  f -2539..2382 kHz edge 0.0%  fields 16 (9+7) rejected 0  black -4 white 103 IRE under 0%
+ 1926.7 s  peak -15.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 6 ns  tip -1964 blank -749 kHz  f -2539..2382 kHz edge 0.0%  fields 13 (10+3) rejected 0  black -4 white 103 IRE under 0%
+ 1927.2 s  peak -14.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 7 ns  tip -1959 blank -743 kHz  f -2539..2382 kHz edge 0.0%  fields 13 (9+4) rejected 0  black -4 white 103 IRE under 0%
+ 1927.7 s  peak -15.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 7 ns  tip -1979 blank -770 kHz  f -2539..2382 kHz edge 0.0%  fields 13 (6+7) rejected 0  black -4 white 103 IRE under 0%
+ 1928.2 s  peak -15.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 5 ns  tip -1953 blank -731 kHz  f -2539..2382 kHz edge 0.0%  fields 14 (8+6) rejected 0  black -4 white 103 IRE under 0%
+ 1928.7 s  peak -15.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  96%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 8 ns  tip -1979 blank -772 kHz  f -2539..2382 kHz edge 0.0%  fields 14 (8+6) rejected 0  black -4 white 103 IRE under 0%
+ 1929.2 s  peak -15.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 6 ns  tip -1977 blank -765 kHz  f -2539..2382 kHz edge 0.0%  fields 12 (7+5) rejected 0  black -4 white 103 IRE under 0%
+ 1929.7 s  peak -15.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1964 blank -753 kHz  f -2539..2382 kHz edge 0.0%  fields 15 (9+6) rejected 0  black -4 white 103 IRE under 0%
+ 1930.2 s  peak -15.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 6 ns  tip -1965 blank -758 kHz  f -2539..2382 kHz edge 0.0%  fields 11 (8+3) rejected 0  black -4 white 103 IRE under 0%
+ 1930.7 s  peak -15.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 7 ns  tip -1972 blank -762 kHz  f -2539..2382 kHz edge 0.0%  fields 14 (9+5) rejected 0  black -4 white 103 IRE under 0%
+ 1931.2 s  peak -15.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 6 ns  tip -1962 blank -751 kHz  f -2539..2382 kHz edge 0.0%  fields 12 (7+5) rejected 0  black -4 white 103 IRE under 0%
+ 1931.7 s  peak -15.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 5 ns  tip -1956 blank -744 kHz  f -2460..2382 kHz edge 0.0%  fields 8 (5+3) rejected 0  black -4 white 103 IRE under 0%
+ 1932.2 s  peak -14.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.48 us  jitter 5 ns  tip -1967 blank -764 kHz  f -2460..2382 kHz edge 0.0%  fields 17 (10+7) rejected 0  black -4 white 103 IRE under 0%
+ 1932.7 s  peak -14.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 7 ns  tip -1966 blank -762 kHz  f -2460..2382 kHz edge 0.0%  fields 17 (10+7) rejected 0  black -4 white 103 IRE under 0%
+ 1933.2 s  peak -17.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1960 blank -747 kHz  f -2460..2382 kHz edge 0.0%  fields 14 (9+5) rejected 0  black -4 white 103 IRE under 0%
+ 1933.7 s  peak -17.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 6 ns  tip -1965 blank -758 kHz  f -2460..2304 kHz edge 0.0%  fields 17 (8+9) rejected 0  black -4 white 103 IRE under 0%
+ 1934.2 s  peak -17.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 6 ns  tip -1965 blank -755 kHz  f -2460..2304 kHz edge 0.0%  fields 13 (8+5) rejected 0  black -4 white 100 IRE under 0%
+ 1934.7 s  peak -17.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 6 ns  tip -1965 blank -759 kHz  f -2539..2304 kHz edge 0.0%  fields 16 (11+5) rejected 0  black -4 white 103 IRE under 0%
+ 1935.2 s  peak -17.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1970 blank -761 kHz  f -2539..2382 kHz edge 0.0%  fields 12 (6+6) rejected 0  black -4 white 103 IRE under 0%
+ 1935.7 s  peak -18.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 7 ns  tip -1967 blank -758 kHz  f -2460..2382 kHz edge 0.0%  fields 12 (9+3) rejected 0  black -4 white 103 IRE under 0%
+ 1936.2 s  peak -18.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 7 ns  tip -1953 blank -748 kHz  f -2539..2382 kHz edge 0.0%  fields 13 (10+3) rejected 0  black -4 white 103 IRE under 0%
+ 1936.7 s  peak -19.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 7 ns  tip -1959 blank -745 kHz  f -2460..2382 kHz edge 0.0%  fields 15 (10+5) rejected 0  black -4 white 103 IRE under 0%
+ 1937.2 s  peak -19.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1956 blank -750 kHz  f -2539..2382 kHz edge 0.0%  fields 13 (8+5) rejected 0  black -4 white 103 IRE under 0%
+ 1937.7 s  peak -18.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 7 ns  tip -1972 blank -767 kHz  f -2539..2382 kHz edge 0.0%  fields 16 (8+8) rejected 0  black -4 white 103 IRE under 0%
+ 1938.2 s  peak -18.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  96%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1970 blank -751 kHz  f -2539..2382 kHz edge 0.0%  fields 16 (10+6) rejected 0  black -4 white 103 IRE under 0%
+ 1938.7 s  peak -18.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 7 ns  tip -1961 blank -755 kHz  f -2539..2382 kHz edge 0.0%  fields 17 (10+7) rejected 0  black -4 white 103 IRE under 0%
+ 1939.2 s  peak -18.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 7 ns  tip -1973 blank -765 kHz  f -2539..2382 kHz edge 0.0%  fields 17 (9+8) rejected 0  black -4 white 103 IRE under 0%
+ 1939.7 s  peak -18.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1976 blank -771 kHz  f -2539..2382 kHz edge 0.0%  fields 13 (7+6) rejected 0  black -4 white 103 IRE under 0%
+ 1940.2 s  peak -18.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 6 ns  tip -1964 blank -758 kHz  f -2460..2382 kHz edge 0.0%  fields 14 (7+7) rejected 0  black -4 white 103 IRE under 0%
+ 1940.7 s  peak -18.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1975 blank -766 kHz  f -2539..2304 kHz edge 0.0%  fields 14 (10+4) rejected 0  black -4 white 103 IRE under 0%
+ 1941.2 s  peak -18.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 7 ns  tip -1960 blank -749 kHz  f -2539..2382 kHz edge 0.0%  fields 19 (9+10) rejected 0  black -4 white 103 IRE under 0%
+ 1941.7 s  peak -18.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 6 ns  tip -1955 blank -745 kHz  f -2460..2382 kHz edge 0.0%  fields 14 (8+6) rejected 0  black -4 white 103 IRE under 0%
+ 1942.2 s  peak -18.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  96%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 7 ns  tip -1959 blank -748 kHz  f -2539..2382 kHz edge 0.0%  fields 15 (5+10) rejected 0  black -4 white 103 IRE under 0%
+ 1942.7 s  peak -18.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.48 us  jitter 7 ns  tip -1971 blank -766 kHz  f -2539..2382 kHz edge 0.0%  fields 10 (5+5) rejected 0  black -4 white 103 IRE under 0%
+ 1943.2 s  peak -18.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1954 blank -749 kHz  f -2539..2382 kHz edge 0.0%  fields 11 (8+3) rejected 0  black -4 white 103 IRE under 0%
+ 1943.7 s  peak -18.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 9 ns  tip -1954 blank -745 kHz  f -2539..2382 kHz edge 0.0%  fields 18 (11+7) rejected 0  black -4 white 103 IRE under 0%
+ 1944.2 s  peak -18.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1959 blank -748 kHz  f -2460..2382 kHz edge 0.0%  fields 16 (10+6) rejected 0  black -4 white 103 IRE under 0%
+ 1944.7 s  peak -18.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1964 blank -754 kHz  f -2539..2304 kHz edge 0.0%  fields 14 (5+9) rejected 0  black -4 white 103 IRE under 0%
+ 1945.2 s  peak -18.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 8 ns  tip -1970 blank -765 kHz  f -2539..2382 kHz edge 0.0%  fields 16 (6+10) rejected 0  black -4 white 103 IRE under 0%
+ 1945.7 s  peak -18.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.996 us  sync 4.47 us  jitter 6 ns  tip -1954 blank -703 kHz  f -2460..2382 kHz edge 0.0%  fields 12 (8+4) rejected 0  black -4 white 103 IRE under 0%
+ 1946.2 s  peak -17.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.997 us  sync 4.47 us  jitter 7 ns  tip -1964 blank -687 kHz  f -2539..2382 kHz edge 0.0%  fields 12 (7+5) rejected 0  black -4 white 103 IRE under 0%
+ 1946.7 s  peak -18.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1967 blank -701 kHz  f -2539..2382 kHz edge 0.0%  fields 15 (9+6) rejected 0  black -4 white 103 IRE under 0%
+ 1947.2 s  peak -18.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.46 us  jitter 7 ns  tip -1965 blank -710 kHz  f -2460..2382 kHz edge 0.0%  fields 17 (11+6) rejected 0  black -4 white 103 IRE under 0%
+ 1947.7 s  peak -18.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1975 blank -728 kHz  f -2539..2382 kHz edge 0.0%  fields 12 (5+7) rejected 0  black -4 white 103 IRE under 0%
+ 1948.2 s  peak -19.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 7 ns  tip -1956 blank -708 kHz  f -2539..2382 kHz edge 0.0%  fields 15 (6+9) rejected 0  black -4 white 103 IRE under 0%
+ 1948.7 s  peak -19.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 8 ns  tip -1968 blank -712 kHz  f -2539..2382 kHz edge 0.0%  fields 15 (9+6) rejected 0  black -4 white 103 IRE under 0%
+ 1949.2 s  peak -19.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1958 blank -718 kHz  f -2539..2382 kHz edge 0.0%  fields 17 (10+7) rejected 0  black -4 white 103 IRE under 0%
+ 1949.7 s  peak -18.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.48 us  jitter 7 ns  tip -1956 blank -722 kHz  f -2460..2382 kHz edge 0.0%  fields 14 (9+5) rejected 0  black -4 white 103 IRE under 0%
+ 1950.2 s  peak -18.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 8 ns  tip -1960 blank -721 kHz  f -2460..2382 kHz edge 0.0%  fields 17 (11+6) rejected 0  black -4 white 103 IRE under 0%
+ 1950.7 s  peak -18.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 7 ns  tip -1960 blank -742 kHz  f -2539..2382 kHz edge 0.0%  fields 11 (5+6) rejected 0  black -4 white 103 IRE under 0%
+ 1951.2 s  peak -18.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 7 ns  tip -1960 blank -729 kHz  f -2539..2382 kHz edge 0.0%  fields 12 (9+3) rejected 0  black -4 white 103 IRE under 0%
+ 1951.7 s  peak -18.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 7 ns  tip -1954 blank -739 kHz  f -2539..2382 kHz edge 0.0%  fields 17 (10+7) rejected 0  black -4 white 103 IRE under 0%
+ 1952.2 s  peak -18.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.46 us  jitter 9 ns  tip -1954 blank -727 kHz  f -2539..2382 kHz edge 0.0%  fields 16 (9+7) rejected 0  black -4 white 103 IRE under 0%
+ 1952.7 s  peak -18.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.48 us  jitter 7 ns  tip -1951 blank -722 kHz  f -2539..2382 kHz edge 0.0%  fields 14 (7+7) rejected 0  black -4 white 103 IRE under 0%
+ 1953.2 s  peak -18.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.48 us  jitter 10 ns  tip -1948 blank -725 kHz  f -2539..2382 kHz edge 0.0%  fields 13 (9+4) rejected 0  black -4 white 103 IRE under 0%
+ 1953.7 s  peak -20.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 8 ns  tip -1962 blank -744 kHz  f -2539..2382 kHz edge 0.0%  fields 16 (10+6) rejected 0  black -4 white 100 IRE under 0%
+ 1954.2 s  peak -21.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 9 ns  tip -1973 blank -761 kHz  f -2539..2382 kHz edge 0.0%  fields 15 (12+3) rejected 0  black -4 white 100 IRE under 0%
+ 1954.7 s  peak -21.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 10 ns  tip -1971 blank -723 kHz  f -2539..2382 kHz edge 0.0%  fields 13 (9+4) rejected 0  black -4 white 100 IRE under 0%
+ 1955.2 s  peak -20.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 14 ns  tip -1966 blank -675 kHz  f -2539..2382 kHz edge 0.0%  fields 16 (11+5) rejected 0  black -4 white 100 IRE under 0%
+ 1955.7 s  peak -20.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 9 ns  tip -1972 blank -759 kHz  f -2539..2382 kHz edge 0.0%  fields 14 (6+8) rejected 0  black -4 white 100 IRE under 0%
+ 1956.2 s  peak -20.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 9 ns  tip -1958 blank -750 kHz  f -2539..2382 kHz edge 0.0%  fields 16 (10+6) rejected 0  black -4 white 100 IRE under 0%
+ 1956.7 s  peak -21.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 23 ns  tip -1961 blank -727 kHz  f -2539..2382 kHz edge 0.0%  fields 12 (8+4) rejected 0  black -4 white 100 IRE under 0%
+ 1957.2 s  peak -20.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1977 blank -772 kHz  f -2539..2382 kHz edge 0.0%  fields 13 (8+5) rejected 0  black -4 white 100 IRE under 0%
+ 1957.7 s  peak -20.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 13 ns  tip -1955 blank -751 kHz  f -2539..2382 kHz edge 0.0%  fields 20 (11+9) rejected 0  black -4 white 100 IRE under 0%
+ 1958.2 s  peak -21.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 21 ns  tip -1968 blank -743 kHz  f -2539..2304 kHz edge 0.0%  fields 18 (11+7) rejected 0  black -4 white 100 IRE under 0%
+ 1958.7 s  peak -21.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 19 ns  tip -1956 blank -754 kHz  f -2539..2304 kHz edge 0.0%  fields 14 (8+6) rejected 0  black -4 white 100 IRE under 0%
+ 1959.2 s  peak -21.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 8 ns  tip -1966 blank -756 kHz  f -2539..2382 kHz edge 0.0%  fields 18 (10+8) rejected 0  black -4 white 100 IRE under 0%
+ 1959.7 s  peak -21.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 9 ns  tip -1955 blank -747 kHz  f -2539..2382 kHz edge 0.0%  fields 19 (8+11) rejected 0  black -4 white 103 IRE under 0%
+ 1960.2 s  peak -21.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 18 ns  tip -1958 blank -753 kHz  f -2539..2382 kHz edge 0.0%  fields 15 (9+6) rejected 0  black -4 white 100 IRE under 0%
+ 1960.7 s  peak -20.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 10 ns  tip -1964 blank -755 kHz  f -2539..2304 kHz edge 0.0%  fields 13 (7+6) rejected 0  black -4 white 100 IRE under 0%
+ 1961.2 s  peak -21.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 10 ns  tip -1959 blank -753 kHz  f -2617..2382 kHz edge 0.0%  fields 17 (9+8) rejected 0  black -4 white 100 IRE under 0%
+ 1961.7 s  peak -21.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 9 ns  tip -1955 blank -744 kHz  f -2617..2382 kHz edge 0.0%  fields 16 (8+8) rejected 0  black -4 white 100 IRE under 0%
+ 1962.2 s  peak -21.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 9 ns  tip -1959 blank -751 kHz  f -2617..2382 kHz edge 0.0%  fields 16 (9+7) rejected 0  black -4 white 100 IRE under 0%
+ 1962.7 s  peak -22.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 10 ns  tip -1968 blank -760 kHz  f -2617..2382 kHz edge 0.0%  fields 13 (8+5) rejected 0  black -4 white 100 IRE under 0%
+ 1963.2 s  peak -22.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 8 ns  tip -1953 blank -747 kHz  f -2695..2382 kHz edge 0.0%  fields 14 (8+6) rejected 0  black -4 white 103 IRE under 0%
+ 1963.7 s  peak -22.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 10 ns  tip -1976 blank -769 kHz  f -2617..2382 kHz edge 0.0%  fields 14 (9+5) rejected 0  black -4 white 103 IRE under 0%
+ 1964.2 s  peak -22.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 10 ns  tip -1967 blank -758 kHz  f -2695..2382 kHz edge 0.0%  fields 15 (8+7) rejected 0  black -4 white 103 IRE under 0%
+ 1964.7 s  peak -21.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 21 ns  tip -1966 blank -765 kHz  f -2617..2382 kHz edge 0.0%  fields 18 (10+8) rejected 0  black -4 white 100 IRE under 0%
+ 1965.2 s  peak -20.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 10 ns  tip -1962 blank -755 kHz  f -2617..2382 kHz edge 0.0%  fields 13 (7+6) rejected 0  black -4 white 100 IRE under 0%
+ 1965.7 s  peak -21.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 18 ns  tip -1978 blank -776 kHz  f -2617..2382 kHz edge 0.0%  fields 18 (8+10) rejected 0  black -4 white 100 IRE under 0%
+ 1966.2 s  peak -21.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 16 ns  tip -1959 blank -750 kHz  f -2617..2382 kHz edge 0.0%  fields 15 (9+6) rejected 0  black -4 white 103 IRE under 0%
+ 1966.7 s  peak -21.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 12 ns  tip -1971 blank -764 kHz  f -2617..2382 kHz edge 0.0%  fields 16 (8+8) rejected 0  black -4 white 100 IRE under 0%
+ 1967.2 s  peak -22.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 9 ns  tip -1959 blank -750 kHz  f -2617..2382 kHz edge 0.0%  fields 16 (7+9) rejected 0  black -4 white 100 IRE under 0%
+ 1967.7 s  peak -21.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 11 ns  tip -1954 blank -751 kHz  f -2617..2382 kHz edge 0.0%  fields 14 (7+7) rejected 0  black -4 white 100 IRE under 0%
+ 1968.2 s  peak -22.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 9 ns  tip -1956 blank -754 kHz  f -2617..2304 kHz edge 0.0%  fields 14 (8+6) rejected 0  black -4 white 100 IRE under 0%
+ 1968.7 s  peak -21.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1965 blank -758 kHz  f -2617..2304 kHz edge 0.0%  fields 16 (9+7) rejected 0  black -4 white 100 IRE under 0%
+ 1969.2 s  peak -22.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 9 ns  tip -1958 blank -749 kHz  f -2617..2304 kHz edge 0.0%  fields 18 (11+7) rejected 0  black -4 white 100 IRE under 0%
+ 1969.7 s  peak -22.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.46 us  jitter 10 ns  tip -1958 blank -749 kHz  f -2617..2382 kHz edge 0.0%  fields 17 (8+9) rejected 0  black -4 white 100 IRE under 0%
+ 1970.2 s  peak -21.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.002 us  sync 4.46 us  jitter 10 ns  tip -1970 blank -762 kHz  f -2617..2382 kHz edge 0.0%  fields 17 (8+9) rejected 0  black -4 white 100 IRE under 0%
+ 1970.7 s  peak -22.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 9 ns  tip -1954 blank -751 kHz  f -2617..2382 kHz edge 0.0%  fields 11 (7+4) rejected 0  black -4 white 103 IRE under 0%
+ 1971.2 s  peak -22.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 9 ns  tip -1970 blank -756 kHz  f -2617..2382 kHz edge 0.0%  fields 11 (6+5) rejected 0  black -4 white 103 IRE under 0%
+ 1971.7 s  peak -21.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1958 blank -750 kHz  f -2617..2382 kHz edge 0.0%  fields 15 (8+7) rejected 0  black -4 white 100 IRE under 0%
+ 1972.2 s  peak -22.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 10 ns  tip -1956 blank -745 kHz  f -2617..2382 kHz edge 0.0%  fields 18 (9+9) rejected 0  black -4 white 100 IRE under 0%
+ 1972.7 s  peak -22.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1955 blank -747 kHz  f -2617..2382 kHz edge 0.0%  fields 13 (9+4) rejected 0  black -4 white 103 IRE under 0%
+ 1973.2 s  peak -21.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 10 ns  tip -1970 blank -686 kHz  f -2617..2382 kHz edge 0.0%  fields 10 (7+3) rejected 0  black -4 white 100 IRE under 0%
+ 1973.7 s  peak -20.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 10 ns  tip -1948 blank -682 kHz  f -2617..2382 kHz edge 0.0%  fields 13 (8+5) rejected 0  black -4 white 103 IRE under 0%
+ 1974.2 s  peak -21.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 9 ns  tip -1953 blank -703 kHz  f -2695..2382 kHz edge 0.0%  fields 16 (8+8) rejected 0  black -4 white 103 IRE under 0%
+ 1974.7 s  peak -22.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.46 us  jitter 10 ns  tip -1958 blank -701 kHz  f -2773..2382 kHz edge 0.0%  fields 13 (7+6) rejected 0  black -4 white 103 IRE under 0%
+ 1975.2 s  peak -20.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.46 us  jitter 17 ns  tip -1956 blank -717 kHz  f -2617..2382 kHz edge 0.0%  fields 13 (9+4) rejected 0  black -4 white 100 IRE under 0%
+ 1975.7 s  peak -20.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 11 ns  tip -1993 blank -737 kHz  f -2617..2304 kHz edge 0.0%  fields 16 (10+6) rejected 0  black -4 white 100 IRE under 0%
+ 1976.2 s  peak -18.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.46 us  jitter 8 ns  tip -1973 blank -749 kHz  f -2539..2382 kHz edge 0.0%  fields 13 (8+5) rejected 0  black -4 white 103 IRE under 0%
+ 1976.7 s  peak -18.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.48 us  jitter 7 ns  tip -1976 blank -753 kHz  f -2539..2382 kHz edge 0.0%  fields 15 (8+7) rejected 0  black -4 white 103 IRE under 0%
+ 1977.2 s  peak -17.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 7 ns  tip -1967 blank -740 kHz  f -2539..2382 kHz edge 0.0%  fields 16 (9+7) rejected 0  black -4 white 103 IRE under 0%
+ 1977.7 s  peak -18.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 14 ns  tip -1959 blank -733 kHz  f -2695..2382 kHz edge 0.0%  fields 17 (8+9) rejected 0  black -4 white 103 IRE under 0%
+ 1978.2 s  peak -20.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 19 ns  tip -1960 blank -748 kHz  f -2617..2304 kHz edge 0.0%  fields 21 (10+11) rejected 0  black -4 white 100 IRE under 0%
+ 1978.7 s  peak -23.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 11 ns  tip -1973 blank -747 kHz  f -2539..2304 kHz edge 0.0%  fields 13 (8+5) rejected 0  black -4 white 100 IRE under 0%
+ 1979.2 s  peak -22.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 13 ns  tip -1949 blank -739 kHz  f -2695..2382 kHz edge 0.0%  fields 10 (6+4) rejected 0  black -4 white 100 IRE under 0%
+ 1979.7 s  peak -22.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 10 ns  tip -1965 blank -756 kHz  f -2617..2382 kHz edge 0.0%  fields 15 (7+8) rejected 0  black -4 white 100 IRE under 0%
+ 1980.2 s  peak -23.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 11 ns  tip -1966 blank -754 kHz  f -2695..2304 kHz edge 0.0%  fields 13 (7+6) rejected 0  black -4 white 100 IRE under 0%
+ 1980.7 s  peak -23.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 13 ns  tip -1955 blank -733 kHz  f -2695..2304 kHz edge 0.0%  fields 17 (9+8) rejected 0  black -4 white 100 IRE under 0%
+ 1981.2 s  peak -23.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 12 ns  tip -1953 blank -743 kHz  f -2617..2304 kHz edge 0.0%  fields 14 (10+4) rejected 0  black -4 white 100 IRE under 0%
+ 1981.7 s  peak -22.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 11 ns  tip -1953 blank -743 kHz  f -2617..2304 kHz edge 0.0%  fields 10 (7+3) rejected 0  black -4 white 100 IRE under 0%
+ 1982.2 s  peak -21.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 24 ns  tip -1962 blank -759 kHz  f -2539..2304 kHz edge 0.0%  fields 12 (7+5) rejected 0  black -4 white 100 IRE under 0%
+ 1982.7 s  peak -21.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.48 us  jitter 10 ns  tip -1962 blank -753 kHz  f -2539..2304 kHz edge 0.0%  fields 13 (9+4) rejected 0  black -4 white 100 IRE under 0%
+ 1983.2 s  peak -21.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 10 ns  tip -1968 blank -760 kHz  f -2539..2304 kHz edge 0.0%  fields 15 (11+4) rejected 0  black -4 white 100 IRE under 0%
+ 1983.7 s  peak -21.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 10 ns  tip -1964 blank -759 kHz  f -2539..2304 kHz edge 0.0%  fields 17 (10+7) rejected 0  black -4 white 100 IRE under 0%
+ 1984.2 s  peak -22.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 8 ns  tip -1967 blank -764 kHz  f -2539..2304 kHz edge 0.0%  fields 14 (7+7) rejected 0  black -4 white 100 IRE under 0%
+ 1984.7 s  peak -22.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 8 ns  tip -1965 blank -756 kHz  f -2539..2304 kHz edge 0.0%  fields 13 (11+2) rejected 0  black -4 white 100 IRE under 0%
+ 1985.2 s  peak -22.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 9 ns  tip -1971 blank -764 kHz  f -2617..2304 kHz edge 0.0%  fields 16 (11+5) rejected 0  black -4 white 100 IRE under 0%
+ 1985.7 s  peak -22.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 10 ns  tip -1962 blank -753 kHz  f -2695..2382 kHz edge 0.0%  fields 15 (9+6) rejected 0  black -4 white 103 IRE under 0%
+ 1986.2 s  peak -23.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 10 ns  tip -1950 blank -742 kHz  f -2773..2382 kHz edge 0.0%  fields 14 (9+5) rejected 0  black -4 white 103 IRE under 0%
+ 1986.7 s  peak -23.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 14 ns  tip -1961 blank -758 kHz  f -2695..2304 kHz edge 0.0%  fields 11 (9+2) rejected 0  black -4 white 100 IRE under 0%
+    EVT t_ms=1986828 VREJECT claimed=313 ahead=311 since=629
+    EVT t_ms=1986847 VRESYNC line=315 ahead=311
+ 1987.2 s  peak -23.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 14 ns  tip -1968 blank -759 kHz  f -2617..2226 kHz edge 0.0%  fields 12 (8+4) rejected 1  black -4 white 100 IRE under 0%
+ 1987.7 s  peak -23.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 12 ns  tip -1950 blank -748 kHz  f -2539..2226 kHz edge 0.0%  fields 17 (9+8) rejected 0  black -4 white 100 IRE under 0%
+ 1988.2 s  peak -23.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 12 ns  tip -1951 blank -743 kHz  f -2539..2226 kHz edge 0.0%  fields 18 (9+9) rejected 0  black -4 white 100 IRE under 0%
+ 1988.7 s  peak -20.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1975 blank -770 kHz  f -2539..2304 kHz edge 0.0%  fields 16 (7+9) rejected 0  black -4 white 100 IRE under 0%
+ 1989.2 s  peak -21.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 9 ns  tip -1978 blank -767 kHz  f -2539..2304 kHz edge 0.0%  fields 14 (6+8) rejected 0  black -4 white 100 IRE under 0%
+ 1989.7 s  peak -20.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 9 ns  tip -1953 blank -750 kHz  f -2539..2382 kHz edge 0.0%  fields 13 (9+4) rejected 0  black -4 white 100 IRE under 0%
+ 1990.2 s  peak -20.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1956 blank -748 kHz  f -2539..2304 kHz edge 0.0%  fields 13 (6+7) rejected 0  black -4 white 100 IRE under 0%
+ 1990.7 s  peak -20.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.48 us  jitter 7 ns  tip -1967 blank -759 kHz  f -2539..2382 kHz edge 0.0%  fields 16 (8+8) rejected 0  black -4 white 103 IRE under 0%
+ 1991.2 s  peak -20.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 11 ns  tip -1949 blank -717 kHz  f -2539..2382 kHz edge 0.0%  fields 15 (9+6) rejected 0  black -4 white 103 IRE under 0%
+ 1991.7 s  peak -21.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 8 ns  tip -1958 blank -754 kHz  f -2539..2382 kHz edge 0.0%  fields 14 (11+3) rejected 0  black -4 white 100 IRE under 0%
+ 1992.2 s  peak -21.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 10 ns  tip -1965 blank -760 kHz  f -2539..2382 kHz edge 0.0%  fields 15 (8+7) rejected 0  black -4 white 103 IRE under 0%
+ 1992.7 s  peak -22.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 8 ns  tip -1970 blank -765 kHz  f -2539..2382 kHz edge 0.0%  fields 16 (9+7) rejected 0  black -4 white 103 IRE under 0%
+ 1993.2 s  peak -21.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 10 ns  tip -1955 blank -747 kHz  f -2539..2382 kHz edge 0.0%  fields 11 (7+4) rejected 0  black -4 white 100 IRE under 0%
+ 1993.7 s  peak -23.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 12 ns  tip -1954 blank -748 kHz  f -2695..2382 kHz edge 0.0%  fields 12 (7+5) rejected 0  black -4 white 100 IRE under 0%
+ 1994.2 s  peak -24.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 12 ns  tip -1965 blank -756 kHz  f -2773..2460 kHz edge 0.0%  fields 11 (7+4) rejected 0  black -4 white 103 IRE under 0%
+ 1994.7 s  peak -23.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 12 ns  tip -1942 blank -742 kHz  f -2695..2460 kHz edge 0.0%  fields 15 (10+5) rejected 0  black -4 white 103 IRE under 0%
+ 1995.2 s  peak -21.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1967 blank -760 kHz  f -2617..2304 kHz edge 0.0%  fields 17 (10+7) rejected 0  black -4 white 100 IRE under 0%
+ 1995.7 s  peak -21.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 8 ns  tip -1973 blank -760 kHz  f -2539..2304 kHz edge 0.0%  fields 12 (7+5) rejected 0  black -4 white 100 IRE under 0%
+ 1996.2 s  peak -22.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 10 ns  tip -1948 blank -743 kHz  f -2617..2382 kHz edge 0.0%  fields 14 (7+7) rejected 0  black -4 white 100 IRE under 0%
+ 1996.7 s  peak -22.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1971 blank -761 kHz  f -2695..2382 kHz edge 0.0%  fields 12 (8+4) rejected 0  black -4 white 103 IRE under 0%
+ 1997.2 s  peak -23.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 14 ns  tip -1943 blank -737 kHz  f -2773..2382 kHz edge 0.0%  fields 9 (7+2) rejected 0  black -4 white 100 IRE under 0%
+ 1997.7 s  peak -22.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 10 ns  tip -1936 blank -736 kHz  f -2617..2304 kHz edge 0.0%  fields 16 (9+7) rejected 0  black -4 white 100 IRE under 0%
+ 1998.2 s  peak -22.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 9 ns  tip -1962 blank -748 kHz  f -2617..2304 kHz edge 0.0%  fields 17 (9+8) rejected 0  black -4 white 100 IRE under 0%
+ 1998.7 s  peak -22.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 10 ns  tip -1953 blank -747 kHz  f -2617..2304 kHz edge 0.0%  fields 15 (8+7) rejected 0  black -4 white 100 IRE under 0%
+ 1999.2 s  peak -23.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 10 ns  tip -1971 blank -755 kHz  f -2617..2304 kHz edge 0.0%  fields 18 (9+9) rejected 0  black -4 white 100 IRE under 0%
+ 1999.7 s  peak -22.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 9 ns  tip -1949 blank -739 kHz  f -2695..2304 kHz edge 0.0%  fields 16 (8+8) rejected 0  black -4 white 100 IRE under 0%
+ 2000.2 s  peak -22.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.003 us  sync 4.47 us  jitter 12 ns  tip -1954 blank -700 kHz  f -2617..2304 kHz edge 0.0%  fields 14 (8+6) rejected 0  black -4 white 100 IRE under 0%
+ 2000.7 s  peak -22.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 10 ns  tip -1968 blank -662 kHz  f -2695..2304 kHz edge 0.0%  fields 15 (8+7) rejected 0  black -4 white 100 IRE under 0%
+ 2001.2 s  peak -23.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 11 ns  tip -1945 blank -706 kHz  f -2695..2304 kHz edge 0.0%  fields 13 (9+4) rejected 0  black -4 white 100 IRE under 0%
+ 2001.7 s  peak -22.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 13 ns  tip -1953 blank -718 kHz  f -2695..2304 kHz edge 0.0%  fields 15 (8+7) rejected 0  black -4 white 100 IRE under 0%
+ 2002.2 s  peak -23.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1956 blank -718 kHz  f -2695..2304 kHz edge 0.0%  fields 18 (10+8) rejected 0  black -4 white 100 IRE under 0%
+ 2002.7 s  peak -23.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1945 blank -726 kHz  f -2695..2304 kHz edge 0.0%  fields 14 (8+6) rejected 0  black -4 white 100 IRE under 0%
+ 2003.2 s  peak -23.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1958 blank -734 kHz  f -2695..2304 kHz edge 0.0%  fields 14 (9+5) rejected 0  black -4 white 100 IRE under 0%
+ 2003.7 s  peak -23.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.46 us  jitter 14 ns  tip -1933 blank -715 kHz  f -2851..2304 kHz edge 0.0%  fields 14 (10+4) rejected 0  black -4 white 100 IRE under 0%
+ 2004.2 s  peak -24.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 14 ns  tip -1949 blank -736 kHz  f -2929..2382 kHz edge 0.0%  fields 16 (10+6) rejected 0  black -4 white 103 IRE under 0%
+ 2004.7 s  peak -24.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 13 ns  tip -1970 blank -758 kHz  f -2851..2382 kHz edge 0.0%  fields 11 (5+6) rejected 0  black -4 white 103 IRE under 0%
+ 2005.2 s  peak -24.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 10 ns  tip -1951 blank -732 kHz  f -2773..2304 kHz edge 0.0%  fields 11 (8+3) rejected 0  black -4 white 100 IRE under 0%
+ 2005.7 s  peak -24.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 10 ns  tip -1976 blank -759 kHz  f -2773..2304 kHz edge 0.0%  fields 16 (8+8) rejected 0  black -4 white 100 IRE under 0%
+ 2006.2 s  peak -23.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 12 ns  tip -1970 blank -755 kHz  f -2773..2304 kHz edge 0.0%  fields 14 (7+7) rejected 0  black -4 white 100 IRE under 0%
+ 2006.7 s  peak -23.4 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 10 ns  tip -1972 blank -755 kHz  f -2773..2304 kHz edge 0.0%  fields 12 (7+5) rejected 0  black -4 white 100 IRE under 0%
+ 2007.2 s  peak -24.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 10 ns  tip -1948 blank -737 kHz  f -2773..2304 kHz edge 0.0%  fields 16 (8+8) rejected 0  black -4 white 100 IRE under 0%
+ 2007.7 s  peak -23.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  96%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1966 blank -749 kHz  f -2773..2304 kHz edge 0.0%  fields 15 (9+6) rejected 0  black -4 white 100 IRE under 0%
+ 2008.2 s  peak -22.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 10 ns  tip -1966 blank -755 kHz  f -2695..2304 kHz edge 0.0%  fields 14 (11+3) rejected 0  black -4 white 100 IRE under 0%
+ 2008.7 s  peak -23.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 10 ns  tip -1943 blank -740 kHz  f -2695..2304 kHz edge 0.0%  fields 14 (6+8) rejected 0  black -4 white 100 IRE under 0%
+ 2009.2 s  peak -23.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.46 us  jitter 10 ns  tip -1944 blank -742 kHz  f -2851..2304 kHz edge 0.0%  fields 19 (11+8) rejected 0  black -4 white 100 IRE under 0%
+ 2009.7 s  peak -23.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 11 ns  tip -1956 blank -743 kHz  f -2851..2304 kHz edge 0.0%  fields 10 (5+5) rejected 0  black -4 white 100 IRE under 0%
+ 2010.2 s  peak -23.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 11 ns  tip -1949 blank -744 kHz  f -2773..2304 kHz edge 0.0%  fields 13 (7+6) rejected 0  black -4 white 100 IRE under 0%
+ 2010.7 s  peak -23.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 12 ns  tip -1962 blank -760 kHz  f -2773..2304 kHz edge 0.0%  fields 15 (8+7) rejected 0  black -4 white 100 IRE under 0%
+ 2011.2 s  peak -23.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1967 blank -760 kHz  f -2695..2226 kHz edge 0.0%  fields 14 (9+5) rejected 0  black -4 white 100 IRE under 0%
+ 2011.7 s  peak -22.5 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 10 ns  tip -1953 blank -742 kHz  f -2695..2304 kHz edge 0.0%  fields 10 (7+3) rejected 0  black -4 white 100 IRE under 0%
+ 2012.2 s  peak -22.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 10 ns  tip -1960 blank -755 kHz  f -2617..2304 kHz edge 0.0%  fields 12 (7+5) rejected 0  black -4 white 100 IRE under 0%
+ 2012.7 s  peak -23.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 9 ns  tip -1962 blank -749 kHz  f -2695..2304 kHz edge 0.0%  fields 20 (8+12) rejected 0  black -4 white 100 IRE under 0%
+ 2013.2 s  peak -23.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 9 ns  tip -1955 blank -739 kHz  f -2773..2304 kHz edge 0.0%  fields 18 (12+6) rejected 0  black -4 white 100 IRE under 0%
+ 2013.7 s  peak -23.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.001 us  sync 4.46 us  jitter 11 ns  tip -1943 blank -734 kHz  f -2695..2304 kHz edge 0.0%  fields 16 (8+8) rejected 0  black -4 white 100 IRE under 0%
+ 2014.2 s  peak -23.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 11 ns  tip -1953 blank -748 kHz  f -2695..2304 kHz edge 0.0%  fields 16 (10+6) rejected 0  black -4 white 100 IRE under 0%
+ 2014.7 s  peak -23.0 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 9 ns  tip -1951 blank -744 kHz  f -2695..2304 kHz edge 0.0%  fields 14 (9+5) rejected 0  black -4 white 100 IRE under 0%
+ 2015.2 s  peak -23.3 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 9 ns  tip -1976 blank -760 kHz  f -2773..2304 kHz edge 0.0%  fields 14 (9+5) rejected 0  black -4 white 100 IRE under 0%
+ 2015.7 s  peak -23.6 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.46 us  jitter 10 ns  tip -1973 blank -761 kHz  f -2695..2304 kHz edge 0.0%  fields 9 (4+5) rejected 0  black -4 white 100 IRE under 0%
+ 2016.2 s  peak -22.9 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.998 us  sync 4.47 us  jitter 10 ns  tip -1955 blank -747 kHz  f -2617..2304 kHz edge 0.0%  fields 15 (9+6) rejected 0  black -4 white 100 IRE under 0%
+ 2016.7 s  peak -22.7 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 63.999 us  sync 4.47 us  jitter 11 ns  tip -1976 blank -766 kHz  f -2695..2304 kHz edge 0.0%  fields 14 (7+7) rejected 0  black -4 white 100 IRE under 0%
+ 2017.2 s  peak -22.8 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.46 us  jitter 10 ns  tip -1958 blank -754 kHz  f -2695..2304 kHz edge 0.0%  fields 15 (8+7) rejected 0  black -4 white 100 IRE under 0%
+ 2017.7 s  peak -23.1 dBFS  clip   0%  carrier 100%  H+V PAL sync  96%  locks 0 lost 0  line 64.001 us  sync 4.47 us  jitter 13 ns  tip -1934 blank -737 kHz  f -2695..2304 kHz edge 0.0%  fields 14 (7+7) rejected 0  black -4 white 100 IRE under 0%
+ 2018.2 s  peak -23.2 dBFS  clip   0%  carrier 100%  H+V PAL sync  97%  locks 0 lost 0  line 64.000 us  sync 4.47 us  jitter 11 ns  tip -1927 blank -733 kHz  f -2695..2304 kHz edge 0.0%  fields 16 (8+8) rejected 0  black -4 white 100 IRE under 0%
+one block at full rate: frequency -2.67 to 2.32 MHz around the receiver (1 % and 99 % points), amplitude 44 of 511 -> scope-wave.svg
+64 blocks folded at 64.000 us a line: 1101 lines -> scope-raster.png (sync at the left when the line period is right; blue is lost samples)
+picture fetched: fresh, 0 of 288 rows older than half a second -> picture.png
+against /private/tmp/claude-501/-Users-skicka--claude-spares-spare-rhcf6a/32bdfe5f-78d1-4a18-9401-d3cc1a712530/scratchpad/picture_local.pgm: correlation +0.95 at a shift of 0 points and 0 rows (+1 the picture, -1 black and white exchanged, 0 nothing)
+
+PASS carrier          present all the time
+PASS level            peak -21.3 dBFS at gain 42, not clipping
+PASS line lock        locked in 100 % of reports, lost 0 times in 100 s (0.0 a second), 97 % of lines with a measured sync pulse
+PASS line period      line 63.999 us, -1 ns from PAL (-16 ppm)
+PASS sync width       line sync 4.47 us (4.7 is standard; the decoder takes 3.4 to 6.0)
+PASS line jitter      9 ns between line starts (the receiver alone reads about 30)
+PASS frequency range  sync tip -1961 kHz, blanking -748 kHz (1210 apart, sync at the low end), frequencies -2929 to 2460 kHz around the receiver, 0.0 % at the edge
+PASS vertical sync    2889 fields taken in 100 s (1669 of the first kind, 1220 of the second), 1 passed over
+PASS picture levels   black -4 IRE, white 100 IRE, 0.1 % of points below black, 0.0 % clipped white
+PASS picture          correlation with the reference +0.95
+
+RESULT PASS

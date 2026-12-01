@@ -1,0 +1,20 @@
+receiver on /dev/cu.usbmodem11401: 5802 MHz, gain 50, a report every 500 ms
+waiting up to 40 s for a carrier
+gain 42 (stepped down from 50: the carrier was within 6 dB of full scale, or clipping)
+one block at full rate: frequency -2.67 to 2.32 MHz around the receiver (1 % and 99 % points), amplitude 44 of 511 -> scope-wave.svg
+64 blocks folded at 64.000 us a line: 1101 lines -> scope-raster.png (sync at the left when the line period is right; blue is lost samples)
+picture fetched: fresh, 0 of 288 rows older than half a second -> picture.png
+against /private/tmp/claude-501/-Users-skicka--claude-spares-spare-rhcf6a/32bdfe5f-78d1-4a18-9401-d3cc1a712530/scratchpad/picture_local.pgm: correlation +0.95 at a shift of 0 points and 0 rows (+1 the picture, -1 black and white exchanged, 0 nothing)
+
+PASS carrier          present all the time
+PASS level            peak -21.3 dBFS at gain 42, not clipping
+PASS line lock        locked in 100 % of reports, lost 0 times in 100 s (0.0 a second), 97 % of lines with a measured sync pulse
+PASS line period      line 63.999 us, -1 ns from PAL (-16 ppm)
+PASS sync width       line sync 4.47 us (4.7 is standard; the decoder takes 3.4 to 6.0)
+PASS line jitter      9 ns between line starts (the receiver alone reads about 30)
+PASS frequency range  sync tip -1961 kHz, blanking -748 kHz (1210 apart, sync at the low end), frequencies -2929 to 2460 kHz around the receiver, 0.0 % at the edge
+PASS vertical sync    2889 fields taken in 100 s (1669 of the first kind, 1220 of the second), 1 passed over
+PASS picture levels   black -4 IRE, white 100 IRE, 0.1 % of points below black, 0.0 % clipped white
+PASS picture          correlation with the reference +0.95
+
+RESULT PASS

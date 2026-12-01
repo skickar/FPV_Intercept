@@ -41,8 +41,10 @@ CLIP_PM = 10
 # Auto gain keeps the carrier's peak at or under PEAK_MAX and aims for
 # PEAK_TARGET, in tenths of dBFS. Samples reach the rails near -3 dBFS, and a
 # source with a strong copy of itself beats above its mean at sync tip and
-# white, so the rails are hit there first. About 0.8 dB a gain code (measured
-# 1 Dec 2026: 3.3 dB for four codes).
+# white, so the rails are hit there first. A gain code is worth one to two dB,
+# and a reading taken while the receiver clips is too low to reckon with, so
+# the gain comes down a few codes at a time and the level is read again
+# (a single step of 8 from a clipping 50 landed at -21 dBFS on 1 Dec 2026).
 PEAK_MAX, PEAK_TARGET = -60, -80
 EDGE_PM = 5
 SYNC_PM = (900, 600)            # lines with a measured sync pulse: pass, warn
@@ -365,14 +367,14 @@ def main():
                 if row and row['present_pm'] >= 500:
                     break
         if args.gain == 'auto':
-            for _ in range(8):
+            for _ in range(10):
                 seen = [r for r in (next_report(2.5) for _ in range(3)) if r and r['present_pm'] >= 500]
                 if not seen:
                     break
                 clip, peak = max(r['clip_pm'] for r in seen), max(r['peak_db10'] for r in seen)
                 if (clip <= CLIP_PM and peak <= PEAK_MAX) or gain <= 6:
                     break
-                gain = max(6, gain - (8 if clip > 200 else max(2, round((peak - PEAK_TARGET) / 8))))
+                gain = max(6, gain - (4 if clip > CLIP_PM else min(3, max(1, round((peak - PEAK_TARGET) / 15)))))
                 board.send('GAIN %u' % gain)
                 next_report(3.0)
             note('gain %u%s' % (gain, '' if gain == 50 else ' (stepped down from 50: the carrier was within 6 dB of full scale, or clipping)'))

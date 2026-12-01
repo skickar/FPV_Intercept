@@ -1,0 +1,74 @@
+{
+ "port": "/dev/cu.usbmodem11401",
+ "mhz": 5802,
+ "gain": 42,
+ "reports": 200,
+ "files": {
+  "wave": "scope-wave.svg",
+  "raster": "scope-raster.png",
+  "picture": "picture.png"
+ },
+ "full_rate_mhz": [
+  -2.67,
+  2.32
+ ],
+ "picture_valid": true,
+ "reference": {
+  "correlation": 0.952,
+  "dx": 0,
+  "dy": 0
+ },
+ "checks": [
+  {
+   "result": "PASS",
+   "check": "carrier",
+   "text": "present all the time"
+  },
+  {
+   "result": "PASS",
+   "check": "level",
+   "text": "peak -21.3 dBFS at gain 42, not clipping"
+  },
+  {
+   "result": "PASS",
+   "check": "line lock",
+   "text": "locked in 100 % of reports, lost 0 times in 100 s (0.0 a second), 97 % of lines with a measured sync pulse"
+  },
+  {
+   "result": "PASS",
+   "check": "line period",
+   "text": "line 63.999 us, -1 ns from PAL (-16 ppm)"
+  },
+  {
+   "result": "PASS",
+   "check": "sync width",
+   "text": "line sync 4.47 us (4.7 is standard; the decoder takes 3.4 to 6.0)"
+  },
+  {
+   "result": "PASS",
+   "check": "line jitter",
+   "text": "9 ns between line starts (the receiver alone reads about 30)"
+  },
+  {
+   "result": "PASS",
+   "check": "frequency range",
+   "text": "sync tip -1961 kHz, blanking -748 kHz (1210 apart, sync at the low end), frequencies -2929 to 2460 kHz around the receiver, 0.0 % at the edge"
+  },
+  {
+   "result": "PASS",
+   "check": "vertical sync",
+   "text": "2889 fields taken in 100 s (1669 of the first kind, 1220 of the second), 1 passed over"
+  },
+  {
+   "result": "PASS",
+   "check": "picture levels",
+   "text": "black -4 IRE, white 100 IRE, 0.1 % of points below black, 0.0 % clipped white"
+  },
+  {
+   "result": "PASS",
+   "check": "picture",
+   "text": "correlation with the reference +0.95"
+  }
+ ],
+ "result": "PASS"
+}

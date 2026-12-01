@@ -558,17 +558,29 @@ it. On the real transmitter it is not yet confirmed.
 
 ### The Anubis test rig against these numbers
 
-From the rig's own README (Anubis, branch `tools/test-rig`, 1 Dec 2026). What
-follows is what its description leads one to expect. None of it was measured
-here.
+The rig is a second board of the same kind that sends a still picture as
+analog video (RetiaLLC/Anubis, `tests/acceptance/rig`). Measured on 1 Dec 2026,
+receiver board `10:BD:A3:F7:98:10`, tool `tools/fpv_txtest.py --freq 5802`:
 
-| The rig says | What to expect here |
+| Rig firmware | What the receiver found |
 |---|---|
-| 312 lines a field, 50 fields, not interlaced, a simplified field sync | `vs_first` or `vs_second` stays 0; `prog_lines=312` once the receiver follows it (`vs_reject` counts on a build without `prog_lines`) |
-| Sync tip to white 6 MHz by default (`dev_khz`, 2000 to 8000) | It fits the 10 MHz only when centred. With `FREQ` equal to the rig's number the receiver sits 2 MHz below the rig's centre, which pushes one end to the edge. Try `FREQ` 2 MHz higher and watch `f_lo_khz`, `f_hi_khz` and `edge_pm` |
-| Two or three lines of each field start a few microseconds late | More than the 0.6 us the decoder allows. Expect missed lines after each, and a lost lock if later lines stay shifted |
-| 8 million samples a second, with copies of the signal at multiples of 8 MHz | The receiver takes in 20 MHz, so a copy 8 MHz away is inside what it captures. Look for it in `scope-wave.svg` |
-| Power: the weakest setting, not measured | On the same desk the receiver may still clip. Watch `clip_pm` |
+| The first (312-line fields, not interlaced, picture down to sync level, late lines carried on, swing 6 MHz) | FAIL: lock lost 14 to 32 times a second, hundreds of vertical syncs passed over, the top of the swing folding over with the receiver on the rig's own number |
+| 0.3.2 (interlaced 625 lines, picture scaled above blanking, fixed line grid, swing 4 MHz) with receiver `15dd885` | PASS: 100 s with no lock lost, 2889 fields taken and 1 passed over, black -4 IRE, white 100 IRE, the fetched picture at +0.95 against the one sent (`validation/txtest-2026-12-01/run11-rig032`). The rig's builder measured the same in three runs of 100 s |
+
+What it took on this side:
+
+- `--freq` 2 MHz above the rig's number: the rig's swing is centred on its
+  frequency and the receiver listens 2 MHz below the number given.
+- The broad-pulse test now counts every reading (`15dd885`). The rig holds each
+  transmitted sample for 125 ns, which puts a copy of its signal 8 MHz away;
+  at a swing of 6 MHz the copy of the sync tip was 3.7 dB below the tip, and
+  two of seven real broad pulses in one capture read as not broad.
+- The tools no longer restart the board when they open the port: see
+  [When the board does not start](#when-the-board-does-not-start).
+
+Still open: on some runs line lock drops in spells with the rig counting no
+late line, on 5800, 5840 and 5860 MHz alike. The level at the receiver moved
+by more than 10 dB between runs with no setting changed.
 
 ## When it does not work
 
