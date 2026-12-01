@@ -1,0 +1,15 @@
+receiver on /dev/cu.usbmodem11401: 5802 MHz, gain 50, a report every 500 ms
+waiting up to 40 s for a carrier
+picture fetched: fresh, 0 of 288 rows older than half a second -> picture.png
+
+PASS carrier          present all the time
+FAIL level            the receiver is overloaded: 21 % of samples on the rails at gain 50 (peak -1.7 dBFS). Lower GAIN, move apart or attenuate
+PASS line lock        locked in 100 % of reports, lost 0 times in 100 s (0.0 a second), 97 % of lines with a measured sync pulse
+PASS line period      line 63.999 us, -1 ns from PAL (-16 ppm)
+PASS sync width       line sync 4.47 us (4.7 is standard; the decoder takes 3.4 to 6.0)
+PASS line jitter      7 ns between line starts (the receiver alone reads about 30)
+PASS frequency range  sync tip -2962 kHz, blanking -1141 kHz (1817 apart, sync at the low end), frequencies -3632 to 4023 kHz around the receiver, 0.0 % at the edge
+PASS vertical sync    2986 fields taken in 100 s (1720 of the first kind, 1266 of the second), 0 passed over
+WARN picture levels   black -4 IRE, white 111 IRE, 0.0 % of points below black, 0.0 % clipped white
+
+RESULT FAIL

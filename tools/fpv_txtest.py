@@ -15,7 +15,7 @@ pictures scope-wave.svg and scope-raster.png, and picture.png when the decoder
 held a picture. Exit code 0 without a FAIL, 1 with one, 2 when the board did
 not answer.
 
-Opening the port restarts the receiver; only one program can hold the port.
+Only one program can hold the port. Opening it does not restart the receiver.
 Needs only pyserial. GUIDE.md explains every number.
 """
 import argparse
@@ -38,6 +38,12 @@ LINE_TOLERANCE_NS = 40          # 0.06 %; the decoder itself follows 0.5 %
 HSYNC_NS = (4400, 5000)         # 4.7 us nominal; the decoder takes 3.4 to 6.0
 DEPTH_KHZ = (600, 2800)         # sync tip to blanking; 0.3 of the whole swing
 CLIP_PM = 10
+# Auto gain keeps the carrier's peak at or under PEAK_MAX and aims for
+# PEAK_TARGET, in tenths of dBFS. Samples reach the rails near -3 dBFS, and a
+# source with a strong copy of itself beats above its mean at sync tip and
+# white, so the rails are hit there first. About 0.8 dB a gain code (measured
+# 1 Dec 2026: 3.3 dB for four codes).
+PEAK_MAX, PEAK_TARGET = -60, -80
 EDGE_PM = 5
 SYNC_PM = (900, 600)            # lines with a measured sync pulse: pass, warn
 JITTER_NS = (80, 250)
@@ -326,11 +332,9 @@ def main():
 
     board = fpv_scan.Board(args.port)
     try:
-        if not board.wait(r'^FPV prototype', 6.0):
-            board.send('STATUS')
-            if not board.wait(r'^FPV mhz=', 3.0):
-                print('the receiver does not answer on %s' % args.port)
-                return 2
+        if not board.ready(6.0):
+            print('the receiver does not answer on %s. If it prints only "ESP-ROM" lines it hangs in its boot ROM: GUIDE.md, "When the board does not start"' % args.port)
+            return 2
         gain = 50 if args.gain == 'auto' else int(args.gain)
         for command in ('STOP', 'NORM %u' % ['auto', 'pal', 'ntsc'].index(args.norm), 'GAIN %u' % gain, 'FREQ %u' % args.freq, 'MON %u' % args.period):
             board.send(command)
@@ -362,13 +366,16 @@ def main():
                     break
         if args.gain == 'auto':
             for _ in range(8):
-                row = next_report(2.5)
-                if not row or row['present_pm'] < 500 or row['clip_pm'] <= CLIP_PM or gain <= 6:
+                seen = [r for r in (next_report(2.5) for _ in range(3)) if r and r['present_pm'] >= 500]
+                if not seen:
                     break
-                gain -= 8 if row['clip_pm'] > 200 else 4
+                clip, peak = max(r['clip_pm'] for r in seen), max(r['peak_db10'] for r in seen)
+                if (clip <= CLIP_PM and peak <= PEAK_MAX) or gain <= 6:
+                    break
+                gain = max(6, gain - (8 if clip > 200 else max(2, round((peak - PEAK_TARGET) / 8))))
                 board.send('GAIN %u' % gain)
                 next_report(3.0)
-            note('gain %u%s' % (gain, '' if gain == 50 else ' (stepped down from 50: the receiver was clipping)'))
+            note('gain %u%s' % (gain, '' if gain == 50 else ' (stepped down from 50: the carrier was within 6 dB of full scale, or clipping)'))
         events.clear()
         end = time.monotonic() + args.seconds
         while time.monotonic() < end:

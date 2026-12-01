@@ -8,7 +8,7 @@ video lock per channel, and fetch decoded pictures with GRAB.
 With --watch the board's own scan runs for up to S seconds and pictures are
 fetched as soon as a channel holds video lock.
 
-One serial session does everything, because opening the port restarts the
+One serial session does everything. Opening the port does not restart the
 board. Pictures are written as raw PGM (the 128-sample lines the board holds)
 and as a 640 x 480 PNG for viewing. Needs only pyserial.
 """
@@ -60,16 +60,37 @@ def enlarge(pixels, width, height, out_w=640, out_h=480):
 
 class Board:
     def __init__(self, port):
-        self.link = serial.Serial()
+        # Opening the port must not restart the board. A restart through the
+        # USB unit does not reset the radio, and when it catches the capture
+        # engine at work the boot ROM then hangs in a watchdog loop until a
+        # full reset (seen twice on 1 Dec 2026; `esptool --after
+        # watchdog_reset` gets it out). The unit restarts the chip when RTS is
+        # on with DTR off, so both go on before the port opens and RTS comes
+        # off first, as the Anubis rig's script does.
+        self.link = serial.Serial(port=None, baudrate=115200, timeout=0.05, write_timeout=1.0)
+        self.link.dtr = True
+        self.link.rts = True
         self.link.port = port
-        self.link.baudrate = 115200
-        self.link.timeout = 0.05
-        self.link.write_timeout = 1.0
-        self.link.dtr = False
-        self.link.rts = False
         self.link.open()
+        self.link.rts = False
+        self.link.dtr = False
         self.buffer = b''
         self.log = []
+
+    def ready(self, seconds=6.0):
+        """True once the receiver answers. It is normally already running;
+        if it did restart, its banner is waited for."""
+        end = time.monotonic() + 0.3
+        while time.monotonic() < end:
+            self.link.read(4096)                     # drop what was said before we came
+        self.buffer = b''
+        self.send('STATUS')
+        if self.wait(r'^FPV mhz=', 1.5):
+            return True
+        if self.wait(r'^FPV prototype', seconds):
+            return True
+        self.send('STATUS')
+        return bool(self.wait(r'^FPV mhz=', 2.0))
 
     def close(self):
         self.link.close()
@@ -172,7 +193,7 @@ def main():
 
     board = Board(args.port)
     try:
-        board.wait(r'^FPV prototype', args.boot)
+        board.ready(args.boot)
         board.send('STOP')
         found = board.wait(r'^BOARD ', 0.1)
         board.send('BOARD')

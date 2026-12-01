@@ -37,8 +37,9 @@ The receiver with the test commands is the board with USB serial number
   with one entry per line. `report.txt` is the same as text, `sig.csv` every
   report, `scope-wave.svg` and `scope-raster.png` what the decoder was given,
   `picture.png` the decoded picture when there was one.
-- Only one program can hold the port, and opening it restarts the receiver
-  (about 3 s). Close serial monitors first.
+- Only one program can hold the port. Close serial monitors first. The tools
+  open the port without restarting the receiver; a serial monitor may restart
+  it, and that can hang it: see [When the board does not start](#when-the-board-does-not-start).
 - What each number means: [The SIG line](#the-sig-line). What a source has to
   send: [What the decoder needs from a source](#what-the-decoder-needs-from-a-source).
 
@@ -111,12 +112,54 @@ idf.py -B "$R/build-touch28-idf551" -DIDF_TARGET=esp32c5 \
 ```sh
 cd build-touch28-idf551
 python -m esptool --chip esp32c5 -p /dev/cu.usbmodemXXXX -b 460800 \
-  --before default_reset --after hard_reset --no-stub write_flash "@flash_args"
+  --before default_reset --after watchdog_reset --no-stub write_flash "@flash_args"
 ```
 
 It writes the bootloader at 0x2000, the partition table at 0x8000 and the
 receiver at 0x10000, and checks a hash of each. The receiver then starts by
 itself and begins to scan.
+
+**End with `--after watchdog_reset`, not `hard_reset`.** `hard_reset` restarts
+the processor through the USB unit and leaves the radio as it was. The
+watchdog reset restarts the whole chip. On a board that already runs the
+receiver, the cleanest way in is the receiver's own `DFU` command, which stops
+the capture first: send `DFU`, wait two seconds, then flash with
+`--before no_reset --after watchdog_reset`.
+
+### When the board does not start
+
+Seen twice on 1 Dec 2026 on board `10:BD:A3:F7:98:10`: the port shows only
+
+```text
+ESP-ROM:esp32c5-eco3-20250704
+rst:0x7 (TG0_WDT_HPSYS),boot:0x70 (SPI_FAST_FLASH_BOOT)
+Core0 Saved PC:0x4003abb0
+```
+
+twice a second, for ever. The flash was intact both times (`verify_flash`
+passed). The board had been restarted through the USB unit while the receiver
+was capturing, by a program that opened the port. That restart does not reset
+the radio: the capture engine's control register still read as running
+(`0x80042000`) afterwards, and the boot ROM then never gets as far as loading
+the firmware. Which part of the radio's state stops it is not established.
+
+To get it out, from the computer:
+
+```sh
+python -m esptool --chip esp32c5 -p /dev/cu.usbmodemXXXX --before default_reset --after watchdog_reset --no-stub read_mac
+```
+
+or press the board's reset button, or unplug it. Not enough: `--after
+hard_reset`, writing the image again, a reset command to the flash chip, or
+clearing the capture engine's register by hand.
+
+To keep out of it:
+
+- Open the port the way `tools/fpv_scan.py` does: DTR and RTS both on before
+  the port opens, then RTS off, then DTR off. With RTS on and DTR off the USB
+  unit restarts the chip. `fpv_scan.py`, `fpv_txtest.py` and `board_talk.py`
+  do this since 1 Dec 2026, 14:40. A serial monitor may not.
+- Flash as above, with the watchdog reset.
 
 ### After flashing
 
@@ -131,8 +174,9 @@ reply after a start is normal: the first touch poll has not finished. A later
 
 Two things to know about the USB port:
 
-- Opening the port restarts the board. A tool does its whole job in one
-  session for that reason.
+- The tools open the port without restarting the board, so settings such as
+  the frequency and `MON` stay as the last program left them. Each tool sets
+  what it needs.
 - One program can hold the port at a time. Close serial monitors first.
 
 ## The screen and touch
@@ -238,9 +282,9 @@ Its `Board` class (`status`, `grab`, `scope`) can be imported by other scripts.
 python tools/board_talk.py PORT --listen 3 --gap 1.2 STOP "FREQ 5800" SIG
 ```
 
-Sends each command and prints what comes back. Commands sent while the board
-is still starting are lost: opening the port restarts it, and it listens only
-once it has printed its `FPV prototype` line.
+Sends each command and prints what comes back. It opens the port without
+restarting the board. A board that has just been plugged in listens only once
+it has printed its `FPV prototype` line.
 
 ## Testing a video source
 
