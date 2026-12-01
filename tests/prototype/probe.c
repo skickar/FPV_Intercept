@@ -13,10 +13,16 @@
 #include <stdlib.h>
 #include "families/c5_c6_c61/demod_dsp.h"
 #include "fpv_probe.h"
+#include "fpv_pixels.h"
 
-typedef struct {double line,active0,active; int lines; bool ntsc;} norm_t;
-static const norm_t PAL={64e-6,10.5e-6,52e-6,625,false};
-static const norm_t NTSC={1/15734.264,9.4e-6,52.6e-6,525,true};
+typedef struct {double line,active0,active; int lines; bool ntsc; int field;} norm_t;
+static const norm_t PAL={64e-6,10.5e-6,52e-6,625,false,0};
+static const norm_t NTSC={1/15734.264,9.4e-6,52.6e-6,525,true,0};
+/* Not interlaced, as a simple generator sends it: every field alike, three
+ * lines of one broad pulse each, no equalising pulses, 20 lines before the
+ * picture. The picture is white in its upper half and black below. */
+static const norm_t PAL312={64e-6,10.5e-6,52e-6,625,false,312};
+static const norm_t NTSC262={1/15734.264,9.4e-6,52.6e-6,525,true,262};
 
 /* Half-line pulse pattern of a line: B broad, E equalising, S sync, - nothing. */
 static const char *halves(const norm_t *n,int line) {
@@ -44,6 +50,16 @@ static bool picture_line(const norm_t *n,int line) {
 /* Composite level at time t: -0.3 sync tip, 0 blanking, 0.7 white. The
  * picture is eight grey bars, white on the left. */
 static double composite(const norm_t *n,double t,double sync_width) {
+    if(n->field) {
+        double field=n->field*n->line;
+        t=fmod(t,field);if(t<0)t+=field;
+        int index=(int)(t/n->line),rows=n->field-24;
+        double in_line=t-index*n->line;
+        if(index<3)return in_line<n->line-4.7e-6?-0.3:0;
+        if(in_line<sync_width)return -0.3;
+        if(index<20||index>=20+rows||in_line<n->active0||in_line>=n->active0+n->active)return 0;
+        return index-20<rows/2?0.7:0;
+    }
     double frame=n->lines*n->line;
     t=fmod(t,frame);if(t<0)t+=frame;
     int index=(int)(t/n->line),line=index+1;
@@ -99,7 +115,10 @@ static int16_t bins[WORDS/4+4];
 static vf_run_t runs[384];
 static uint8_t records[LINES*(8+128)];
 
+static float row_sum[288];
+static unsigned row_count[288],last_prog,last_lineno_max;
 static void run(const norm_t *norm,double sync_width,double volt,double amplitude,char *line,size_t size,const char *dump) {
+    memset(row_sum,0,sizeof(row_sum));memset(row_count,0,sizeof(row_count));last_lineno_max=0;
     source_t source={.norm=norm,.sync_width=sync_width,.carrier=2e6,.volt=volt,.amplitude=amplitude,.mean=0.2};
     vf_t video={.fin=20000000,.D=2,.px=128,.sel=1};
     assert(vf_init(&video));
@@ -113,6 +132,15 @@ static void run(const norm_t *norm,double sync_width,double volt,double amplitud
         emit(&source,words,WORDS);
         unsigned count=vf_block(&video,words,WORDS,block?GAP:0,now,records,LINES);
         events|=fpv_probe_block(&probe,words,WORDS,&video,true,records,count,now);
+        for(unsigned r=0;block>=1600&&r<count;r++) {    /* where the picture store would put each line */
+            const uint8_t *record=records+r*(8+128);
+            int row=fpv_row(record[0]|(record[1]<<8),record[2]);
+            if(row<0)continue;
+            float sum=0;
+            for(unsigned x=8;x<120;x++)sum+=record[8+x];
+            row_sum[row]+=sum/112;row_count[row]++;
+        }
+        if(block>=1600&&video.lineno>last_lineno_max)last_lineno_max=video.lineno;
         if(block==1600)fpv_probe_clear(&probe,&video,now);   /* report the second half only */
         if(out&&block>=1600&&kept<64) {
             if(!kept) {
@@ -127,6 +155,7 @@ static void run(const norm_t *norm,double sync_width,double volt,double amplitud
     }
     if(out)fclose(out);
     assert(video.locked&&video.vlocked);
+    last_prog=video.vs_prog;
     assert((events&(FPV_EVT_RF_ON|FPV_EVT_HLOCK|FPV_EVT_VLOCK))==(FPV_EVT_RF_ON|FPV_EVT_HLOCK|FPV_EVT_VLOCK));
     assert(!(events&(FPV_EVT_RF_OFF|FPV_EVT_UNLOCK)));
     int n=fpv_probe_report(&probe,&video,line,size,now,5800,50,-100);
@@ -159,6 +188,7 @@ int main(int argc,char **argv) {
     assert(field(line,"fields")>=30&&field(line,"vs_first")>=10&&field(line,"vs_second")>=10);
     near(line,"vs_reject",0,0);
     near(line,"vs_resync",0,0);
+    near(line,"prog_lines",0,0);
     assert(field(line,"hs")>300&&field(line,"eq")>0&&field(line,"broad")>0);
     near(line,"black_ire",0,4);
     near(line,"white_ire",100,4);
@@ -178,6 +208,7 @@ int main(int argc,char **argv) {
     near(line,"line_ns",63556,8);
     assert(field(line,"fields")>=30&&field(line,"vs_first")>=10&&field(line,"vs_second")>=10);
     assert(field(line,"clip_pm")>100);
+    near(line,"prog_lines",0,0);
 
     /* Too much deviation for the 10 MHz the discriminator can tell apart:
      * white at 2000 + 9000 * 0.5 = 6500 kHz folds over, and the report shows
@@ -185,6 +216,30 @@ int main(int argc,char **argv) {
     run(&PAL,4.7e-6,9e6,300,line,sizeof(line),NULL);
     fputs(line,stdout);
     assert(field(line,"edge_pm")>20);
+
+    /* Fields that are not interlaced: the line count follows the field, no
+     * vertical sync is passed over, and the picture stays on its rows. */
+    static const struct {const norm_t *norm;unsigned lines,rows;int line_ns;} equal[]={{&PAL312,312,288,64000},{&NTSC262,262,238,63556}};
+    for(unsigned k=0;k<2;k++) {
+        run(equal[k].norm,4.7e-6,4e6,300,line,sizeof(line),NULL);
+        fputs(line,stdout);
+        near(line,"prog_lines",(int)equal[k].lines,0);
+        assert(last_prog==equal[k].lines&&last_lineno_max<=equal[k].lines);
+        near(line,"vs_reject",0,0);
+        near(line,"line_ns",equal[k].line_ns,8);
+        assert(field(line,"fields")>=15&&field(line,"vs_second")==0);   /* fewer than interlaced: one line shows each sync */
+        near(line,"black_ire",0,4);
+        near(line,"white_ire",100,4);
+        /* The source's picture row p is the decoder's row p - 2 (PAL) or p - 1
+         * (NTSC): white above the middle, black below, with no roll. */
+        unsigned half=equal[k].rows/2;
+        for(unsigned row=8;row<equal[k].rows-8;row++) {
+            if(row+6>half&&row<half+6)continue;
+            assert(row_count[row]>10);
+            float mean=row_sum[row]/row_count[row];
+            if(row<half?mean<195:mean>82) {fprintf(stderr,"row %u reads %.0f\n",row,mean);abort();}
+        }
+    }
 
     assert(fpv_probe_root(0)==0&&fpv_probe_root(1)==1&&fpv_probe_root(1000000)==1000&&fpv_probe_root(999999)==999);
     assert(fpv_probe_db10(0)==-990&&abs(fpv_probe_db10(29502))<=1&&abs(fpv_probe_db10(2950)+200)<=1);

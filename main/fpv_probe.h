@@ -243,9 +243,9 @@ static inline int fpv_probe_report(const fpv_probe_t *p,const vf_t *s,char *text
         o+=snprintf(text+o,o<(int)size?size-(size_t)o:0," f_lo_khz=%d f_mid_khz=%d f_hi_khz=%d edge_pm=%u",
             fpv_probe_khz(b99),fpv_probe_khz(b50),fpv_probe_khz(b1),(unsigned)((uint64_t)edge*1000/p->i.hist_n));
     }
-    if(s->locked)
-        o+=snprintf(text+o,o<(int)size?size-(size_t)o:0," fields=%u vs_first=%u vs_second=%u vs_reject=%u vs_resync=%u",
-            (unsigned)p->i.fields,(unsigned)p->i.vs_first,(unsigned)p->i.vs_second,(unsigned)p->i.vs_reject,(unsigned)p->i.vs_resync);
+    if(s->locked)                                   /* prog_lines: lines in a field of a source that is not interlaced, else 0 */
+        o+=snprintf(text+o,o<(int)size?size-(size_t)o:0," fields=%u vs_first=%u vs_second=%u vs_reject=%u vs_resync=%u prog_lines=%u",
+            (unsigned)p->i.fields,(unsigned)p->i.vs_first,(unsigned)p->i.vs_second,(unsigned)p->i.vs_reject,(unsigned)p->i.vs_resync,s->vs_prog);
     if(p->i.px_n) {                                 /* darkest and brightest 1 %: one stray pixel does not count */
         uint32_t c1=p->i.px_n/100,c99=p->i.px_n-p->i.px_n/100,sum=0;
         int low=-1,high=-1;

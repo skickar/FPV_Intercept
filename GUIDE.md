@@ -321,6 +321,7 @@ below the `FREQ` number. So with `FREQ 5800` a reading of 2000 is 5800.000 MHz.
 | `vs_first`, `vs_second` | count | Which field each sync started | Both counting: interlaced | One stays 0: every field starts the same way |
 | `vs_reject` | count | Vertical syncs that came at the wrong line count and were passed over | 0 | Counting: fields are not 312.5 or 262.5 lines |
 | `vs_resync` | count | Times the line count was moved to a sync that disagreed twice by the same amount | 0 | The picture jumped |
+| `prog_lines` | lines | Lines in a field of a source that is not interlaced; 0 for an interlaced one. Builds from 1 Dec 2026, 13:00 on | 0 for a camera; 312 or 262 for a simple generator | Any other number: the source's field has that many lines |
 
 **When any block was looked at**
 
@@ -489,7 +490,7 @@ are its limits, not a broadcast standard.
 | Picture | 10.5 to 62.5 us after the sync edge (PAL), 9.4 to 62.0 us (NTSC) | That part becomes the 128 samples |
 | Whole swing | Inside 10 MHz: 5 MHz either side of the receiver's own frequency, which is 2 MHz below the `FREQ` number | Beyond that the frequency folds over to the other side. White then reads as blacker than black |
 | Vertical sync | A broad pulse: low for at least 70 % of the time from 2 to 25 us after a line start, or after the half-line | Looked for at both places on every line. At least 100 lines must pass between two |
-| Field length | 312.5 lines (PAL) or 262.5 (NTSC), interlaced | A vertical sync that disagrees with the line count is passed over, unless it disagrees by the same amount twice running. A source with 312-line fields that are not interlaced disagrees by a new amount each field: `vs_reject` counts up and the picture rolls |
+| Field length | 312.5 lines (PAL) or 262.5 (NTSC), interlaced; or equal fields of 300 to 320 lines (PAL timing) or 250 to 270 (NTSC timing) | A vertical sync that disagrees with the line count is passed over, unless it disagrees by the same amount twice running. Equal fields that are not interlaced are followed once two vertical syncs of the same field came a whole number of such fields apart, twice with the same length: `prog_lines` then gives the length. That takes a few fields, and until then `vs_reject` counts. A build without `prog_lines` in its `SIG` line never follows them: `vs_reject` counts up and the picture rolls |
 | Unbroken signal | Roughly 100 ms for a picture (estimated) | Finding the lines takes a block or more, the first vertical sync up to a field, and the picture a field after that. While searching the decoder tries one block in four |
 | Level | `clip_pm` 0 | A clipped signal has its phase bent. Lower `GAIN` until it reads 0 |
 
@@ -512,7 +513,7 @@ here.
 
 | The rig says | What to expect here |
 |---|---|
-| 312 lines a field, 50 fields, not interlaced, a simplified field sync | `vs_first` or `vs_second` stays 0, and `vs_reject` counts |
+| 312 lines a field, 50 fields, not interlaced, a simplified field sync | `vs_first` or `vs_second` stays 0; `prog_lines=312` once the receiver follows it (`vs_reject` counts on a build without `prog_lines`) |
 | Sync tip to white 6 MHz by default (`dev_khz`, 2000 to 8000) | It fits the 10 MHz only when centred. With `FREQ` equal to the rig's number the receiver sits 2 MHz below the rig's centre, which pushes one end to the edge. Try `FREQ` 2 MHz higher and watch `f_lo_khz`, `f_hi_khz` and `edge_pm` |
 | Two or three lines of each field start a few microseconds late | More than the 0.6 us the decoder allows. Expect missed lines after each, and a lost lock if later lines stay shifted |
 | 8 million samples a second, with copies of the signal at multiples of 8 MHz | The receiver takes in 20 MHz, so a copy 8 MHz away is inside what it captures. Look for it in `scope-wave.svg` |
@@ -534,7 +535,7 @@ here.
 | `edge_pm` above 0, `f_lo_khz` or `f_hi_khz` near +-5000 | The swing does not fit the window | Move `FREQ` to centre it, or reduce the source's swing |
 | `under_pm` high, white comes out black | White folded over | The same |
 | `hlock=1`, `vlock=0`, `broad=0` | No broad pulse seen | The source's vertical sync must stay low for most of 2 to 25 us after a line start or half-line |
-| `vs_reject` counting | Fields are not 312.5 or 262.5 lines | Make the source interlaced with the standard line count, or accept a rolling picture |
+| `vs_reject` counting | Fields are not 312.5 or 262.5 lines, and not equal fields the receiver follows | Check for `prog_lines` in the `SIG` line: without it the build is older than the change and needs flashing. With it, the field length changes from field to field, or lock is lost before the receiver has seen two fields |
 | `white_ire` well above 100, `over_pm` above 0 | Picture too large against the sync | Reduce picture level at the source |
 | `black_ire` well below 0 | Picture dips under blanking | Raise the source's black level |
 | `GRAB` says `valid` 0 or many stale rows | No fresh locked picture | Get field lock first |

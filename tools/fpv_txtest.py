@@ -74,6 +74,8 @@ def show(row):
         parts.append('f %d..%d kHz edge %.1f%%' % (row['f_lo_khz'], row['f_hi_khz'], row['edge_pm'] / 10))
     if 'fields' in row:
         parts.append('fields %u (%u+%u) rejected %u' % (row['fields'], row['vs_first'], row['vs_second'], row['vs_reject']))
+        if row.get('prog_lines'):
+            parts.append('not interlaced, %u lines' % row['prog_lines'])
     if 'white_ire' in row:
         parts.append('black %d white %d IRE under %u%%' % (row['black_ire'], row['white_ire'], row['under_pm'] // 10))
     return '  '.join(parts)
@@ -169,10 +171,15 @@ def verdict(rows, norm_wanted):
     first, second = sum(r['vs_first'] for r in locked), sum(r['vs_second'] for r in locked)
     broad = sum(r['broad'] for r in locked)
     text = '%u fields taken in %.0f s (%u of the first kind, %u of the second), %u passed over' % (fields, seconds, first, second, rejects)
+    equal = median([r.get('prog_lines', 0) for r in vlocked]) if vlocked else 0
     if not vlocked or not fields:
-        say('FAIL', 'vertical sync', text + ('; %u broad pulses seen' % broad) + ': no broad pulses the decoder accepts' if not broad else text)
+        say('FAIL', 'vertical sync', text + ('; no broad pulses seen: the source sends no vertical sync the decoder can find' if not broad
+                                             else '; %u broad pulses seen, but no vertical lock' % broad))
     elif rejects > max(2, fields // 10):
-        say('FAIL', 'vertical sync', text + ': vertical sync keeps arriving at the wrong line count. The field is not 312.5 (PAL) or 262.5 (NTSC) lines long')
+        say('FAIL', 'vertical sync', text + ': vertical sync keeps arriving at the wrong line count. The field is not 312.5 (PAL) or 262.5 (NTSC) lines long'
+            + ('' if any('prog_lines' in r for r in locked) else ', and this receiver build does not follow equal fields'))
+    elif equal:
+        say('PASS', 'vertical sync', text + ': not interlaced, every field %u lines; the receiver follows it' % equal)
     elif not first or not second:
         say('WARN', 'vertical sync', text + ': only one kind of field, so the source is not interlaced')
     else:

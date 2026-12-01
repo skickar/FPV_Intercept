@@ -72,6 +72,10 @@ typedef struct {
     int32_t tip16, blank16, T16;                    /* z levels (Q4), line period (Q16 bins) */
     int64_t blk0, pred, last_meas, line_ctr, last_meas_line;
     unsigned lineno, since_vs, miss_run, vs_bad, vs_off, acq_wait; int prev_seen, prev_broad;
+    /* a source that is not interlaced (FPV_Intercept): vs_prog = lines in its field (0: interlaced), vs_base = first
+     * line number of that field; vs_at / vs_ln = line counter and line number of the last vertical sync pattern,
+     * taken or not; vs_pc / vs_pf = that pattern came one field after one of its own kind, and the field length */
+    unsigned vs_prog, vs_base, vs_ln, vs_pc, vs_pf; int64_t vs_at;
     uint8_t fieldcnt; int have_blk; unsigned prev_n;
     int32_t bucket;
     /* PARLIO source (vf_block_p8): 1 = bytes from parlio_cap.h; carried phase point, absolute byte count of the
@@ -101,6 +105,7 @@ static int vf_init(vf_t *s) {
     s->shl = s->B == 4 ? 0 : 1;
     if (s->px < 16 || s->px > 256) return 0;
     s->locked = s->vlocked = 0; s->have_blk = 0; s->bucket = 4096; s->fieldcnt = 0; s->lineno = 0;
+    s->vs_prog = s->vs_ln = s->vs_pc = 0;
     return 1;
 }
 
@@ -275,6 +280,7 @@ static int64_t vf_acquire(vf_t *s, unsigned nb) {
     s->T16 = VF_T16[s->std]; s->tip16 = btip * 16; s->blank16 = bblank * 16;
     s->locked = 1; s->vlocked = 0; s->miss_run = 0; s->since_vs = 1000; s->last_meas = INT64_MIN; s->acq++;
     s->prev_seen = 0; s->prev_broad = 0; s->vs_bad = 0;
+    s->vs_ln = 0; s->vs_pc = 0;                          /* vs_prog stays: the same source is back at once */
     return bfirst;
 }
 
@@ -284,6 +290,15 @@ static int vf_is_vbi(int std, unsigned ln) {
     return ln <= 21 || (ln >= 264 && ln <= 283);
 }
 static int vf_field2(int std, unsigned ln) { return std == 1 ? ln >= 313 : ln >= 263; }
+/* The next line number. An interlaced frame counts 625 or 525 lines. A source that is not interlaced repeats one
+ * field of vs_prog lines, numbered from vs_base. */
+static void vf_count(vf_t *s, unsigned nlines) {
+    if (!s->vlocked) return;
+    if (s->vs_prog && s->lineno >= s->vs_base) {
+        unsigned k = s->lineno - s->vs_base + 1;
+        s->lineno = s->vs_base + (k >= s->vs_prog ? 0 : k);
+    } else s->lineno = s->lineno % nlines + 1;
+}
 
 /* Slice one line: px pixels between a0 and a0+L (Q16 bins, local), each the
  * exact box average of the instantaneous frequency (prefix sums of the bins,
@@ -586,7 +601,7 @@ static unsigned DM_ATTR vf_lines(vf_t *s, unsigned nb, int64_t t0_16, uint8_t *o
         if (pl + defer >= nb16) break;                   /* edge search needs the next block / window */
         if (pl < -act0) {                                  /* line fell into the gap */
             s->pred += T; s->line_ctr++; s->lines++; s->prev_seen = 0;
-            if (s->vlocked) s->lineno = s->lineno % nlines + 1;
+            vf_count(s, nlines);
             s->since_vs++; continue;
         }
         int32_t re8 = 0, rlen = 0, pb = (int32_t)(pl >> 16);   /* first run >= 1.6 us (or open) starting inside +-W */
@@ -622,12 +637,36 @@ static unsigned DM_ATTR vf_lines(vf_t *s, unsigned nb, int64_t t0_16, uint8_t *o
             if (h0 == 0 && h1 > 0) ln = s->std == 1 ? 313 : 266;
             else if (h0 > 0 && h1 == 0) ln = s->std == 1 ? 3 : 269;
             else if (h0 > 0 && h1 > 0 && s->prev_seen && !s->prev_broad) ln = s->std == 1 ? 1 : 4;
+            /* Not interlaced (FPV_Intercept): a sync of the same field as the one before it, one to four fields
+             * of 300 to 320 (PAL) or 250 to 270 (NTSC) lines later. Interlaced fields alternate, and two syncs
+             * of one field are a whole frame of 625 or 525 lines apart, which no such field length divides. So
+             * this never happens there. Twice with the same field length sets vs_prog, and the line count then
+             * follows that field; a sync of the other field ends it. */
+            int take = 0;
+            if (ln) {
+                const int64_t d = s->line_ctr - s->vs_at;
+                const int same = s->vs_ln && vf_field2(s->std, ln) == vf_field2(s->std, s->vs_ln);
+                int32_t f = 0;
+                if (same && d < 1400) {
+                    const int32_t dd = (int32_t)d - ((int32_t)ln - (int32_t)s->vs_ln), lo = s->std == 1 ? 300 : 250;
+                    for (int32_t k = 1; k <= 4 && !f; k++) if (dd % k == 0 && dd / k >= lo && dd / k <= lo + 20) f = dd / k;
+                }
+                if (f) {
+                    if (s->vs_pc && (unsigned)f == s->vs_pf && s->vlocked) { s->vs_prog = (unsigned)f; take = 1; }
+                    s->vs_pc = 1; s->vs_pf = (unsigned)f;
+                } else if (s->vs_ln && !same) { s->vs_pc = 0; s->vs_prog = 0; }
+                s->vs_at = s->line_ctr; s->vs_ln = ln;
+            }
             /* locked: a vertical sync that contradicts the line count must repeat (same offset) before it is taken */
-            if (ln && s->vlocked && ln != s->lineno) {
+            if (take) s->vs_bad = 0;
+            else if (ln && s->vlocked && ln != s->lineno) {
                 unsigned off = (ln + nlines - s->lineno) % nlines;
                 if (s->vs_bad && off == s->vs_off) s->vs_bad = 0; else { s->vs_bad = 1; s->vs_off = off; ln = 0; }
             } else if (ln) s->vs_bad = 0;
-            if (ln) { s->lineno = ln; s->vlocked = 1; s->since_vs = 0; s->vsyncs++; s->fieldcnt++; flags |= VF_F_VSYNC; }
+            if (ln) {
+                s->lineno = ln; s->vlocked = 1; s->since_vs = 0; s->vsyncs++; s->fieldcnt++; flags |= VF_F_VSYNC;
+                if (s->vs_prog) s->vs_base = vf_field2(s->std, ln) ? (s->std == 1 ? 313u : 263u) : 1u;
+            }
         }
         s->prev_seen = h0 >= 0 && h1 >= 0; s->prev_broad = h0 > 0 || h1 > 0;
         if (s->vlocked) {
@@ -656,7 +695,7 @@ static unsigned DM_ATTR vf_lines(vf_t *s, unsigned nb, int64_t t0_16, uint8_t *o
         } else s->l_drop_rate++;
         if (s->vc && s->src) vc_line(s, e, flags, t0_16);         /* colour (PARLIO windows only, see vf_block_p8) */
         s->pred = s->blk0 + e + T; s->line_ctr++;
-        if (s->vlocked) s->lineno = s->lineno % nlines + 1;
+        vf_count(s, nlines);
         s->since_vs++;
         if (s->miss_run > 48) { s->locked = 0; s->vlocked = 0; s->relocks++; break; }
     }
