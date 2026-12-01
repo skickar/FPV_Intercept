@@ -1,6 +1,6 @@
 {
   "board": "ESP32-C5-Touch-LCD-2.8",
-  "version": "prototype-0.5-dev, source commit 15dd885",
+  "version": "prototype-0.5-dev, built from the commit that adds this file",
   "chip": "esp32c5",
   "flash_size": "32MB",
   "flash_mode": "dio",
@@ -21,10 +21,10 @@
     {
       "file": "esp_sdr.bin",
       "offset": "0x10000",
-      "bytes": 1079248,
-      "sha256": "fb0949bb4fc8f43337afed065738759b6cfa5b1438ccbcdbf61eb11bb3673d9d"
+      "bytes": 1079696,
+      "sha256": "8be23378c5e47988303910535c267579fd222684b6b78dc32a4e11e1c964fa97"
     }
   ],
-  "built": "1 Dec 2026 with ESP-IDF v5.5.1 (a test build: the radio code is proven on ESP-IDF commit 25fe69f9 only)",
-  "status": "development prototype; receives and decodes PAL video on four boards; SIG, MON, SCOPE and GRAB checked on the air; SD logging not tried on this board; the screen itself and touch presses not checked"
+  "built": "1 Dec 2026, 15:30 CET, with ESP-IDF v5.5.1 (a test build: the radio code is proven on ESP-IDF commit 25fe69f9 only)",
+  "status": "development prototype; listens 1 MHz above the channel number; starts with an SD card in and saved and verified one picture to it; this exact build has started and searched but has not yet received a signal (the builds of the hours before received a PAL camera and the Anubis rig); the screen itself and touch presses not checked"
 }

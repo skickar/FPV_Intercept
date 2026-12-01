@@ -17,13 +17,15 @@ folder:
 
 ```sh
 ~/.espressif/python_env/idf5.5_py3.15_env/bin/python tools/fpv_txtest.py \
-  /dev/cu.usbmodemXXXX --freq 5802 --seconds 20 --wait-rf 30 --out /tmp/txtest
+  /dev/cu.usbmodemXXXX --freq 5780 --seconds 20 --wait-rf 30 --out /tmp/txtest
 ```
 
-- **For the Anubis test rig give its frequency plus 2**: `--freq 5802` for a rig
-  on 5800 MHz. The rig's swing is centred on its own frequency and the
-  receiver listens 2 MHz below the number given; on 5800 the top of the swing
-  folds over (measured 1 Dec 2026). For a camera transmitter give its channel
+- **Give the transmitter's own channel frequency**: 5780 for a camera on F3,
+  5800 for the Anubis test rig on 5800. Builds from 1 Dec 2026, 15:30 on listen
+  1 MHz above the number given; builds before that listened 2 MHz below it and
+  needed the rig's frequency plus 2, and a camera's plus 3. `STATUS` shows
+  which: a `lo=` field is there on the new builds only. The tool puts the
+  receiver back as it found it when it ends; `--stay` leaves it on the
   frequency.
 - What the rig's video measured on 1 Dec 2026, and what has to change in it:
   `tests/acceptance/video-receiver/README.md` in RetiaLLC/Anubis, and the
@@ -209,7 +211,8 @@ holds line and field lock.
 |---|---|
 | `STATUS` | One `FPV mhz=...` line: frequency, norm, lock, level, capture share, timings, memory. Also printed every 2 s |
 | `BOARD` | Board name, whether the IO expander and the touch chip answered, last touch |
-| `FREQ 5800` | Receive a video carrier at that frequency, 4792 to 5990 MHz. The receiver's own frequency goes 2 MHz below it. Stops the scan |
+| `FREQ 5800` | Receive a transmitter on that channel frequency, 4792 to 5990 MHz. The receiver's own frequency goes 1 MHz above it (`lo=` in `STATUS`). Stops the scan |
+| `OFFSET 1` | Where the receiver listens against the number given, -5 to 5 MHz. 1 at every start; -2 is what builds before 1 Dec 2026, 15:30 did |
 | `SCAN` / `STOP` | Start the channel search / stay on the current frequency |
 | `NEXT` / `PREV` | Step through the channel table |
 | `NORM 0` / `1` / `2` | Automatic / PAL / NTSC |
@@ -328,8 +331,9 @@ estimated at under 2 %. It has not been measured.
 One line of `name=value` pairs. A group of fields appears only when it has
 something to say, as marked.
 
-All frequencies are in kHz from the receiver's own frequency, which is 2 MHz
-below the `FREQ` number. So with `FREQ 5800` a reading of 2000 is 5800.000 MHz.
+All frequencies are in kHz from the receiver's own frequency, which is 1 MHz
+above the `FREQ` number (`lo=` in `STATUS`). So with `FREQ 5800` a reading of
+-1000 is 5800.000 MHz.
 
 **Always present**
 
@@ -539,7 +543,7 @@ are its limits, not a broadcast standard.
 | Sync tip to blanking | At least about 0.31 MHz | Below that the search does not call it video |
 | Back porch | At blanking level from 8.0 to 9.2 us after the sync edge | The blanking level is read there |
 | Picture | 10.5 to 62.5 us after the sync edge (PAL), 9.4 to 62.0 us (NTSC) | That part becomes the 128 samples |
-| Whole swing | Inside 10 MHz: 5 MHz either side of the receiver's own frequency, which is 2 MHz below the `FREQ` number | Beyond that the frequency folds over to the other side. White then reads as blacker than black |
+| Whole swing | Inside 10 MHz: 5 MHz either side of the receiver's own frequency, which is 1 MHz above the `FREQ` number | Beyond that the frequency folds over to the other side. White then reads as blacker than black |
 | Vertical sync | A broad pulse: low for at least 70 % of the time from 2 to 25 us after a line start, or after the half-line | Looked for at both places on every line. At least 100 lines must pass between two |
 | Field length | 312.5 lines (PAL) or 262.5 (NTSC), interlaced; or equal fields of 300 to 320 lines (PAL timing) or 250 to 270 (NTSC timing) | A vertical sync that disagrees with the line count is passed over, unless it disagrees by the same amount twice running. Equal fields that are not interlaced are followed once two vertical syncs of the same field came a whole number of such fields apart, three times running with the same length: `prog_lines` then gives the length. That takes a few fields, and until then `vs_reject` counts. A build without `prog_lines` in its `SIG` line never follows them: `vs_reject` counts up and the picture rolls |
 | Unbroken signal | Roughly 100 ms for a picture (estimated) | Finding the lines takes a block or more, the first vertical sync up to a field, and the picture a field after that. While searching the decoder tries one block in four |
@@ -556,11 +560,41 @@ its white comes out black. That is the fault seen on 30 Nov 2026 at 5780 MHz,
 where white on-screen text came out black at every gain. The model explains
 it. On the real transmitter it is not yet confirmed.
 
+### A real camera transmitter against these numbers
+
+Measured on 1 Dec 2026, about 15:25 CET: a drone's analog camera transmitter
+on channel F3 (5780 MHz), a few metres from receiver board
+`10:BD:A3:F7:98:10`, gain on auto (it took 22). The receiver's own frequency
+was 5781 MHz (`--freq 5783` on the build of that hour).
+
+| | Read |
+|---|---|
+| Standard | PAL, interlaced: both kinds of field, `prog_lines=0` |
+| Line period, sync pulse, jitter | 64.000 us, 4.74 us, 19 ns |
+| Sync tip | The lowest frequency (`pol=L`), 1.05 MHz below blanking |
+| Blanking | Within 0.1 MHz of the channel's number (5780.07 MHz) |
+| White | About 2.4 MHz above blanking; the picture read black 1 IRE, white 108 IRE, with its text overlay brighter than that |
+| Vertical sync | 543 fields taken in 20 s, none passed over |
+| Line lock | Lost 3 times in 20 s |
+| Result | PASS (`validation/txtest-2026-12-01/camera2-5783`) |
+
+So a camera's swing is about 3.5 MHz and lies mostly above its channel number.
+That is why the receiver now listens 1 MHz above the number given: the swing
+then runs from -2.0 to +1.5 MHz. With the receiver 2 MHz below the number, as
+ESPsoup has it, white stood at +4.5 MHz and everything brighter folded over:
+bright areas speckled, and white text came out black, as seen on 30 Nov.
+
+The same transmitter one channel up (5785, where the search had stopped):
+line and vertical lock, but 13 % of the picture clipped and the bright areas
+speckled (`camera1-5785`). A channel 5 MHz off still locks; its picture is
+folded. The search now stops only where fewer than one picture point in ten
+lies far below black or far above white. That rule has not met a signal yet.
+
 ### The Anubis test rig against these numbers
 
 The rig is a second board of the same kind that sends a still picture as
 analog video (RetiaLLC/Anubis, `tests/acceptance/rig`). Measured on 1 Dec 2026,
-receiver board `10:BD:A3:F7:98:10`, tool `tools/fpv_txtest.py --freq 5802`:
+receiver board `10:BD:A3:F7:98:10`, tool `tools/fpv_txtest.py --freq 5802` on the builds that listened 2 MHz below the number given (now it would be `--freq 5800`):
 
 | Rig firmware | What the receiver found |
 |---|---|
@@ -569,8 +603,8 @@ receiver board `10:BD:A3:F7:98:10`, tool `tools/fpv_txtest.py --freq 5802`:
 
 What it took on this side:
 
-- `--freq` 2 MHz above the rig's number: the rig's swing is centred on its
-  frequency and the receiver listens 2 MHz below the number given.
+- The receiver's own frequency on the rig's: the rig's swing is centred on its
+  frequency. On those builds that meant `--freq` 2 MHz above the rig's number.
 - The broad-pulse test now counts every reading (`15dd885`). The rig holds each
   transmitted sample for 125 ns, which puts a copy of its signal 8 MHz away;
   at a swing of 6 MHz the copy of the sync tip was 3.7 dB below the tip, and
@@ -611,7 +645,7 @@ by more than 10 dB between runs with no setting changed.
 - What the screen itself shows, on any of the boards. Everything here was read
   over USB.
 - Touch presses. The touch chip answers, but no press has been seen.
-- The SD card. None was in a board.
+- More than one picture to the SD card: one was saved and verified on the Touch-LCD-2.8 (below). `REC LIVE`, `REC LOG` and the BOOT button were not tried there.
 - A build with the pinned SDK. Every board runs the ESP-IDF 5.5.1 test build.
 - The LCD-2.73 build after these changes.
 - The new measurements against a real, known-good camera transmitter. They

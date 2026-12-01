@@ -84,13 +84,27 @@ class Board:
         while time.monotonic() < end:
             self.link.read(4096)                     # drop what was said before we came
         self.buffer = b''
-        self.send('STATUS')
-        if self.wait(r'^FPV mhz=', 1.5):
-            return True
-        if self.wait(r'^FPV prototype', seconds):
-            return True
-        self.send('STATUS')
-        return bool(self.wait(r'^FPV mhz=', 2.0))
+        self.before = None
+        for _ in range(2):
+            self.send('STATUS')
+            found = self.wait(r'^FPV (mhz=.*)$', 1.5)
+            if found:
+                self.before = dict(item.split('=') for item in found.group(1).split())
+                return True
+            if not self.wait(r'^FPV prototype', seconds):
+                break
+        return False
+
+    def restore(self):
+        """Leave the receiver as it was found: searching, or on its channel.
+        The tools no longer restart it, so what they set would stay."""
+        if not getattr(self, 'before', None):
+            return
+        self.send('MON OFF')
+        if self.before.get('scan') == '1':
+            self.send('SCAN')
+        elif self.before.get('mhz', '').isdigit():
+            self.send('FREQ ' + self.before['mhz'])
 
     def close(self):
         self.link.close()
@@ -273,6 +287,8 @@ def main():
     finally:
         with open(os.path.join(args.out if os.path.isdir(args.out) else '.', 'fpv_scan.log'), 'w') as out:
             out.write('\n'.join(board.log) + '\n')
+        if not args.watch:
+            board.restore()
         board.close()
 
 

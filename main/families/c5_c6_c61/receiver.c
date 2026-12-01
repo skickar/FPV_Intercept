@@ -281,6 +281,7 @@ void app_main(void) {
     (void)usb_serial_jtag_wait_tx_done(pdMS_TO_TICKS(100));
     ESP_ERROR_CHECK(usb_serial_jtag_driver_uninstall());
     burst_serial_init();
+    (void)fpv_reserve();                 /* before the screen and the card take their memory */
     ESP_ERROR_CHECK(fpv_lcd_init());
     vfm_src=0;
     fpv_run();

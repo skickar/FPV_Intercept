@@ -324,6 +324,7 @@ def main():
     parser.add_argument('--reference', help='the picture the transmitter sends, to compare with what arrives')
     parser.add_argument('--no-scope', action='store_true', help='skip the raw captures')
     parser.add_argument('--wait-rf', type=float, default=0, help='wait up to this long for a carrier before the watch starts')
+    parser.add_argument('--stay', action='store_true', help='leave the receiver on this frequency instead of putting it back as it was found')
     args = parser.parse_args()
     os.makedirs(args.out, exist_ok=True)
     report, events, rows = [], [], []
@@ -446,6 +447,8 @@ def main():
         board.send('MON OFF')
         return 1 if summary['result'] == 'FAIL' else 0
     finally:
+        if not args.stay:
+            board.restore()
         board.close()
 
 

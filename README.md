@@ -39,9 +39,12 @@ after every start; nothing about it is remembered.
 
 Tried: on the LCD-2.73 in November 2026, where NTSC camera pictures were saved,
 read back and their checksums verified ([SD-VALIDATION.md](SD-VALIDATION.md)).
-**Not tried on the Touch-LCD-2.8**: its card slot is wired into the build (chip
-select on GPIO23, on the screen's SPI bus), but no card has been in one of
-these boards.
+On the Touch-LCD-2.8 on 1 Dec 2026, with a 32 GB card and a real PAL camera
+transmitter on the air: the card mounted, `SNAP` saved
+`/FPVLOG/F0000000.PGM` in just under a second, and `SDVERIFY` read it back with
+the same checksum. `REC LIVE`, `REC LOG` and the BOOT button were not tried on
+that board. Builds before that day's 15:20 did not start receiving at all with
+a card in: the decoder could not get its memory (mended).
 
 ## Boards
 
@@ -176,7 +179,7 @@ USB serial commands, newline terminated:
 | Command | Action |
 |---|---|
 | `STATUS` | Frequency, detected norm, H/V lock, capture duty, processed/display counters and memory |
-| `FREQ 5805` | Tune that **video carrier**, with the receiver LO 2 MHz below it |
+| `FREQ 5805` | Tune to a transmitter on that channel frequency; the receiver itself listens 1 MHz above it (`OFFSET -5..5` changes that; ESPsoup's own rule is `OFFSET -2`) |
 | `SCAN` / `STOP` | Start / stop channel search; STOP keeps receiving on the current frequency |
 | `NEXT` / `PREV` | Step through the supplied VTX table |
 | `NORM 0` / `1` / `2` | Automatic / PAL / NTSC |

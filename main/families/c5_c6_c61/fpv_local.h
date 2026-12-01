@@ -121,7 +121,7 @@ static void fpv_scope_block(vf_t *video,const uint32_t *capture,unsigned words,b
 }
 /* GRAB: the picture store as it stands. */
 static void fpv_grab_start(void) {
-    static fpv_snapshot_t image;
+    static EXT_RAM_BSS_ATTR fpv_snapshot_t image;
     if(fpv_blob_busy()||fpv_scope_blocks) {fpv_message("GRAB ERROR busy\n");return;}
     if(!fpv_blob_room()) {fpv_message("GRAB ERROR memory\n");return;}
     image.pixels=fpv_blob+FPV_BLOB_HEADER;
@@ -136,7 +136,7 @@ static void fpv_grab_start(void) {
 
 /* SIG and MON: the signal report of fpv_probe.h, once or every so often, and
  * a line for each change of carrier or lock while MON is on. */
-static fpv_probe_t fpv_probe;
+static EXT_RAM_BSS_ATTR fpv_probe_t fpv_probe;
 static bool fpv_mon,fpv_sig_once,fpv_sig_now;
 static unsigned fpv_mon_ms=1000,fpv_evt_count,fpv_evt_skip;
 static void fpv_events(unsigned events,int64_t now,const vf_t *video) {
@@ -161,9 +161,17 @@ static void fpv_step(int direction) {
     if(fpv_custom) {fpv_channel=direction<0?FPV_CHANNEL_COUNT-1:0;fpv_custom=false;}
     else fpv_channel=(fpv_channel+FPV_CHANNEL_COUNT+(direction<0?-1:1))%FPV_CHANNEL_COUNT;
 }
+/* Where the receiver listens against the channel's number, in MHz. A camera
+ * transmitter on F3 (5780 MHz) sent its blanking level within 0.1 MHz of that
+ * number, its sync tip 1.05 MHz below and white 2.4 MHz above (measured 1 Dec
+ * 2026). One MHz above the number puts that at -2.0 to +1.5 MHz, clear of the
+ * 5 MHz either side the decoder can follow, and blanking is not on the
+ * receiver's own frequency. ESPsoup's 2 MHz below put white at +4.5 MHz:
+ * anything brighter folded over and came out black. */
+static int fpv_offset=1;
 static void fpv_tune(unsigned mhz) {
     fpv_carrier=mhz;
-    frequency_mhz=mhz-2; // ESPsoup's documented offset avoids the DC notch.
+    frequency_mhz=(unsigned)((int)mhz+fpv_offset);
     c5_khz_offset=0;rx_ready=false;
     gain_mode=GAIN_MANUAL;gain_code=fpv_gain;
     prepare_rx();
@@ -183,16 +191,45 @@ static void fpv_dfu(void) {
     REG_SET_FIELD(LP_AON_SYS_CFG_REG,LP_AON_FORCE_DOWNLOAD_BOOT,1);
     esp_restart();
 }
+/* The decoder's working memory. The capture block has to be 32 KB of internal
+ * RAM in one piece. Taken at the start of fpv_run, after the screen and the
+ * card had taken theirs, no such piece was left once a card was mounted: the
+ * receiver then never started (1 Dec 2026, Touch-LCD-2.8 with a 32 GB card).
+ * So it is taken once, before the screen and the card are set up, and kept.
+ * The run list is used while searching only; slow memory will do for it. */
+enum {FPV_WORDS=8192,FPV_MAXL=24};
+static struct {uint32_t *capture;uint8_t *table,*out;int16_t *bins;vf_run_t *runs;} fpv_mem;
+static void fpv_release(void) {
+    free(fpv_mem.capture);free(fpv_mem.table);free(fpv_mem.out);free(fpv_mem.bins);free(fpv_mem.runs);
+    memset(&fpv_mem,0,sizeof(fpv_mem));
+}
+static bool fpv_reserve(void) {
+    if(fpv_mem.capture)return true;
+    fpv_mem.capture=heap_caps_malloc(FPV_WORDS*4,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+    fpv_mem.table=dm_fast_alloc(4096);
+    fpv_mem.out=dm_fast_alloc(FPV_MAXL*(8+FPV_WIDTH));
+    fpv_mem.bins=dm_fast_alloc((FPV_WORDS/4+4)*sizeof(int16_t));
+    fpv_mem.runs=heap_caps_malloc(384*sizeof(vf_run_t),MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
+    if(!fpv_mem.runs)fpv_mem.runs=heap_caps_malloc(384*sizeof(vf_run_t),MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+    if(fpv_mem.capture&&fpv_mem.table&&fpv_mem.out&&fpv_mem.bins&&fpv_mem.runs)return true;
+    fpv_release();
+    return false;
+}
 static void fpv_run(void) {
-    const unsigned words=8192, maxl=24;
-    uint32_t *capture=heap_caps_malloc(words*4,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
-    uint8_t *table=dm_fast_alloc(4096), *out=dm_fast_alloc(maxl*(8+FPV_WIDTH));
-    int16_t *bins=dm_fast_alloc((words/4+4)*sizeof(int16_t));
-    vf_run_t *runs=heap_caps_malloc(384*sizeof(vf_run_t),MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
-    if(!capture||!table||!out||!bins||!runs) {reply("FPV ERROR decoder allocation\n");free(capture);free(table);free(out);free(bins);free(runs);return;}
+    const unsigned words=FPV_WORDS, maxl=FPV_MAXL;
+    if(!fpv_reserve()) {
+        char msg[112];
+        snprintf(msg,sizeof(msg),"FPV ERROR decoder allocation: internal free %u, largest piece %u\n",
+            (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),(unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL));
+        reply(msg);return;
+    }
+    uint32_t *capture=fpv_mem.capture;
+    uint8_t *table=fpv_mem.table,*out=fpv_mem.out;
+    int16_t *bins=fpv_mem.bins;
+    vf_run_t *runs=fpv_mem.runs;
     memcpy(table,vf_atan_tab,4096);
     fpv_tune(fpv_custom?fpv_carrier:fpv_channels[fpv_channel].mhz);
-    fpv_message("FPV prototype 0.5 controls/RF commands: STATUS BOARD GRAB SIG MON ON|OFF|ms SCOPE [n] [RF|LOCK] SDSTATUS SNAP REC LIVE|LOG|OFF REC EVERY 10..3600 SDVERIFY FREQ MHz SCAN NEXT PREV NORM 0|1|2 GAIN n HOT 0|1 LCDHZ 1..20 TEST ON|OFF CONSOLE DFU\n");
+    fpv_message("FPV prototype 0.5 controls/RF commands: STATUS BOARD GRAB SIG MON ON|OFF|ms SCOPE [n] [RF|LOCK] SDSTATUS SNAP REC LIVE|LOG|OFF REC EVERY 10..3600 SDVERIFY FREQ MHz OFFSET -5..5 SCAN NEXT PREV NORM 0|1|2 GAIN n HOT 0|1 LCDHZ 1..20 TEST ON|OFF CONSOLE DFU\n");
     bool quit=false;
     int64_t status_at=0;
     while(!quit) {
@@ -212,7 +249,7 @@ static void fpv_run(void) {
         uint32_t previous_sync=0,previous_relocks=0;
         int64_t previous_stats=esp_timer_get_time();
         fpv_lcd_metrics(&previous_render,&previous_bytes);
-        uint32_t good_at=0;
+        uint32_t good_at=0,scan_points=0,scan_bad=0;
         while(!retune&&!quit) {
             if(!cont_next(&engine)) {fpv_message("FPV ERROR capture timeout\n");break;}
             int64_t dsp_start=esp_timer_get_time();
@@ -226,6 +263,13 @@ static void fpv_run(void) {
                 if(events&&fpv_mon)fpv_events(events,dsp_end,&video);
             }
             fpv_lcd_lines(out,count,FPV_WIDTH);
+            if(fpv_scan) {      /* picture points far below black or far above white: a folded or aliased signal */
+                for(unsigned r=0;r<count;r++) {
+                    const uint8_t *record=out+r*(VF_REC+FPV_WIDTH);
+                    if((record[2]&(VF_F_VLOCK|VF_F_VBI))!=VF_F_VLOCK)continue;
+                    for(unsigned x=4;x<FPV_WIDTH;x+=8) {uint8_t b=record[VF_REC+x];scan_points++;scan_bad+=b<48||b>=250;}
+                }
+            }
             dsp_us+=dsp_end-dsp_start;image_us+=esp_timer_get_time()-dsp_end;
             fpv_tx_service();
             int64_t now=esp_timer_get_time();
@@ -241,7 +285,7 @@ static void fpv_run(void) {
             // LCD runs at priority 2 and blocks on DMA; it no longer needs us
             // to sleep after every few capture blocks. Let idle run occasionally.
             if(now-yield_at>250000) {vTaskDelay(1);yield_at=now;}
-            char line[128];unsigned value;char extra;
+            char line[128];unsigned value;char extra;int offset;
             int button=fpv_lcd_button();
             if(button==FPV_KEY_PREV||button==FPV_KEY_NEXT) {
                 fpv_scan=false;fpv_step(button==FPV_KEY_PREV?-1:1);
@@ -282,6 +326,7 @@ static void fpv_run(void) {
                     fpv_scan=false;fpv_carrier=value;retune=true;
                     fpv_custom=true;
                 } else if(sscanf(line,"NORM %u %c",&value,&extra)==1&&value<=2) {fpv_norm=value;retune=true;}
+                else if(sscanf(line,"OFFSET %d %c",&offset,&extra)==1&&offset>=-5&&offset<=5) {fpv_offset=offset;retune=true;}
                 else if(sscanf(line,"GAIN %u %c",&value,&extra)==1&&value<=gain_max()) {fpv_gain=value;retune=true;}
                 else if(sscanf(line,"HOT %u %c",&value,&extra)==1&&value<=1) {
                     fpv_hot=value;video.dump_hot=value;
@@ -293,14 +338,16 @@ static void fpv_run(void) {
                 else fpv_message("FPV ERROR unknown command\n");
             }
             if(video.locked&&video.vlocked&&video.l_sync>=80) {
-                if(!good_at)good_at=(uint32_t)((now-started)/1000)+1;
-                if(fpv_scan&&((now-started)/1000+1-good_at)>100) {fpv_scan=false;report=true;}
+                if(!good_at) {good_at=(uint32_t)((now-started)/1000)+1;scan_points=scan_bad=0;}
+                /* A lock stops the search only with a picture that is mostly between black and white. A
+                 * channel beside the transmitter's locks too, with the bright parts folded over. */
+                if(fpv_scan&&((now-started)/1000+1-good_at)>100&&scan_points>=400&&scan_bad*10<scan_points) {fpv_scan=false;report=true;}
             } else good_at=0;
             if(fpv_scan&&now-started>450000) {fpv_channel=(fpv_channel+1)%FPV_CHANNEL_COUNT;retune=true;}
             /* The report waits while a picture or scope capture is leaving, so its line is not lost behind it. */
             if((fpv_mon||fpv_sig_once)&&!fpv_blob_busy()&&
                (fpv_sig_now||now-fpv_probe.i.since_us>=(fpv_sig_once&&!fpv_mon?500000:(int64_t)fpv_mon_ms*1000))) {
-                static char sig[900];
+                static EXT_RAM_BSS_ATTR char sig[900];
                 fpv_probe_report(&fpv_probe,&video,sig,sizeof(sig),now,fpv_carrier,fpv_gain,rf_db10);
                 fpv_message(sig);
                 if(fpv_evt_skip) {snprintf(sig,sizeof(sig),"EVT skipped=%u\n",fpv_evt_skip);fpv_message(sig);}
@@ -314,8 +361,8 @@ static void fpv_run(void) {
                 uint32_t lcd_frames=fpv_lcd_frames(),lcd_lines=fpv_lcd_line_count();
                 uint32_t elapsed=(uint32_t)(now-previous_stats);
                 char msg[640];
-                snprintf(msg,sizeof(msg),"FPV mhz=%u norm=%u hlock=%d vlock=%d scan=%d test=%d hot=%u rf_db10=%d gain=%u sync=%" PRIu32 " lines=%" PRIu32 " lcd=%" PRIu32 " duty_permille=%u lost=%" PRIu64 " dt_us=%" PRIu32 " hz10=%u lps=%u copy_us=%u wait_us=%u dsp_us=%u disc_us=%u sync_us=%u slice_us=%u image_us=%u render_us=%u spi_bytes=%u relocks=%" PRIu32 " tx_drop=%u internal=%u psram=%u\n",
-                    fpv_carrier,video.std,video.locked,video.vlocked,fpv_scan,fpv_pattern,
+                snprintf(msg,sizeof(msg),"FPV mhz=%u lo=%u norm=%u hlock=%d vlock=%d scan=%d test=%d hot=%u rf_db10=%d gain=%u sync=%" PRIu32 " lines=%" PRIu32 " lcd=%" PRIu32 " duty_permille=%u lost=%" PRIu64 " dt_us=%" PRIu32 " hz10=%u lps=%u copy_us=%u wait_us=%u dsp_us=%u disc_us=%u sync_us=%u slice_us=%u image_us=%u render_us=%u spi_bytes=%u relocks=%" PRIu32 " tx_drop=%u internal=%u psram=%u\n",
+                    fpv_carrier,(unsigned)frequency_mhz,video.std,video.locked,video.vlocked,fpv_scan,fpv_pattern,
                     fpv_hot,rf_db10,fpv_gain,video.l_sync-previous_sync,lcd_lines,lcd_frames,
                     total?(unsigned)((uint64_t)blocks*words*1000/total):0,lost,elapsed,
                     elapsed?(unsigned)((uint64_t)(lcd_frames-previous_frames)*10000000/elapsed):0,
@@ -351,6 +398,6 @@ static void fpv_run(void) {
         }
     }
     fpv_tx_drain();
-    free(capture);free(table);free(out);free(bins);free(runs);
+    fpv_release();                       /* the console's own tools want the memory; TV takes it again */
     fpv_lcd_status(fpv_carrier,0,false,false,false);
 }
