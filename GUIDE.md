@@ -1,6 +1,7 @@
 # Using the receiver, and testing a video source with it
 
-This guide covers the Waveshare ESP32-C5-Touch-LCD-2.8 build of FPV_Intercept:
+This guide covers the Waveshare ESP32-C5-Touch-LCD-2.8 build of FPV_Eye
+(developed as FPV_Intercept):
 how to flash it, how to drive it, and how to use it as the sensor that says
 whether an analog video source is sending what it should. The source can be
 the Anubis test rig's analog video mode or any 5.8 GHz FM video transmitter.
@@ -10,13 +11,13 @@ and collected in [Not checked](#not-checked).
 
 ## Quick start: test a transmitter now
 
-The receiver with the test commands is the board with USB serial number
-`10:BD:A3:F7:98:10`, on `/dev/cu.usbmodem11401` on the maintainer's Mac
-(1 Dec 2026). Put it beside the transmitter and run, from this folder:
+Put the receiver beside the transmitter, find its port (`ls /dev/cu.usbmodem*`
+on a Mac; the board's USB serial number is its MAC address) and run, from this
+folder:
 
 ```sh
 ~/.espressif/python_env/idf5.5_py3.15_env/bin/python tools/fpv_txtest.py \
-  /dev/cu.usbmodem11401 --freq 5802 --seconds 20 --wait-rf 30 --out /tmp/txtest
+  /dev/cu.usbmodemXXXX --freq 5802 --seconds 20 --wait-rf 30 --out /tmp/txtest
 ```
 
 - **For the Anubis test rig give its frequency plus 2**: `--freq 5802` for a rig
@@ -118,6 +119,10 @@ python -m esptool --chip esp32c5 -p /dev/cu.usbmodemXXXX -b 460800 \
 It writes the bootloader at 0x2000, the partition table at 0x8000 and the
 receiver at 0x10000, and checks a hash of each. The receiver then starts by
 itself and begins to scan.
+
+Without building: the same image, built on 1 Dec 2026, is in
+`firmware/touch-lcd-2.8/` with its checksums in `manifest.json`. Run the same
+command from that folder.
 
 **End with `--after watchdog_reset`, not `hard_reset`.** `hard_reset` restarts
 the processor through the USB unit and leaves the radio as it was. The

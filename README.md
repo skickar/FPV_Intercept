@@ -1,11 +1,47 @@
-# FPV_Intercept
+# FPV_Eye
 
-Standalone grayscale analog FPV receiver for **Waveshare ESP32-C5-LCD-2.73-EN**
-and **Waveshare ESP32-C5-Touch-LCD-2.8**.
-This is a prototype derived from ESPsoup, not an official upstream release.
+An off-the-shelf video decoder for intercepting public analog streams: a
+standalone receiver for analog 5.8 GHz FPV video on a **Waveshare
+ESP32-C5-Touch-LCD-2.8** or **Waveshare ESP32-C5-LCD-2.73-EN**, using only the
+board's own radio. It shows the picture in grey on the board's screen, saves
+pictures to an SD card, and reports over USB what it receives. It only
+receives; it sends nothing on any radio.
 
-[GUIDE.md](GUIDE.md) says how to flash and use the Touch-LCD-2.8 build, and how
-to use it as the sensor for testing a video source.
+This is a prototype derived from ESPsoup, not an official upstream release. It
+was developed under the name FPV_Intercept.
+
+- [GUIDE.md](GUIDE.md): how to flash and use the Touch-LCD-2.8 build, and how
+  to use it as the sensor for testing a video source.
+- Ready-made images: [`firmware/touch-lcd-2.8/`](firmware/touch-lcd-2.8/) for
+  the Touch-LCD-2.8 (a test build, see its `manifest.json`) and
+  [`firmware/`](firmware/) for the LCD-2.73. Flash them as GUIDE.md says, from
+  that folder.
+- Pictures on an SD card: [below](#saving-pictures-to-an-sd-card) and
+  [SD-LOGGING.md](SD-LOGGING.md).
+
+## Saving pictures to an SD card
+
+1. Put a FAT-formatted card in the slot **before** the board is powered. The
+   card is looked for once, at the start.
+2. Tap BOOT for one picture. Hold BOOT for about 1.3 seconds for a picture
+   every 10 seconds until you hold it again. Over USB: `SNAP`, `REC LIVE`,
+   `REC EVERY 30` (10 to 3600 seconds), `REC LOG` (two a second), `REC OFF`.
+3. Pictures go to `/FPVLOG/F0000001.PGM` and up: grey, 128 by 288 points for
+   PAL or 128 by 240 for NTSC, with the frequency, the standard and a checksum
+   in the file's comments. Nothing on the card is overwritten, formatted or
+   deleted.
+4. `SDSTATUS` says whether the card was found (`mounted=1 ready=1`) and how
+   many pictures were saved. Wait for `queued=0 busy=0` before taking the card
+   out or the power off.
+
+A picture is saved only while the receiver holds a video lock. Recording is off
+after every start; nothing about it is remembered.
+
+Tried: on the LCD-2.73 in November 2026, where NTSC camera pictures were saved,
+read back and their checksums verified ([SD-VALIDATION.md](SD-VALIDATION.md)).
+**Not tried on the Touch-LCD-2.8**: its card slot is wired into the build (chip
+select on GPIO23, on the screen's SPI bus), but no card has been in one of
+these boards.
 
 ## Boards
 
