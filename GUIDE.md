@@ -646,7 +646,7 @@ by more than 10 dB between runs with no setting changed.
   over USB.
 - Touch presses. The touch chip answers, but no press has been seen.
 - More than one picture to the SD card: one was saved and verified on the Touch-LCD-2.8 (below). `REC LIVE`, `REC LOG` and the BOOT button were not tried there.
-- A build with the pinned SDK. Every board runs the ESP-IDF 5.5.1 test build.
+- An image built with the pinned SDK on a board. The sources build with it (GitHub, 5 Dec 2026); every board runs the ESP-IDF 5.5.1 test build.
 - The LCD-2.73 build after these changes.
 - The new measurements against a real, known-good camera transmitter. They
   were checked on synthetic PAL and NTSC in `tests/prototype/probe.c` (line

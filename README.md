@@ -276,7 +276,10 @@ The receiver also compiles with ESP-IDF v5.5.1 (same command, build directory
 `build-touch28-idf551`). That is a test build only: the radio code is validated
 on the pinned commit. Every Touch-LCD-2.8 image so far, the ready-made one
 included, is such a test build. `.github/workflows/build-boards.yml` builds
-both boards with the pinned commit when it is started by hand.
+both boards with the pinned commit when it is started by hand. Its first run,
+on 5 Dec 2026, built both boards from that day's sources. The images it made
+are kept with that run on GitHub for 30 days; none of them has been on a
+board.
 
 What v5.5.1 builds did on Touch-LCD-2.8 boards:
 
@@ -299,7 +302,7 @@ What v5.5.1 builds did on Touch-LCD-2.8 boards:
 
 Not checked on these boards: the picture on the screen itself, touch presses,
 `REC LIVE`, `REC LOG` and the BOOT button, the new tuning rule on the air, and
-a build of today's sources with the pinned SDK.
+an image built with the pinned SDK running on a board.
 
 `tools/fpv_scan.py PORT` steps the receiver through the channel table over USB
 and prints level and lock for each channel; `--watch 600` lets the board scan
