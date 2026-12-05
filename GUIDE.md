@@ -1,10 +1,9 @@
 # Using the receiver, and testing a video source with it
 
-This guide covers the Waveshare ESP32-C5-Touch-LCD-2.8 build of FPV_Eye
-(developed as FPV_Intercept):
+This guide covers the Waveshare ESP32-C5-Touch-LCD-2.8 build of FPV_Intercept:
 how to flash it, how to drive it, and how to use it as the sensor that says
 whether an analog video source is sending what it should. The source can be
-the Anubis test rig's analog video mode or any 5.8 GHz FM video transmitter.
+a test transmitter of your own or any 5.8 GHz FM video transmitter.
 
 Written 1 Dec 2026. What was measured and what was not is marked throughout,
 and collected in [Not checked](#not-checked).
@@ -21,15 +20,15 @@ folder:
 ```
 
 - **Give the transmitter's own channel frequency**: 5780 for a camera on F3,
-  5800 for the Anubis test rig on 5800. Builds from 1 Dec 2026, 15:30 on listen
+  5800 for a test transmitter centred on 5800. Builds from 1 Dec 2026, 15:30 on listen
   1 MHz above the number given; builds before that listened 2 MHz below it and
-  needed the rig's frequency plus 2, and a camera's plus 3. `STATUS` shows
+  needed such a transmitter's frequency plus 2, and a camera's plus 3. `STATUS` shows
   which: a `lo=` field is there on the new builds only. The tool puts the
   receiver back as it found it when it ends; `--stay` leaves it on the
   frequency.
-- What the rig's video measured on 1 Dec 2026, and what has to change in it:
-  `tests/acceptance/video-receiver/README.md` in RetiaLLC/Anubis, and the
-  reports in `validation/txtest-2026-12-01/`.
+- What a camera transmitter and a home-made test transmitter read:
+  [A real camera transmitter against these numbers](#a-real-camera-transmitter-against-these-numbers)
+  and the section after it.
 
 - Start the transmitter after the tool says it is waiting, or have it on
   already. `--freq` is the video carrier in MHz.
@@ -90,7 +89,7 @@ Several of these boards look the same and some run other firmware.
   ```sh
   O=~/.espressif/tools/openocd-esp32/v0.12.0-esp32-20250707/openocd-esp32
   "$O/bin/openocd" -s "$O/share/openocd/scripts" -f board/esp32c5-builtin.cfg \
-    -c "adapter serial 10:BD:A3:F7:98:10" -c init -c "mdw 0x600B4844 3" -c shutdown
+    -c "adapter serial AA:BB:CC:DD:EE:FF" -c init -c "mdw 0x600B4844 3" -c shutdown
   ```
 
   In the third word, bits 3..0 are the minor revision and bits 5..4 the major.
@@ -135,7 +134,7 @@ the capture first: send `DFU`, wait two seconds, then flash with
 
 ### When the board does not start
 
-Seen twice on 1 Dec 2026 on board `10:BD:A3:F7:98:10`: the port shows only
+Seen twice on 1 Dec 2026 on one board: the port shows only
 
 ```text
 ESP-ROM:esp32c5-eco3-20250704
@@ -563,8 +562,8 @@ it. On the real transmitter it is not yet confirmed.
 ### A real camera transmitter against these numbers
 
 Measured on 1 Dec 2026, about 15:25 CET: a drone's analog camera transmitter
-on channel F3 (5780 MHz), a few metres from receiver board
-`10:BD:A3:F7:98:10`, gain on auto (it took 22). The receiver's own frequency
+on channel F3 (5780 MHz), a few metres from the receiver, gain on auto (it
+took 22). The receiver's own frequency
 was 5781 MHz (`--freq 5783` on the build of that hour).
 
 | | Read |
@@ -590,29 +589,30 @@ speckled (`camera1-5785`). A channel 5 MHz off still locks; its picture is
 folded. The search now stops only where fewer than one picture point in ten
 lies far below black or far above white. That rule has not met a signal yet.
 
-### The Anubis test rig against these numbers
+### A home-made test transmitter against these numbers
 
-The rig is a second board of the same kind that sends a still picture as
-analog video (RetiaLLC/Anubis, `tests/acceptance/rig`). Measured on 1 Dec 2026,
-receiver board `10:BD:A3:F7:98:10`, tool `tools/fpv_txtest.py --freq 5802` on the builds that listened 2 MHz below the number given (now it would be `--freq 5800`):
+A second board of the same kind was made to send a still picture as analog
+video from its own radio, as a known source. That transmitter is not part of
+this repository. What the receiver read from it on 1 Dec 2026 is kept here
+because the faults are the ones any home-made source is likely to have:
 
-| Rig firmware | What the receiver found |
+| The source | What the receiver found |
 |---|---|
-| The first (312-line fields, not interlaced, picture down to sync level, late lines carried on, swing 6 MHz) | FAIL: lock lost 14 to 32 times a second, hundreds of vertical syncs passed over, the top of the swing folding over with the receiver on the rig's own number |
-| 0.3.2 (interlaced 625 lines, picture scaled above blanking, fixed line grid, swing 4 MHz) with receiver `15dd885` | PASS: 100 s with no lock lost, 2889 fields taken and 1 passed over, black -4 IRE, white 100 IRE, the fetched picture at +0.95 against the one sent (`validation/txtest-2026-12-01/run11-rig032`). The rig's builder measured the same in three runs of 100 s |
+| First try: fields of 312 lines, not interlaced; picture levels down to the sync tip; a line that started late delayed every line after it; a swing of 6 MHz centred on its frequency | FAIL: lock lost 14 to 32 times a second, hundreds of vertical syncs passed over, the top of the swing folding over |
+| Mended: two interlaced fields of 312.5 lines, the picture scaled to lie above blanking, a fixed line grid, a swing of 4 MHz | PASS: 100 s with no lock lost, 2889 fields taken and 1 passed over, black -4 IRE, white 100 IRE, the fetched picture at +0.95 against the one sent |
 
-What it took on this side:
+What it took in the receiver:
 
-- The receiver's own frequency on the rig's: the rig's swing is centred on its
-  frequency. On those builds that meant `--freq` 2 MHz above the rig's number.
-- The broad-pulse test now counts every reading (`15dd885`). The rig holds each
+- The broad-pulse test now counts every reading. That source held each
   transmitted sample for 125 ns, which puts a copy of its signal 8 MHz away;
   at a swing of 6 MHz the copy of the sync tip was 3.7 dB below the tip, and
   two of seven real broad pulses in one capture read as not broad.
+- Equal fields that are not interlaced are followed (`prog_lines`), though that
+  source went interlaced before the change met it on the air.
 - The tools no longer restart the board when they open the port: see
   [When the board does not start](#when-the-board-does-not-start).
 
-Still open: on some runs line lock drops in spells with the rig counting no
+Still open: on some runs line lock drops in spells while the source counts no
 late line, on 5800, 5840 and 5860 MHz alike. The level at the receiver moved
 by more than 10 dB between runs with no setting changed.
 
@@ -657,4 +657,4 @@ by more than 10 dB between runs with no setting changed.
 - The "good" values in the tables and the PASS, WARN and FAIL limits in
   `fpv_txtest.py`. They are engineering judgement, to be corrected as real
   sources are measured.
-- The rig expectations above.
+- Equal (not interlaced) fields on the air.

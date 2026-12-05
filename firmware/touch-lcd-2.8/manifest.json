@@ -26,5 +26,6 @@
     }
   ],
   "built": "1 Dec 2026, 15:30 CET, with ESP-IDF v5.5.1 (a test build: the radio code is proven on ESP-IDF commit 25fe69f9 only)",
-  "status": "development prototype; listens 1 MHz above the channel number; starts with an SD card in and saved and verified one picture to it; this exact build has started and searched but has not yet received a signal (the builds of the hours before received a PAL camera and the Anubis rig); the screen itself and touch presses not checked"
+  "status": "development prototype; listens 1 MHz above the channel number; starts with an SD card in and saved and verified one picture to it; this exact build has started and searched but has not yet received a signal (the builds of the hours before received a PAL camera and a test transmitter); the screen itself and touch presses not checked",
+  "transmit": "none: the image holds no command that switches the transmitter on"
 }

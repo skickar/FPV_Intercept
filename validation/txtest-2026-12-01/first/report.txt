@@ -1,9 +1,0 @@
-receiver on /dev/cu.usbmodem11401: 5800 MHz, gain 50, a report every 500 ms
-gain 50
-one block at full rate: frequency -1.25 to 1.25 MHz around the receiver (1 % and 99 % points), amplitude 3 of 511 -> scope-wave.svg
-64 blocks folded at 64.000 us a line: 777 lines -> scope-raster.png (sync at the left when the line period is right; blue is lost samples)
-no picture fetched: the decoder did not hold vertical lock at the end
-
-FAIL carrier          no carrier above about -40 dBFS in 12 reports: wrong frequency, transmitter off, or too far away
-
-RESULT FAIL

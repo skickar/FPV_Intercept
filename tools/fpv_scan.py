@@ -66,7 +66,7 @@ class Board:
         # full reset (seen twice on 1 Dec 2026; `esptool --after
         # watchdog_reset` gets it out). The unit restarts the chip when RTS is
         # on with DTR off, so both go on before the port opens and RTS comes
-        # off first, as the Anubis rig's script does.
+        # off first.
         self.link = serial.Serial(port=None, baudrate=115200, timeout=0.05, write_timeout=1.0)
         self.link.dtr = True
         self.link.rts = True

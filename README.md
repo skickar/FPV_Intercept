@@ -1,23 +1,56 @@
-# FPV_Eye
+# FPV_Intercept
 
 An off-the-shelf video decoder for intercepting public analog streams: a
 standalone receiver for analog 5.8 GHz FPV video on a **Waveshare
 ESP32-C5-Touch-LCD-2.8** or **Waveshare ESP32-C5-LCD-2.73-EN**, using only the
 board's own radio. It shows the picture in grey on the board's screen, saves
-pictures to an SD card, and reports over USB what it receives. It only
-receives; it sends nothing on any radio.
+pictures to an SD card, and reports over USB what it receives.
 
-This is a prototype derived from ESPsoup, not an official upstream release. It
-was developed under the name FPV_Intercept.
+This is a prototype derived from ESPsoup, not an official upstream release.
 
-- [GUIDE.md](GUIDE.md): how to flash and use the Touch-LCD-2.8 build, and how
-  to use it as the sensor for testing a video source.
-- Ready-made images: [`firmware/touch-lcd-2.8/`](firmware/touch-lcd-2.8/) for
-  the Touch-LCD-2.8 (a test build, see its `manifest.json`) and
-  [`firmware/`](firmware/) for the LCD-2.73. Flash them as GUIDE.md says, from
-  that folder.
-- Pictures on an SD card: [below](#saving-pictures-to-an-sd-card) and
-  [SD-LOGGING.md](SD-LOGGING.md).
+## What it can and cannot do
+
+- **It only receives.** Neither ready-made image holds a command that switches
+  the transmitter on, and no source file in this tree does. Checked on 5 Dec
+  2026: the images hold none of the upstream test transmitter's commands, and
+  the receiver's own code calls the radio library's transmit side only to stop
+  a tone. It starts no Wi-Fi network, joins none and advertises nothing.
+- **It decodes analog FM video that is sent in the clear**, the kind an analog
+  FPV camera link sends on 5.8 GHz. Nothing is decrypted or broken into.
+  Digital video links are not received.
+- **What you may receive is a matter of your local law.** Receiving somebody
+  else's transmission, recording it or passing it on is restricted in many
+  places. Use it on your own transmitters or where you are allowed to.
+- A grey picture of 128 samples a line, not gapless, not a flight receiver:
+  [GUIDE.md](GUIDE.md) has the limits and what was and was not checked.
+
+## Start here
+
+1. Get a Waveshare ESP32-C5-Touch-LCD-2.8 and a USB-C cable.
+2. Flash the ready-made image, with [esptool](https://github.com/espressif/esptool) 4.8 or newer:
+
+   ```sh
+   cd firmware/touch-lcd-2.8
+   python -m esptool --chip esp32c5 -p PORT -b 460800 \
+     --before default_reset --after watchdog_reset --no-stub write_flash "@flash_args"
+   ```
+
+   `manifest.json` beside it has the sizes and SHA-256 sums. It is a test
+   build, made with ESP-IDF v5.5.1; see [Build](#build).
+3. The board starts searching the channel list and stops on the first channel
+   with a steady, unfolded picture. Tap the left or right third of the screen
+   for the channel before or after; hold the left third to search again.
+4. To save pictures, put a FAT-formatted card in before power-up: see
+   [below](#saving-pictures-to-an-sd-card).
+
+More:
+
+- [GUIDE.md](GUIDE.md): flashing, the screen, every serial command, the
+  computer tools, and how to use the receiver to test a video source.
+- [`firmware/`](firmware/) holds the older prototype image for the LCD-2.73. It
+  has none of the commands added since November (`GRAB`, `SIG`, `MON`,
+  `SCOPE`); build that board from source for those.
+- [SD-LOGGING.md](SD-LOGGING.md): the recorder in detail.
 
 ## Saving pictures to an SD card
 
@@ -241,21 +274,32 @@ idf.py -B build-touch28 -DIDF_TARGET=esp32c5 -DSDKCONFIG=build-touch28/sdkconfig
 
 The receiver also compiles with ESP-IDF v5.5.1 (same command, build directory
 `build-touch28-idf551`). That is a test build only: the radio code is validated
-on the pinned commit. A v5.5.1 build was run on two Touch-LCD-2.8 boards:
+on the pinned commit. Every Touch-LCD-2.8 image so far, the ready-made one
+included, is such a test build. `.github/workflows/build-boards.yml` builds
+both boards with the pinned commit when it is started by hand.
 
-- 29 November 2026, first board, no video transmitter on the air: capture ran,
-  the level rose from the -57 dBFS floor to -29 dBFS on an occupied Wi-Fi
-  channel (5745 MHz) and stayed at the floor on empty frequencies.
-- 30 November 2026, second board, one PAL transmitter nearby: horizontal and
-  vertical lock on every table channel from 5760 to 5790 MHz at -1 to -16 dBFS,
-  none elsewhere. Pictures fetched with `GRAB` show the camera scene and its
-  OSD. On 5780 MHz the picture is steadiest but white OSD text comes out
-  black at every gain from 50 down to 10; on 5785 MHz the text is white and
-  more lines tear. The cause is not established. Records and pictures are in
-  `validation/touch28-unit2-2026-11-30/`.
+What v5.5.1 builds did on Touch-LCD-2.8 boards:
 
-Not checked on these boards: the picture on the screen itself, touch contacts,
-the SD card, and the pinned-SDK build.
+- 29 November 2026, no video transmitter on the air: capture ran, the level
+  rose from the -57 dBFS floor to -29 dBFS on an occupied Wi-Fi channel
+  (5745 MHz) and stayed at the floor on empty frequencies.
+- 30 November 2026, one PAL camera transmitter nearby: horizontal and vertical
+  lock on every table channel from 5760 to 5790 MHz at -1 to -16 dBFS, none
+  elsewhere. Pictures fetched with `GRAB` showed the camera scene and its text
+  overlay. On 5780 MHz the white text came out black; on 5785 MHz it was white
+  and more lines tore.
+- 1 December 2026, the same transmitter, on channel F3 (5780 MHz): PAL,
+  interlaced, sync tip at the lowest frequency, 64.000 us lines, blanking
+  within 0.1 MHz of the channel's number and white about 2.4 MHz above it.
+  That explained the day before: the receiver listened 2 MHz below the number
+  given, which put white at the edge of what the decoder can follow. With the
+  receiver at 5781 MHz the test passed and the text was white
+  (`validation/txtest-2026-12-01/`). The receiver now listens 1 MHz above the
+  number given. One picture was saved to an SD card and read back.
+
+Not checked on these boards: the picture on the screen itself, touch presses,
+`REC LIVE`, `REC LOG` and the BOOT button, the new tuning rule on the air, and
+a build of today's sources with the pinned SDK.
 
 `tools/fpv_scan.py PORT` steps the receiver through the channel table over USB
 and prints level and lock for each channel; `--watch 600` lets the board scan
@@ -271,15 +315,16 @@ v5.5.1 and run on one Touch-LCD-2.8. They take capture time only while in
 use. `tests/prototype/probe.c` checks the measurements on synthetic PAL and
 NTSC. See [GUIDE.md](GUIDE.md).
 
-Use the generated `flash_args.json` for exact offsets. Initial flashing uses
-the bench's server-side esptool and native `usb-reset`, verified for this
-board's C5HR8 revision 1.2. Once the prototype runs, issue `DFU`, wait for the
-loader, then flash with `before=no-reset`, `after=watchdog-reset`.
-The board has 32 MB flash / 8 MB PSRAM / 48 MHz crystal, physically verified.
+Flashing is in [GUIDE.md](GUIDE.md), "Flash". End with
+`--after watchdog_reset`: a restart through the USB unit alone does not reset
+the radio and can leave the board hanging in its boot ROM. On a board that
+already runs the receiver, send `DFU` first and flash with
+`--before no_reset --after watchdog_reset`. The boards have 32 MB flash, 8 MB
+PSRAM and a 48 MHz crystal.
 
 ## Validation
 
-Live reception is confirmed on this board: **5880 MHz, NTSC**, H/V sync locked,
+Live reception was first confirmed on the LCD-2.73: **5880 MHz, NTSC**, H/V sync locked,
 automatic scan stopped, and the user reports a visible live camera picture.
 Version 0.2 refreshes the LCD at approximately 15 Hz and captures about 64% of
 samples while locked in the short NTSC bench test. The remaining sample gaps
