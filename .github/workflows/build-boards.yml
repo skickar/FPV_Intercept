@@ -1,0 +1,73 @@
+# Builds the standalone receiver for both Waveshare boards with the pinned
+# ESP-IDF and keeps the flashable images as artifacts. Receive-only firmware;
+# nothing is published or released from here.
+#
+# Started by hand only (Actions, "Build board images", "Run workflow"): a
+# build takes the runner about half an hour. Not yet run once: written on
+# 29 Nov 2026 when the pinned ESP-IDF could not be fetched to the bench.
+name: Build board images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IDF_REF: 25fe69f946311abdaf9ad56591f25fedbc20ac98
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - board: touch-lcd-2.8
+            defaults: sdkconfig.defaults.esp32c5;sdkconfig.defaults.waveshare;sdkconfig.defaults.touch28
+          - board: lcd-2.73
+            defaults: sdkconfig.defaults.esp32c5;sdkconfig.defaults.waveshare
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Host tests
+        run: sh tools/prototype_test.sh
+
+      - name: Fetch the pinned ESP-IDF
+        run: |
+          git init -q "$HOME/esp-idf"
+          cd "$HOME/esp-idf"
+          git remote add origin https://github.com/espressif/esp-idf.git
+          git fetch -q --depth 1 origin "$IDF_REF"
+          git checkout -q FETCH_HEAD
+          git submodule update -q --init --depth 1 --recursive
+
+      - name: Install the ESP32-C5 tools
+        run: |
+          cd "$HOME/esp-idf"
+          ./install.sh esp32c5
+
+      - name: Build
+        run: |
+          . "$HOME/esp-idf/export.sh"
+          idf.py -B "build-${{ matrix.board }}" -DIDF_TARGET=esp32c5 \
+            "-DSDKCONFIG=build-${{ matrix.board }}/sdkconfig" \
+            "-DSDKCONFIG_DEFAULTS=${{ matrix.defaults }}" build
+
+      - name: Collect images
+        run: |
+          out="images-${{ matrix.board }}"
+          build="build-${{ matrix.board }}"
+          mkdir "$out"
+          cp "$build/bootloader/bootloader.bin" "$build/partition_table/partition-table.bin" \
+             "$build/esp_sdr.bin" "$build/flash_args" "$build/sdkconfig" "$out/"
+          (cd "$out" && sha256sum bootloader.bin partition-table.bin esp_sdr.bin > SHA256SUMS)
+          printf 'commit %s\nidf %s\nboard %s\n' "$GITHUB_SHA" "$IDF_REF" "${{ matrix.board }}" > "$out/build-info.txt"
+          cat "$out/SHA256SUMS" "$out/flash_args"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fpv-${{ matrix.board }}
+          path: images-${{ matrix.board }}
+          retention-days: 30
